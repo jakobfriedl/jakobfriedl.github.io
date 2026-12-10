@@ -40,7 +40,7 @@ Of course I also discovered numerous new Active Directory and Kerberos exploitat
 
 What made RastaLabs challenging was the fact that I had to reconfigure and adapt my tools due to the presence of the anti-virus software on the target hosts and firewall rules that blocked certain ports. The later was especially crucial since ligolo-ng uses an uncommon high port for it's TCP tunnel, so I had to change it in order to pivot through the network. Havoc's dotnet module was also very useful for executing .NET assemblies on the target machines in-memory without having to upload a binary to the target machine and evading detection by the anti-virus at the same time. As an example, the following command executes [Rubeus](https://github.com/GhostPack/Rubeus) in-memory on the target machine with the triage command to enumerate Kerberos tickets on the machine.
 
-```
+```c2
 dotnet inline-execute /opt/win-binaries/Rubeus.exe triage
 ```
 

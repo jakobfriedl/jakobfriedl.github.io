@@ -103,7 +103,7 @@ Resources:
       <guid>http://localhost:1313/about/</guid>
       <description>&lt;h1&gt;Hello, I&amp;rsquo;m &lt;strong&gt;Jakob&lt;/strong&gt;&amp;hellip;&lt;/h1&gt;
 
-&lt;p&gt;&amp;hellip;and I&amp;rsquo;m a information security master&amp;rsquo;s student and penetration tester based in Austria. Currently, I am particularly interested in network penetration testing, especially Active Directory environments and am currently studying Windows 64-bit malware development. I am the author of &lt;a href=&#34;https://github.com/jakobfriedl/conquest/&#34;&gt;Conquest&lt;/a&gt;, an advanced, malleable C2/post-exploitation framework written in Nim, my favourite programming language.&lt;/p&gt;
+&lt;p&gt;&amp;hellip;and I&amp;rsquo;m an offensive security professional based in Austria. I am specialized in network penetration testing, especially Active Directory environments and particularily interested in Windows malware development. I am the author of &lt;a href=&#34;https://github.com/jakobfriedl/conquest/&#34;&gt;Conquest&lt;/a&gt;, an advanced, malleable C2/post-exploitation framework written in Nim, my favourite programming language.&lt;/p&gt;
 
 &lt;h2&gt;Socials&lt;/h2&gt;
 

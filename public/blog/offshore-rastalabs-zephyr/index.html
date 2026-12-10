@@ -321,7 +321,15 @@
 <p>Of course I also discovered numerous new Active Directory and Kerberos exploitation techniques, as well as other attacks that I found incredibly interesting. At this point I want to mention two resources that helped me a lot during the labs: <a href="https://book.hacktricks.xyz/welcome/readme">HackTricks</a> and <a href="https://www.ired.team/">ired.team</a>. Both of these sources provide valuable information on penetration testing tools, privilege escalation, Active Directory exploitation and much more. I can highly recommend them to anyone who is interested in learning more about these topics.</p>
 <p>What made RastaLabs challenging was the fact that I had to reconfigure and adapt my tools due to the presence of the anti-virus software on the target hosts and firewall rules that blocked certain ports. The later was especially crucial since ligolo-ng uses an uncommon high port for it&rsquo;s TCP tunnel, so I had to change it in order to pivot through the network. Havoc&rsquo;s dotnet module was also very useful for executing .NET assemblies on the target machines in-memory without having to upload a binary to the target machine and evading detection by the anti-virus at the same time. As an example, the following command executes <a href="https://github.com/GhostPack/Rubeus">Rubeus</a> in-memory on the target machine with the triage command to enumerate Kerberos tickets on the machine.</p>
 <div class="code-block">
-  <pre tabindex="0"><code>dotnet inline-execute /opt/win-binaries/Rubeus.exe triage</code></pre></div>
+  <div class="code-block-header">
+    <span class="code-block-lang">c2</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><pre tabindex="0"><code class="language-c2" data-lang="c2">dotnet inline-execute /opt/win-binaries/Rubeus.exe triage</code></pre></div>
 <p>I really enjoyed RastaLabs because it taught me a lot of new techniques and procedures. Since I was already familiar with my toolset from the previous lab, I was able to progress through the lab a lot faster and complete it after roughly 10 days. Again, my only complaint is that some flags were hidden in very strange and specific places and required a lot of enumeration and support to find. I also want to give a heads-up to anyone who is interested in starting RastaLabs: Use multiple different password lists for brute-forcing or cracking and consider creating your own, it will save you a lot of time.</p>
 
 <h2 id="zephyr-pivoting-nightmare" class="header-anchor-wrapper">
@@ -347,8 +355,9 @@
     </div>
     <aside class="toc-sidebar">
         <div class="toc-sidebar-inner">
-            <div class="toc-sidebar-title">Contents</div>
-            <nav id="TableOfContents">
+            <div class="toc-sidebar-clip">
+                <div class="toc-sidebar-title">Contents</div>
+                <nav id="TableOfContents">
   <ul>
     <li><a href="#what-are-hackthebox-pro-labs">What are HackTheBox Pro Labs?</a></li>
     <li><a href="#offshore-trust-terror">Offshore: Trust Terror</a></li>
@@ -357,6 +366,7 @@
     <li><a href="#conclusion">Conclusion</a></li>
   </ul>
 </nav>
+            </div>
         </div>
     </aside>
     

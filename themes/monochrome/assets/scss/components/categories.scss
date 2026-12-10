@@ -34,7 +34,7 @@
 
     &:hover {
       --tag-fill: var(--color-link);
-      --tag-border: color-mix(in srgb, var(--color-link) 75%, #000);
+      --tag-border: color-mix(in srgb, var(--color-link) 50%, #000);
       color: var(--color-background);
     }
   }
@@ -52,8 +52,15 @@
   }
 
   a.tag:hover .term-count {
-    color: var(--color-background);
+    background-color: color-mix(in srgb, var(--color-link) 50%, #000);
+    color: var(--color-link);
   }
+}
+
+// On the plain page (post header, categories page) rather than on a card.
+.blog-post-meta .blog-meta-category a.tag:not(:hover),
+.content-margin > div > .blog-meta-categories a.tag:not(:hover) {
+  --tag-fill: var(--color-badge-bg);
 }
 
 .blog-meta-categories {

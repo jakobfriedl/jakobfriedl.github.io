@@ -11,6 +11,25 @@
   );
 }
 
+@mixin chamfer-custom($tl, $tr, $br, $bl) {
+  clip-path: polygon(
+    $tl 0,
+    calc(100% - #{$tr}) 0,
+    100% $tr,
+    100% calc(100% - #{$br}),
+    calc(100% - #{$br}) 100%,
+    $bl 100%,
+    0 calc(100% - #{$bl}),
+    0 $tl
+  );
+}
+
+// Cut for content clipped to the inner edge of a chamfer-border: inset by the
+// border width, the diagonal shrinks by (2 - sqrt(2)) * width.
+@function chamfer-inner($size, $width) {
+  @return calc(#{$size} - 0.586 * #{$width});
+}
+
 // Border as one evenodd ring polygon (outer path, then inner path) on a
 // pseudo-element covering the exact same box as the clipped fill, so both
 // outer edges rasterize identically. The inner diagonal starts at

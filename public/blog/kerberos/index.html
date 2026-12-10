@@ -376,38 +376,38 @@
 
 <p>Kerberos is a network authentication protocol designed to provide strong authentication for client/server applications. Using secret-key cryptography, it allows a client to prove its identity to a server (and vice versa) across an insecure network connection. Central to the protocol is the Key Distribution Center (KDC), which consists of the Authentication Server (AS) and the Ticket-Granting Server (TGS). Clients first authenticate with the AS to obtain a Ticket-Granting Ticket (TGT), which is then used to request service-specific tickets from the TGS. The protocol ensures both authentication and confidentiality and relies on time-sensitive tickets to prevent replay attacks. Kerberos has become an attractive target for threat actors when targeting Active Directory environments, due to its role as an authentication authority and the quantity of effective attack vectors.</p>
 <table class="mc-table">
-	<thead>
-			<tr>
-					<th><em><strong>Advantages</strong></em></th>
-					<th><em><strong>Disadvantages</strong></em></th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>Single sign-on is one of the biggest direct benefits of Kerberos, allowing a user to enter their credentials once, and continue to renew their ticket without intervention</td>
-					<td>Single point of failure: If the KDC is compromised, the whole authentication system is compromised and all passwords can be dumped and extracted</td>
-			</tr>
-			<tr>
-					<td>Mutual client-server authentication without sending passwords over the insecure network</td>
-					<td>Only symmetric key cryptography is supported ⇒ key scaling and distribution issues</td>
-			</tr>
-			<tr>
-					<td>Default authentication mechanism in Windows since Windows 2000 and built into macOS, Red Hat and other Linux distributions</td>
-					<td>Knowledge based authentication only ⇒ weak passwords lead to easy compromise</td>
-			</tr>
-			<tr>
-					<td>Both ends of the communication chain must be authenticated</td>
-					<td>Misconfiguration can lead to tickets being active for a long time</td>
-			</tr>
-			<tr>
-					<td>If properly configured, tickets are only viable for a limited amount of time</td>
-					<td>Time-synchronization between KDC and all clients is necessary for the system to function properly</td>
-			</tr>
-			<tr>
-					<td>The protocol is open source and based on open internet standards</td>
-					<td>Client-side storage of tickets in memory is unsafe, since tickets can be dumped with tools like mimikatz and reused by other users</td>
-			</tr>
-	</tbody>
+  <thead>
+    <tr>
+      <th><em><strong>Advantages</strong></em></th>
+      <th><em><strong>Disadvantages</strong></em></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Single sign-on is one of the biggest direct benefits of Kerberos, allowing a user to enter their credentials once, and continue to renew their ticket without intervention</td>
+      <td>Single point of failure: If the KDC is compromised, the whole authentication system is compromised and all passwords can be dumped and extracted</td>
+    </tr>
+    <tr>
+      <td>Mutual client-server authentication without sending passwords over the insecure network</td>
+      <td>Only symmetric key cryptography is supported ⇒ key scaling and distribution issues</td>
+    </tr>
+    <tr>
+      <td>Default authentication mechanism in Windows since Windows 2000 and built into macOS, Red Hat and other Linux distributions</td>
+      <td>Knowledge based authentication only ⇒ weak passwords lead to easy compromise</td>
+    </tr>
+    <tr>
+      <td>Both ends of the communication chain must be authenticated</td>
+      <td>Misconfiguration can lead to tickets being active for a long time</td>
+    </tr>
+    <tr>
+      <td>If properly configured, tickets are only viable for a limited amount of time</td>
+      <td>Time-synchronization between KDC and all clients is necessary for the system to function properly</td>
+    </tr>
+    <tr>
+      <td>The protocol is open source and based on open internet standards</td>
+      <td>Client-side storage of tickets in memory is unsafe, since tickets can be dumped with tools like mimikatz and reused by other users</td>
+    </tr>
+  </tbody>
 </table>
 <!--<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
 			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/5N242XcKAsM?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
@@ -448,8 +448,9 @@
     </div>
     <aside class="toc-sidebar">
         <div class="toc-sidebar-inner">
-            <div class="toc-sidebar-title">Contents</div>
-            <nav id="TableOfContents">
+            <div class="toc-sidebar-clip">
+                <div class="toc-sidebar-title">Contents</div>
+                <nav id="TableOfContents">
   <ul>
     <li><a href="#components">Components</a></li>
     <li><a href="#workflow">Workflow</a></li>
@@ -463,6 +464,7 @@
     <li><a href="#conclusion">Conclusion</a></li>
   </ul>
 </nav>
+            </div>
         </div>
     </aside>
     

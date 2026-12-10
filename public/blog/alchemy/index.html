@@ -331,60 +331,60 @@
 <p>Modbus is a serial communication protocol from 1979 for use with programmable logic controllers (PLCs). In simple terms, it is a method used for transmitting information over serial lines between electronic devices. The device requesting the information is called the Modbus Master and the devices supplying information are Modbus Slaves<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup>.</p>
 <p>In Modbus, there are <em>coils</em> and <em>holding registers</em>. Coils are used to handle binary (on/off) states while holding registers handle data which controls settings or outputs. There are also input registers, which are read-only and hold sensor data or other inputs. Modbus supports a series of function codes that can be used to interact with coils and registers. The function code in the request tells the addressed slave device what kind of action to perform. The data bytes contains any additional information that the slave will need to perform the function. For example, function code <code>0x03</code> will request the slave to read holding registers and respond with their contents. The data field must contain the information telling the slave which register to start at and how many registers to read.<sup id="fnref:3"><a href="#fn:3" class="footnote-ref" role="doc-noteref">3</a></sup></p>
 <table class="mc-table">
-	<thead>
-			<tr>
-					<th><strong>Function Code</strong></th>
-					<th><strong>Function Name</strong></th>
-					<th><strong>Description</strong></th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>0x01</code></td>
-					<td>Read Coils</td>
-					<td>Reads the status of a block of coils (on/off).</td>
-			</tr>
-			<tr>
-					<td><code>0x02</code></td>
-					<td>Read Discrete Inputs</td>
-					<td>Reads the status of a block of discrete input bits (on/off).</td>
-			</tr>
-			<tr>
-					<td><code>0x03</code></td>
-					<td>Read Holding Registers</td>
-					<td>Reads the contents of a block of holding registers.</td>
-			</tr>
-			<tr>
-					<td><code>0x04</code></td>
-					<td>Read Input Registers</td>
-					<td>Reads the contents of a block of input registers.</td>
-			</tr>
-			<tr>
-					<td><code>0x05</code></td>
-					<td>Write Single Coil</td>
-					<td>Sets the status of a single coil (on/off).</td>
-			</tr>
-			<tr>
-					<td><code>0x06</code></td>
-					<td>Write Single Register</td>
-					<td>Writes a single value into a holding register.</td>
-			</tr>
-			<tr>
-					<td><code>0x0F</code></td>
-					<td>Write Multiple Coils</td>
-					<td>Sets the status of multiple coils (on/off).</td>
-			</tr>
-			<tr>
-					<td><code>0x10</code></td>
-					<td>Write Multiple Registers</td>
-					<td>Writes multiple values into holding registers.</td>
-			</tr>
-			<tr>
-					<td><code>0x17</code></td>
-					<td>Read/Write Multiple Registers</td>
-					<td>Performs a combination of read and write operations on registers.</td>
-			</tr>
-	</tbody>
+  <thead>
+    <tr>
+      <th><strong>Function Code</strong></th>
+      <th><strong>Function Name</strong></th>
+      <th><strong>Description</strong></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>0x01</code></td>
+      <td>Read Coils</td>
+      <td>Reads the status of a block of coils (on/off).</td>
+    </tr>
+    <tr>
+      <td><code>0x02</code></td>
+      <td>Read Discrete Inputs</td>
+      <td>Reads the status of a block of discrete input bits (on/off).</td>
+    </tr>
+    <tr>
+      <td><code>0x03</code></td>
+      <td>Read Holding Registers</td>
+      <td>Reads the contents of a block of holding registers.</td>
+    </tr>
+    <tr>
+      <td><code>0x04</code></td>
+      <td>Read Input Registers</td>
+      <td>Reads the contents of a block of input registers.</td>
+    </tr>
+    <tr>
+      <td><code>0x05</code></td>
+      <td>Write Single Coil</td>
+      <td>Sets the status of a single coil (on/off).</td>
+    </tr>
+    <tr>
+      <td><code>0x06</code></td>
+      <td>Write Single Register</td>
+      <td>Writes a single value into a holding register.</td>
+    </tr>
+    <tr>
+      <td><code>0x0F</code></td>
+      <td>Write Multiple Coils</td>
+      <td>Sets the status of multiple coils (on/off).</td>
+    </tr>
+    <tr>
+      <td><code>0x10</code></td>
+      <td>Write Multiple Registers</td>
+      <td>Writes multiple values into holding registers.</td>
+    </tr>
+    <tr>
+      <td><code>0x17</code></td>
+      <td>Read/Write Multiple Registers</td>
+      <td>Performs a combination of read and write operations on registers.</td>
+    </tr>
+  </tbody>
 </table>
 <p>The OT section in Alchemy revolved around understanding und interacting with the Modbus communication process between HMIs and PLCs to make the devices behave in unpredictable ways. More about the Pro Lab itself is discussed in the subsequent sections.</p>
 
@@ -441,8 +441,9 @@
     </div>
     <aside class="toc-sidebar">
         <div class="toc-sidebar-inner">
-            <div class="toc-sidebar-title">Contents</div>
-            <nav id="TableOfContents">
+            <div class="toc-sidebar-clip">
+                <div class="toc-sidebar-title">Contents</div>
+                <nav id="TableOfContents">
   <ul>
     <li><a href="#what-is-operational-technology">What is Operational Technology?</a>
       <ul>
@@ -454,6 +455,7 @@
     <li><a href="#conclusion">Conclusion</a></li>
   </ul>
 </nav>
+            </div>
         </div>
     </aside>
     

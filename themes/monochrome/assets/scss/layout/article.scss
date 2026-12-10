@@ -175,7 +175,10 @@ article {
       letter-spacing: 0.03em;
       text-align: left;
     }
-  }
+
+    td {
+      background-color: var(--color-background-card);
+    }  }
 
   figure:not(.image-block) {
     @include my-4;
@@ -198,6 +201,11 @@ article {
     @include link-marker;
   }
 
+}
+
+@counter-style hex {
+  system: numeric;
+  symbols: '0' '1' '2' '3' '4' '5' '6' '7' '8' '9' 'A' 'B' 'C' 'D' 'E' 'F';
 }
 
 .blog-post-meta {
@@ -230,8 +238,9 @@ article {
       min-width: 2.35rem;
       height: 2.35rem;
       padding: 0 0.35rem;
-      @include chamfer(0.5rem);
-      background-color: var(--color-background-overlay);
+      --badge-fill: var(--color-badge-bg);
+      --badge-border: var(--color-tag-border);
+      @include chamfer-border(0.5rem, var(--badge-fill), var(--badge-border), 2px);
       color: var(--color-text-secondary);
       font-family: 'JetBrains Mono', monospace;
       font-weight: 700;
@@ -239,11 +248,12 @@ article {
       transition: background-color 0.15s ease, color 0.15s ease;
 
       &::before {
-        content: counter(h2-counter, decimal-leading-zero);
+        content: "0x" counter(h2-counter, hex);
       }
 
       &:hover {
-        background-color: var(--color-link);
+        --badge-fill: var(--color-link);
+        --badge-border: color-mix(in srgb, var(--color-link) 50%, #000);
         color: var(--color-background);
       }
     }

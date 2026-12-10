@@ -48,8 +48,10 @@
     {{ if $has_toc }}
     <aside class="toc-sidebar">
         <div class="toc-sidebar-inner">
-            <div class="toc-sidebar-title">Contents</div>
-            {{ .TableOfContents }}
+            <div class="toc-sidebar-clip">
+                <div class="toc-sidebar-title">Contents</div>
+                {{ .TableOfContents }}
+            </div>
         </div>
     </aside>
     {{ end }}

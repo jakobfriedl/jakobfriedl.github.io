@@ -18,33 +18,41 @@
   }
 
   .toc-sidebar-inner {
-    @include chamfer-border(0.75rem, var(--color-background-overlay), var(--color-card-border), 2px);
+    @include chamfer-border(0.75rem, var(--color-background-card), var(--color-card-border), 2px);
     position: sticky;
     top: 2rem;
     overflow: hidden;
     font-size: 0.85rem;
     line-height: 1.45;
     pointer-events: auto;
+    padding: 1px;
 
-    // Ring above the title bar and active-link fills so the edge stays intact.
     &::after {
       z-index: 1;
     }
   }
 
+  // Content is clipped 1px inside the outer edge, i.e. halfway into the 2px
+  // border, and the border is drawn on top. The teal edge stays hidden under
+  // solid border: no fringe outside it, no fill-coloured seam inside it.
+  .toc-sidebar-clip {
+    @include chamfer(chamfer-inner(0.75rem, 1px));
+  }
+
   .toc-sidebar-title {
-    text-transform: uppercase;
     letter-spacing: 0.1em;
     font-size: 0.75rem;
     color: var(--color-background);
     background-color: var(--color-link);
     padding: 0.5rem 0.75rem;
+    border-bottom: 2px solid var(--color-card-border);
     @include font-bold;
     margin-bottom: 0;
   }
 
+  // Bottom padding >= the corner cut so a highlighted last entry isn't sliced.
   nav#TableOfContents {
-    padding: 0.5rem 0;
+    padding: 0.5rem 0 0.75rem;
 
     ul, ul ul {
       list-style: none;
@@ -57,7 +65,7 @@
     a {
       display: block;
       padding: 0.25rem 0.75rem;
-      color: var(--color-text-secondary);
+      color: var(--color-toc-text);
       transition: color 0.15s ease, background-color 0.15s ease;
       word-break: break-word;
 
@@ -84,10 +92,25 @@
   margin-top: 1.5rem;
   margin-bottom: 1.5rem;
   overflow: hidden;
-  @include chamfer-border(0.75rem, var(--color-background-overlay), var(--color-card-border), 2px);
+  @include chamfer-border(0.75rem, var(--color-background-card), var(--color-card-border), 2px);
+  padding: 1px;
 
   &::after {
     z-index: 1;
+  }
+
+  $inner: chamfer-inner(0.75rem, 1px);
+
+  &:not([open]) summary.toc-mobile-summary {
+    @include chamfer($inner);
+  }
+
+  &[open] summary.toc-mobile-summary {
+    @include chamfer-custom($inner, $inner, 0px, 0px);
+  }
+
+  .toc-mobile-body {
+    @include chamfer-custom(0px, 0px, $inner, $inner);
   }
 
   @media screen and (min-width: $xl_min_width) {
@@ -108,7 +131,6 @@
     &:hover { opacity: 0.9; }
 
     .toc-mobile-label {
-      text-transform: uppercase;
       letter-spacing: 0.1em;
       font-size: 0.75rem;
       color: var(--color-background);
@@ -134,8 +156,8 @@
   }
 
   .toc-mobile-body {
-    padding: 0.5rem 0;
-    border-top: 1px solid var(--color-border);
+    padding: 0.5rem 0 0.75rem;
+    border-top: 2px solid var(--color-card-border);
 
     nav {
       ul {
@@ -151,7 +173,7 @@
         padding: 0.25rem 1rem;
         font-size: 0.85rem;
         line-height: 1.5;
-        color: var(--color-text-secondary);
+        color: var(--color-toc-text);
         transition: color 0.15s ease, background-color 0.15s ease;
         word-break: break-word;
 

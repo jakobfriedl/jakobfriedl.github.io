@@ -305,45 +305,45 @@
 
 <p>Conquest profiles fully support the version 1.1 spec of the TOML configuration language and are primarily used to customize network traffic using a combination of data transformation, encoding and randomization. First, however, basic team server settings need to be specified. As these fields are required, the beginning of all Conquest profiles is structured in the following way.</p>
 <table class="mc-table">
-	<thead>
-			<tr>
-					<th>Key</th>
-					<th>Type</th>
-					<th>Description</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><em><code>name</code></em></td>
-					<td><code>string</code></td>
-					<td>Name of the profile.</td>
-			</tr>
-			<tr>
-					<td><em><code>private-key-file</code></em></td>
-					<td><code>string</code></td>
-					<td>Relative path to the team server&rsquo;s X25519 private key.</td>
-			</tr>
-			<tr>
-					<td><em><code>database-file</code></em></td>
-					<td><code>string</code></td>
-					<td>Relative path to the location of the Conquest database.</td>
-			</tr>
-			<tr>
-					<td><em><code>team-server.host</code></em></td>
-					<td><code>string</code></td>
-					<td>Address that the team server listens on for client connections (default: 0.0.0.0).</td>
-			</tr>
-			<tr>
-					<td><em><code>team-server.port</code></em></td>
-					<td><code>int</code></td>
-					<td>Port that the team server listens on for client connections (default: 37573).</td>
-			</tr>
-			<tr>
-					<td><em><code>team-server.users</code></em></td>
-					<td><code>array</code></td>
-					<td>List of users that can authenticate to the team server. A user object consists of a username and password.</td>
-			</tr>
-	</tbody>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><em><code>name</code></em></td>
+      <td><code>string</code></td>
+      <td>Name of the profile.</td>
+    </tr>
+    <tr>
+      <td><em><code>private-key-file</code></em></td>
+      <td><code>string</code></td>
+      <td>Relative path to the team server&rsquo;s X25519 private key.</td>
+    </tr>
+    <tr>
+      <td><em><code>database-file</code></em></td>
+      <td><code>string</code></td>
+      <td>Relative path to the location of the Conquest database.</td>
+    </tr>
+    <tr>
+      <td><em><code>team-server.host</code></em></td>
+      <td><code>string</code></td>
+      <td>Address that the team server listens on for client connections (default: 0.0.0.0).</td>
+    </tr>
+    <tr>
+      <td><em><code>team-server.port</code></em></td>
+      <td><code>int</code></td>
+      <td>Port that the team server listens on for client connections (default: 37573).</td>
+    </tr>
+    <tr>
+      <td><em><code>team-server.users</code></em></td>
+      <td><code>array</code></td>
+      <td>List of users that can authenticate to the team server. A user object consists of a username and password.</td>
+    </tr>
+  </tbody>
 </table>
 <div class="code-block">
   <div class="code-block-header">
@@ -1086,8 +1086,9 @@
     </div>
     <aside class="toc-sidebar">
         <div class="toc-sidebar-inner">
-            <div class="toc-sidebar-title">Contents</div>
-            <nav id="TableOfContents">
+            <div class="toc-sidebar-clip">
+                <div class="toc-sidebar-title">Contents</div>
+                <nav id="TableOfContents">
   <ul>
     <li><a href="#malleable-c2">Malleable C2</a></li>
     <li><a href="#basic-settings">Basic Settings</a></li>
@@ -1107,6 +1108,7 @@
     <li><a href="#conclusion">Conclusion</a></li>
   </ul>
 </nav>
+            </div>
         </div>
     </aside>
     
