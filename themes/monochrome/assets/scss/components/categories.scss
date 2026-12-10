@@ -1,48 +1,64 @@
 .blog-meta-category {
-  @include chamfer(0.35rem);
-  padding: 0.15rem 0.65rem;
-  background-color: var(--color-background-overlay);
-  border: none;
   display: inline-block;
   margin: 0.125rem 0;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: background-color 0.2s ease;
 
   a.tag {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-  }
-
-  span {
+    gap: 0.35em;
+    padding: 0.15em 0.55em;
+    line-height: 1.5;
+    font-weight: 400;
+    --tag-fill: var(--color-tag-bg);
+    --tag-border: var(--color-tag-border);
+    @include chamfer-border(0.4em, var(--tag-fill), var(--tag-border), 2px);
     color: var(--color-link);
     transition: color 0.2s ease;
-  }
-
-  svg {
-    width: 1rem;
-    height: 1rem;
-    vertical-align: middle;
-    transition: fill 0.2s ease;
-  }
-
-  &:hover {
-    background-color: var(--color-link);
 
     span {
-      color: var(--color-background);
+      color: inherit;
     }
 
     svg {
-      fill: var(--color-background);
+      width: 0.85em;
+      height: 0.85em;
+      stroke-width: 2.25;
     }
+
+    // 0.15em padding + (1.5em label line - 1.275em count line) / 2
+    &:has(.term-count) {
+      padding-right: 0.2625em;
+    }
+
+    &:hover {
+      --tag-fill: var(--color-link);
+      --tag-border: color-mix(in srgb, var(--color-link) 75%, #000);
+      color: var(--color-background);
+    }
+  }
+
+  .term-count {
+    // Cut = tag cut (0.4em) - (2 - sqrt(2)) * 0.2625em gap, so the diagonal
+    // gap equals the straight ones; divided by 0.85 for this font-size.
+    margin-left: 0.25em;
+    padding: 0 0.45em;
+    @include chamfer(0.29em);
+    background-color: var(--color-tag-count-bg);
+    color: var(--color-text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85em;
+  }
+
+  a.tag:hover .term-count {
+    color: var(--color-background);
   }
 }
 
 .blog-meta-categories {
   display: flex;
-  gap: 0.25rem;
+  gap: 0.35rem;
   flex-wrap: wrap;
   align-items: center;
 }

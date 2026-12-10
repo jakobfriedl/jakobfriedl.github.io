@@ -18,14 +18,18 @@
   }
 
   .toc-sidebar-inner {
+    @include chamfer-border(0.75rem, var(--color-background-overlay), var(--color-card-border), 2px);
     position: sticky;
     top: 2rem;
     overflow: hidden;
-    font-size: 0.875rem;
+    font-size: 0.85rem;
     line-height: 1.45;
     pointer-events: auto;
-    border: 1px solid var(--color-border);
-    background-color: var(--color-background-overlay);
+
+    // Ring above the title bar and active-link fills so the edge stays intact.
+    &::after {
+      z-index: 1;
+    }
   }
 
   .toc-sidebar-title {
@@ -77,11 +81,14 @@
 
 .toc-mobile {
   display: block;
-  margin-top: 2rem;
-  margin-bottom: 2.25rem;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
   overflow: hidden;
-  border: 1px solid var(--color-border);
-  background-color: var(--color-background-overlay);
+  @include chamfer-border(0.75rem, var(--color-background-overlay), var(--color-card-border), 2px);
+
+  &::after {
+    z-index: 1;
+  }
 
   @media screen and (min-width: $xl_min_width) {
     display: none;
@@ -142,7 +149,7 @@
       a {
         display: block;
         padding: 0.25rem 1rem;
-        font-size: 0.875rem;
+        font-size: 0.85rem;
         line-height: 1.5;
         color: var(--color-text-secondary);
         transition: color 0.15s ease, background-color 0.15s ease;

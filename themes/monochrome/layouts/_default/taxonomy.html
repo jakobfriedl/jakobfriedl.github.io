@@ -1,10 +1,15 @@
 {{- define "content" -}}
 
+{{- /* Hugo >= 0.146 resolves term pages to this template too */ -}}
+{{ if eq .Kind "term" }}
+{{- partial "term-content.html" . -}}
+{{ else }}
 <div class="content-margin">
     <h1>{{ .Title }}</h1>
     <div>
         {{- partial "terms-cloud.html" (dict "terms" .Data.Terms "sortby" "count" "order" "desc") -}}
     </div>
 </div>
+{{ end }}
 
 {{- end -}}

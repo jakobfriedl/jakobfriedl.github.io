@@ -226,10 +226,9 @@
     
 
     
-    <span> • </span>
      
  <span class="blog-meta-category">
-    <a href="/categories/hackthebox/">
+    <a class="tag" href="/categories/hackthebox/">
 <svg
     xmlns="http://www.w3.org/2000/svg"
     width="24" height="24" viewBox="0 0 24 24" fill="none"
@@ -245,7 +244,7 @@
 
 <details class="toc-mobile">
     <summary class="toc-mobile-summary">
-        <span class="toc-mobile-label">On this page</span>
+        <span class="toc-mobile-label">Contents</span>
         <span class="toc-mobile-chevron"></span>
     </summary>
     <div class="toc-mobile-body">
@@ -268,10 +267,6 @@
         <div class="blog-body">
 
             
-                <h2 class="blog-introduction-header" id="introduction">Introduction</h2>
-            
-
-            
             <div class="content-margin">
 
 
@@ -287,8 +282,9 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="Alchemy" src="/img/htb-labs-3/alchemy.svg"></figure>
+<figure class="image-block ">
+    <img loading="lazy" alt="Alchemy" src="/img/htb-labs-3/alchemy.svg">
+</figure>
 </p>
 <p>In contrast to the labs I previously wrote about in <a href="/blog/offshore-rastalabs-zephyr">this</a> and <a href="/blog/cybernetics-aptlabs">that</a> blog post, Alchemy not only focuses on vulnerabilities and misconfigurations in IT systems, but also encompasses OT security concepts, which make the whole engagement feel a lot more involving and impactful.</p>
 <p>Among others, Alchemy covers the following areas:</p>
@@ -304,19 +300,9 @@
 <li>Structured text (.st) PLC code review</li>
 </ul>
 
-<h2 id="what-is-operational-technology" class="header-anchor-wrapper">What is Operational Technology?
-  <a href="#what-is-operational-technology" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h2 id="what-is-operational-technology" class="header-anchor-wrapper">
+  <a href="#what-is-operational-technology" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">What is Operational Technology?</span>
 </h2>
 
 <p>In contrast to information technology (IT), which deals with data systems, operational technology (OT) mainly revolves around the control of physical or industrial equipment. OT is made up of software and hardware used to manage, secure and control industrial control systems (ICS) systems, devices and processes in the OT environment. OT devices are physical components or systems used to monitor, control, or automate industrial processes. These devices interact directly with machinery, infrastructure, and physical systems, enabling real-time operations in sectors like manufacturing, energy, utilities, and transportation. In the following, some of the most common OT devices are introduced<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>.</p>
@@ -332,23 +318,14 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="Structure of IT/OT environments" src="/img/htb-labs-3/ot-architecture.png"></figure>
+<figure class="image-block ">
+    <img loading="lazy" alt="Structure of IT/OT environments" src="/img/htb-labs-3/ot-architecture.png">
+</figure>
 </p>
 
-<h3 id="modbus" class="header-anchor-wrapper">Modbus
-  <a href="#modbus" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h3 id="modbus" class="header-anchor-wrapper">
+  <a href="#modbus" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Modbus</span>
 </h3>
 
 <p>Modbus is a serial communication protocol from 1979 for use with programmable logic controllers (PLCs). In simple terms, it is a method used for transmitting information over serial lines between electronic devices. The device requesting the information is called the Modbus Master and the devices supplying information are Modbus Slaves<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup>.</p>
@@ -411,19 +388,9 @@
 </table>
 <p>The OT section in Alchemy revolved around understanding und interacting with the Modbus communication process between HMIs and PLCs to make the devices behave in unpredictable ways. More about the Pro Lab itself is discussed in the subsequent sections.</p>
 
-<h2 id="alchemy-pro-lab-review" class="header-anchor-wrapper">Alchemy Pro Lab Review
-  <a href="#alchemy-pro-lab-review" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h2 id="alchemy-pro-lab-review" class="header-anchor-wrapper">
+  <a href="#alchemy-pro-lab-review" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Alchemy Pro Lab Review</span>
 </h2>
 
 <p>The Alchemy Pro Lab simulates a external security assessment of the <em>Sogard Brewing Co.</em> in form of a red team engagement. The overall objective of the engagement was to determine whether brewery operations can be disrupted based on the current architecture. The attacker was tasked with assessing the company&rsquo;s public interface (i.e., the IT network) and emphasize the weaknesses allowing an adversary to impact the physical process or steal the brewery&rsquo;s Intellectual Property.</p>
@@ -431,19 +398,9 @@
 <p>While the IT section was very straightforward and simple, the exploitation of PLC logic proved to be much more complex. To recreate a realistic OT environment, HackTheBox created a fictional manufacturer of the different types of PLC devices. Throughout the lab, I was able to amass a variety of documentation about these devices in the form of datasheets, release notes and source code, which helped developing my understanding of the inner workings of the technology. I really appreciated to amount of effort that was put into creating the custom documents which made the lab feel a lot more immersive and fun rather than having only the most relevant information in a simple text file. Due to this, I was essentially forced to read and understand the technical aspects like the Modbus protocol and uncover ways to mess with the intended functionality.</p>
 <p>Even though there were multiple PLC&rsquo;s, they all felt unique and each offered distinct misconfigurations, from outdated software with known vulnerabilities to access control restrictions or even IT-typical vulnerabilities on the HMI websites. All in all, the Alchemy Pro Lab taught me that I enjoy exploiting weaknesses more when they require in-depth understanding of the technical processes and thorough research in associated documentation or the internet, rather than simply copying and executing a public exploit from GitHub. While the later is fun too, building a successful exploit chain tailored to the target after getting how it works just feels a lot more rewarding.</p>
 
-<h2 id="lessons-learned" class="header-anchor-wrapper">Lessons Learned
-  <a href="#lessons-learned" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h2 id="lessons-learned" class="header-anchor-wrapper">
+  <a href="#lessons-learned" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Lessons Learned</span>
 </h2>
 
 <p>As with all Pro Labs, Alchemy again provided me with an opportunity to discover new tools and techniques. One of the most interesting tools I found useful during the engagement was the Printer Exploitation Toolkit (<a href="https://github.com/RUB-NDS/PRET">PRET</a>). This framework allowed for easy interaction with network printers, allowing for instance the retrieval of sensitive information. PRET will be a go-to tool when discovering printers on future penetration tests or red team engagements.</p>
@@ -455,19 +412,9 @@
 <p>Finally, the biggest lesson I took away from the Alchemy Pro Lab was the importance of securing ICS/OT environments. Systems in these environments have mostly not been designed with security in mind. The combination of outdated operating systems and legacy software with known vulnerabilities and misconfigurations and the fact that these systems are used to control multi-million euro machinery leads to OT networks being an attractive target for threat actors and nation-state hackers. Downtime of those machines can lead to immense loss of revenue and and threat actors might even be able to steal sensitive intellectual property like blueprints and secret recipes. In critical sectors like energy, transportation and water supply, exploitation of OT devices can lead to catastrophic consequences in both security as well as safety.</p>
 <p>The importance lies in properly segmenting OT networks from IT networks to prevent unauthorized access to HMI&rsquo;s and PLC&rsquo;s that could compromise the availability, integrity and confidentiality of OT systems, as well as testing PLC devices for misconfigurations that could lead to malicious modifications or information disclosure.</p>
 
-<h2 id="conclusion" class="header-anchor-wrapper">Conclusion
-  <a href="#conclusion" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h2 id="conclusion" class="header-anchor-wrapper">
+  <a href="#conclusion" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Conclusion</span>
 </h2>
 
 <p>All in all, I personally consider Alchemy to be the most fun Pro Lab that HackTheBox offers. While the difficulty of the IT section compares to the Dante, the OT challenges provide a lot of learning opportunities for new technologies and out-of-the-box thinking. The scenario and custom documents were incredibly well crafted and made the whole experience feel a lot more immersive and captivating. I recommend checking out Alchemy to anyone interesting in learning about OT penetration testing, as it provides a good learning opportunity for key concepts in this field.</p>
@@ -494,7 +441,7 @@
     </div>
     <aside class="toc-sidebar">
         <div class="toc-sidebar-inner">
-            <div class="toc-sidebar-title">On this page</div>
+            <div class="toc-sidebar-title">Contents</div>
             <nav id="TableOfContents">
   <ul>
     <li><a href="#what-is-operational-technology">What is Operational Technology?</a>

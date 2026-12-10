@@ -11,40 +11,47 @@
   );
 }
 
-@mixin chamfer-custom($tl, $tr, $br, $bl) {
-  clip-path: polygon(
-    $tl 0,
-    calc(100% - #{$tr}) 0,
-    100% $tr,
-    100% calc(100% - #{$br}),
-    calc(100% - #{$br}) 100%,
-    $bl 100%,
-    0 calc(100% - #{$bl}),
-    0 $tl
-  );
-}
+// Border as one evenodd ring polygon (outer path, then inner path) on a
+// pseudo-element covering the exact same box as the clipped fill, so both
+// outer edges rasterize identically. The inner diagonal starts at
+// size + (sqrt(2) - 1) * width from the edge, keeping diagonals as thick as
+// the straight sides.
+@mixin chamfer-border($size, $fill, $border-color, $width: 1px) {
+  $c: $size;
+  $w: $width;
+  $i: calc(#{$c} + 0.4142 * #{$w});
 
-// Chamfered border: outer element acts as the border (bg = border-color),
-// ::after pseudo acts as the fill (inset by border-width, bg = fill-color).
-// Content sits above ::after via z-index.
-// $size: chamfer cut, $border: border width, $border-color: border color, $fill: inner bg
-@mixin chamfer-border($size, $border, $border-color, $fill) {
   position: relative;
-  @include chamfer($size);
-  background-color: $border-color;
+  isolation: isolate;
+  background-color: $fill;
+  @include chamfer($c);
 
   &::after {
     content: '';
     position: absolute;
-    inset: $border;
-    background-color: $fill;
-    @include chamfer(calc(#{$size} - #{$border}));
-    z-index: 0;
-  }
-
-  // All direct children sit above the ::after fill
-  > * {
-    position: relative;
-    z-index: 1;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: $border-color;
+    clip-path: polygon(evenodd,
+      $c 0,
+      calc(100% - #{$c}) 0,
+      100% $c,
+      100% calc(100% - #{$c}),
+      calc(100% - #{$c}) 100%,
+      $c 100%,
+      0 calc(100% - #{$c}),
+      0 $c,
+      $c 0,
+      $i $w,
+      $w $i,
+      $w calc(100% - #{$i}),
+      $i calc(100% - #{$w}),
+      calc(100% - #{$i}) calc(100% - #{$w}),
+      calc(100% - #{$w}) calc(100% - #{$i}),
+      calc(100% - #{$w}) $i,
+      calc(100% - #{$i}) $w,
+      $i $w
+    );
   }
 }

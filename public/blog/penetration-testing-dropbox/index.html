@@ -235,7 +235,7 @@
     
      
  <span class="blog-meta-category">
-    <a href="/categories/red-team/">
+    <a class="tag" href="/categories/red-team/">
 <svg
     xmlns="http://www.w3.org/2000/svg"
     width="24" height="24" viewBox="0 0 24 24" fill="none"
@@ -305,10 +305,7 @@
 <p>After deploying and testing the setup with a virtual machine, I decided to also configure a Raspberry Pi in the same way. The advantage of a Raspberry Pi compared to a virtual machine is that it can be used during physical red team engagements and dropped of at the location in order to get internal network access.</p>
 <p>This blog post explains how to set up red team or penetration testing infrastructure with a Raspberry Pi and OpenVPN. Furthermore, it shows how to bypass restrictive firewalls and deep packet inspection, as well as how to have the dropbox send check-in requests to a webserver.</p>
 
-<h2 id="requirements" class="header-anchor-wrapper">
-  <a href="#requirements" class="header-anchor-link" aria-label="Link to this section"></a>
-  <span class="header-text">Requirements</span>
-</h2>
+<h2>Requirements</h2>
 
 <p>The infrastructure should check the following boxes:</p>
 <ul>
@@ -319,10 +316,7 @@
 <li>Secure by design</li>
 </ul>
 
-<h2 id="the-idea" class="header-anchor-wrapper">
-  <a href="#the-idea" class="header-anchor-link" aria-label="Link to this section"></a>
-  <span class="header-text">The Idea</span>
-</h2>
+<h2>The Idea</h2>
 
 <p>My approach to this project involves a public droplet hosted on DigitalOcean which acts as the OpenVPN server for the attacker machine and the attacker dropbox. The dropbox is a Raspberry Pi with the Kali Linux OS. For internal penetration tests, where stealth is not a requirement, a simple laptop with a virtual machine does the trick here as well. Both of these devices connect to the VPN server, allowing them to communicate and reach each other via SSH. The OpenVPN traffic is encapsulated within a TLS tunnel using <code>stunnel</code>. Port 443 is used for the connection to the VPN server, as this port is usually allowed in outbound firewall rules. Due to the encryption, packet inspection firewalls are not able to inspect and block the traffic.</p>
 <p>
@@ -337,16 +331,10 @@
 </figure>
 </p>
 
-<h2 id="the-server" class="header-anchor-wrapper">
-  <a href="#the-server" class="header-anchor-link" aria-label="Link to this section"></a>
-  <span class="header-text">The Server</span>
-</h2>
+<h2>The Server</h2>
 
 
-<h3 id="setting-up-the-server" class="header-anchor-wrapper">
-  <a href="#setting-up-the-server" class="header-anchor-link" aria-label="Link to this section"></a>
-  <span class="header-text">Setting up the server</span>
-</h3>
+<h3>Setting up the server</h3>
 
 <p>For the central VPN server instance, we use the cheapest, most basic ubuntu server that DigitalOcean has to offer, since that is enough for our purpose. The instance shown below will cost around 4€ a month, which is an expendable amount for the provided functionality.</p>
 <p>
@@ -362,10 +350,7 @@
 </p>
 <p>We connect to the server via SSH or the DigitalOcean Console and start configuring stunnel and OpenVPN. For the setup, this blog post mainly follows <a href="https://docs.edisglobal.com/advanced-setup-guides/openvpn-over-stunnel">this</a> resource.</p>
 
-<h3 id="setting-up-stunnel" class="header-anchor-wrapper">
-  <a href="#setting-up-stunnel" class="header-anchor-link" aria-label="Link to this section"></a>
-  <span class="header-text">Setting up stunnel</span>
-</h3>
+<h3>Setting up stunnel</h3>
 
 <div class="code-block">
   <div class="code-block-header">
@@ -509,10 +494,7 @@
 </figure>
 </p>
 
-<h3 id="setting-up-openvpn" class="header-anchor-wrapper">
-  <a href="#setting-up-openvpn" class="header-anchor-link" aria-label="Link to this section"></a>
-  <span class="header-text">Setting up OpenVPN</span>
-</h3>
+<h3>Setting up OpenVPN</h3>
 
 <p>We use the OpenVPN install script to set up the VPN server with the following options.</p>
 <div class="code-block">
@@ -586,16 +568,10 @@
 </p>
 <p>We are done setting up the VPN server, so the next step is to configure the Dropbox and other VPN clients to be able to communicate with the server.</p>
 
-<h2 id="the-dropbox" class="header-anchor-wrapper">
-  <a href="#the-dropbox" class="header-anchor-link" aria-label="Link to this section"></a>
-  <span class="header-text">The Dropbox</span>
-</h2>
+<h2>The Dropbox</h2>
 
 
-<h3 id="hardware" class="header-anchor-wrapper">
-  <a href="#hardware" class="header-anchor-link" aria-label="Link to this section"></a>
-  <span class="header-text">Hardware</span>
-</h3>
+<h3>Hardware</h3>
 
 <p>The following hardware is used:</p>
 <ul>
@@ -625,10 +601,7 @@
 <li>Connect to the Raspberry Pi via SSH</li>
 </ul>
 
-<h3 id="setting-up-the-connection" class="header-anchor-wrapper">
-  <a href="#setting-up-the-connection" class="header-anchor-link" aria-label="Link to this section"></a>
-  <span class="header-text">Setting up the connection</span>
-</h3>
+<h3>Setting up the connection</h3>
 
 <p>Like on the DigitalOcean droplet, we first install stunnel.</p>
 <div class="code-block">
@@ -909,17 +882,11 @@
 </p>
 <p>If the Ethernet cable on the Raspberry Pi is disconnected for some reason, the connection will obviously break. However, once the cable is reattached, the dropbox is instantly reconnected to the VPN network and can be accessed via SSH.</p>
 
-<h3 id="automatic-check-in" class="header-anchor-wrapper">
-  <a href="#automatic-check-in" class="header-anchor-link" aria-label="Link to this section"></a>
-  <span class="header-text">Automatic check-in</span>
-</h3>
+<h3>Automatic check-in</h3>
 
 <p>One goal of mine was to configure the Raspberry Pi to send a check-in request to a server periodically so that during a red team engagement, I can see which dropboxes connected back to me and in which parts of the target network they are located. The simplest way to do that would be to install a webserver on the DigitalOcean droplet where the VPN server is running and have a cronjob send a curl request every few minutes.</p>
 
-<h4 id="webserver-setup" class="header-anchor-wrapper">
-  <a href="#webserver-setup" class="header-anchor-link" aria-label="Link to this section"></a>
-  <span class="header-text">Webserver Setup</span>
-</h4>
+<h4>Webserver Setup</h4>
 
 <div class="code-block">
   <div class="code-block-header">

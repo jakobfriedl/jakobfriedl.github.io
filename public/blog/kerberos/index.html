@@ -226,10 +226,9 @@
     
 
     
-    <span> • </span>
      
  <span class="blog-meta-category">
-    <a href="/categories/active-directory/">
+    <a class="tag" href="/categories/active-directory/">
 <svg
     xmlns="http://www.w3.org/2000/svg"
     width="24" height="24" viewBox="0 0 24 24" fill="none"
@@ -245,7 +244,7 @@
 
 <details class="toc-mobile">
     <summary class="toc-mobile-summary">
-        <span class="toc-mobile-label">On this page</span>
+        <span class="toc-mobile-label">Contents</span>
         <span class="toc-mobile-chevron"></span>
     </summary>
     <div class="toc-mobile-body">
@@ -270,10 +269,6 @@
         <div class="blog-body">
 
             
-                <h2 class="blog-introduction-header" id="introduction">Introduction</h2>
-            
-
-            
             <div class="content-margin">
 
 
@@ -284,19 +279,9 @@
     <p>The Kerberos protocol provides a single-sign-on (SSO) mutual authentication solution for insecure networks or hosts, where clients and servers verify each others identity based on symmetric-key cryptography and a ticket-based authentication system. Most commonly used in Windows Active Directory environments, a user only has to enter their password once to be able to access a multitude of servers, shares or other resources, while the password is never directly sent across the network, unlike in less secure alternatives like NTLM.</p>
 <p>The name Kerberos stems from the three-headed dog Cerberus, who in Greek mythology guards the gates of the underworld. Similarly, Kerberos is used to guard a network from unwanted and unauthenticated users. It was developed by the Massachusetts Institute of Technology (MIT) in 1988, with it&rsquo;s current version, Kerberos Version 5 having been initially published in 1993 and reworked to meet security standards in 2005. The protocol is open source and has been built into Windows as the default authentication mechanism since Windows 2000.</p>
 
-<h2 id="components" class="header-anchor-wrapper">Components
-  <a href="#components" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h2 id="components" class="header-anchor-wrapper">
+  <a href="#components" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Components</span>
 </h2>
 
 <p>The domain or network where Kerberos is the authentication authority is called a Kerberos realm. Subjects like users or services in a <strong>realm</strong> are called <strong>principals</strong> and have a unique identifier assigned to them. The most important component of a Kerberos realm is the <strong>Key Distribution Center (KDC)</strong> which is usually located on the domain controller in an Active Directory environment. The KDC consists of two servers, the <strong>Authentication Server (AS)</strong>, which is responsible for verifying user&rsquo;s credentials against the Kerberos database which stores the secret symmetric keys of all principals, as well as the <strong>Ticket Granting Server (TGS)</strong>, which is tasked to issue tickets to the authenticated user that allow them to access the desired services. There a two forms of tickets used with Kerberos authentication. A <strong>Ticket Granting Ticket (TGT)</strong> is obtained after successful authentication to the AS and allows for the retrieval of <strong>Service Tickets (ST)</strong> from the TGS, which are then used by the user to access the service they want to use. There is also another message type known as the <strong>Authenticator</strong>, which is used to verify the identity of the user to a service.</p>
@@ -307,23 +292,14 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="History of Kerberos" src="/img/kerberos/components.png"></figure>
+<figure class="image-block ">
+    <img loading="lazy" alt="History of Kerberos" src="/img/kerberos/components.png">
+</figure>
 </p>
 
-<h2 id="workflow" class="header-anchor-wrapper">Workflow
-  <a href="#workflow" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h2 id="workflow" class="header-anchor-wrapper">
+  <a href="#workflow" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Workflow</span>
 </h2>
 
 <p>The Kerberos authentication process<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup> consists of 6 steps that ensure mutual authentication between a client and a resource server and that the user can access the desired service. I have created a diagram that shows the workflow of the authentication process, which I will explain in detail below.</p>
@@ -355,76 +331,37 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="Kerberos authentication workflow" src="/img/kerberos/workflow.png"></figure>
+<figure class="image-block ">
+    <img loading="lazy" alt="Kerberos authentication workflow" src="/img/kerberos/workflow.png">
+</figure>
 </p>
 
-<h2 id="attack-vectors" class="header-anchor-wrapper">Attack Vectors
-  <a href="#attack-vectors" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h2 id="attack-vectors" class="header-anchor-wrapper">
+  <a href="#attack-vectors" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Attack Vectors</span>
 </h2>
 
 <p>Due to its role as the authentication authority in a network, Kerberos is a preferred target for threat actors and adversaries, especially when attacking Windows Active Directory environments. In the following, three of the most common and devastating types of Kerberos exploitation techniques are showcased.</p>
 
-<h3 id="roasting--credential-gathering--hash-gathering" class="header-anchor-wrapper">Roasting / Credential gathering / Hash gathering
-  <a href="#roasting--credential-gathering--hash-gathering" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h3 id="roasting--credential-gathering--hash-gathering" class="header-anchor-wrapper">
+  <a href="#roasting--credential-gathering--hash-gathering" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Roasting / Credential gathering / Hash gathering</span>
 </h3>
 
 <p>When talking about Roasting in the context of Kerberos, it is differentiated between so-called Kerberoasting<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup> and ASREP-Roasting. <strong>Kerberoasting</strong>, on one hand, aims to exploit accounts that have a Service Principal Name (SPN) configured, which are usually web or database service users. If a user account has a SPN set, an adversary can request a ST to that user and through this obtain the krb5tgs hash of the user. If the password is weak enough, this hash can be easily cracked or brute-forced offline and the attacker compromises the account.</p>
 <p>The other variant, <strong>ASREP-Roasting</strong> exploits principals that do not require Kerberos pre-authentication or have pre-authentication disabled. This feature was present in older Kerberos versions and basically enables an attacker to send a fake AS_REQ request to KDC without the users password and obtain the TGT and the message, which is encrypted with the target users secret key. The krb5asrep hash can be extracted from this data and can then be attempted to be cracked using brute-force methodology or a dictionary attack. Kerberos 5 requires a password to be used for the Authentication Server Request, but misconfigurations allow this to be disabled.</p>
 
-<h3 id="ticket-attacks" class="header-anchor-wrapper">Ticket Attacks
-  <a href="#ticket-attacks" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h3 id="ticket-attacks" class="header-anchor-wrapper">
+  <a href="#ticket-attacks" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Ticket Attacks</span>
 </h3>
 
 <p>Ticket attacks are amongst the most popular attack techniques for exploiting Active Directory and Kerberos authentication. It is differentiated between Golden and Silver Ticket attacks. For a <strong>Silver Ticket</strong> attack, a threat actor has compromised the password hash of a service account and is therefore able to forge Service Tickets and access restricted resources for this specific service.</p>
 <p>To conduct a <strong>Golden Ticket</strong> attack, an attacker has to obtain the password hash of the krbtgt service account which allows them to forge TGTs, effectively granting unrestricted access to any service and allowing full domain or realm takeover. The krbtgt account works as the KDC to issue Kerberos tickets to clients and it’s password is usually not changed, meaning golden tickets can be used for long-term persistence if the attack is not detected. A high-privileged account, e.g. a Domain Admin or local administrator on the DC is needed to initially compromise the krbtgt hash via credential dumping.</p>
 
-<h3 id="kerberos-delegation-attacks" class="header-anchor-wrapper">Kerberos Delegation Attacks
-  <a href="#kerberos-delegation-attacks" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h3 id="kerberos-delegation-attacks" class="header-anchor-wrapper">
+  <a href="#kerberos-delegation-attacks" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Kerberos Delegation Attacks</span>
 </h3>
 
 <p>Kerberos delegation<sup id="fnref:3"><a href="#fn:3" class="footnote-ref" role="doc-noteref">3</a></sup> comes into play, when a service is configured to act in behalf of another principal. Following is an easy example to demonstrate a use-case for delegation. The subjects are a user, a website hosted on a webserver, as well as a SQL database on a different server. When the user authenticates to the webserver, delegation makes it possible that the web service user requests access to the SQL server on behalf of the user, impersonating them instead of authenticating as the service account itself. This allows the user to only access database resources that they are allowed to access. There are three types of Kerberos delegation that can be exploited by threat actors.</p>
@@ -432,19 +369,9 @@
 <p>On the other hand, <strong>Constrained Delegation</strong> allows the configuration of what services an account can be delegated to, making it less risky than its unconstrained sibling. If a user account or a computer (machine account) that has constrained delegation enabled is compromised, it&rsquo;s possible to impersonate any domain user (including administrator) and authenticate to a service that the user account is trusted to delegate to. Constrained delegation abuses the S4U2self and S4U2proxy protocol extensions (S4U = Service For User), which allow an service to retrieve a TGS for itself on behalf of other users.</p>
 <p>Finally, <strong>Resource-based Constrained Delegation (RBCD)</strong> is even more secure than the other two variations, but can still be abused to obtain access to restricted resources. In contrast to unconstrained and constrained delegation where a computer/user object is told what resources it can delegate authentications to, resource-based constrained delegation allows computer objects to specify who they trust and who can delegate to them. RBCD is controlled by the msDS-AllowedToActOnBehalfOfOtherIdentity attribute of an account object. If an attacker can edit this property for example a domain controller, they can essentially create a new computer account in the domain, allow the domain controller to act on behalf of this created account and then exploit the S4Uslef and S4Uproxy with Rubeus like with constrained delegation.</p>
 
-<h2 id="conclusion" class="header-anchor-wrapper">Conclusion
-  <a href="#conclusion" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h2 id="conclusion" class="header-anchor-wrapper">
+  <a href="#conclusion" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Conclusion</span>
 </h2>
 
 <p>Kerberos is a network authentication protocol designed to provide strong authentication for client/server applications. Using secret-key cryptography, it allows a client to prove its identity to a server (and vice versa) across an insecure network connection. Central to the protocol is the Key Distribution Center (KDC), which consists of the Authentication Server (AS) and the Ticket-Granting Server (TGS). Clients first authenticate with the AS to obtain a Ticket-Granting Ticket (TGT), which is then used to request service-specific tickets from the TGS. The protocol ensures both authentication and confidentiality and relies on time-sensitive tickets to prevent replay attacks. Kerberos has become an attractive target for threat actors when targeting Active Directory environments, due to its role as an authentication authority and the quantity of effective attack vectors.</p>
@@ -521,7 +448,7 @@
     </div>
     <aside class="toc-sidebar">
         <div class="toc-sidebar-inner">
-            <div class="toc-sidebar-title">On this page</div>
+            <div class="toc-sidebar-title">Contents</div>
             <nav id="TableOfContents">
   <ul>
     <li><a href="#components">Components</a></li>

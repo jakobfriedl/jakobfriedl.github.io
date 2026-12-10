@@ -1,8 +1,21 @@
-@mixin list-link-item {
-  color: var(--color-text);
-  border-bottom: 2px solid var(--color-border);
+@mixin link-marker {
+  background-image: linear-gradient(to right, var(--color-background-mark), var(--color-background-mark));
+  background-size: 0% 100%;
+  background-repeat: no-repeat;
+  background-position: left center;
+  transition: background-size 0.3s ease, color 0.2s ease;
+  padding: 0 0.08em;
+  margin: 0 -0.08em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 
   &:hover {
-    border-bottom-color: var(--color-text-secondary);
+    background-size: 100% 100%;
+    color: var(--color-text-mark);
   }
+}
+
+@mixin list-link-item {
+  @include link-marker;
+  color: var(--color-text);
 }

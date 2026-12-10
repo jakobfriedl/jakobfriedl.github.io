@@ -8,25 +8,11 @@
 {{- end -}}
 
 {{ if $terms }}
-    {{ $fontSize := 16 }}
-    {{ $lineHeight := 1.7 }}
-
-    {{ $termCount := slice }}
-    {{ range $terms }}
-        {{ $termCount = append .Count $termCount }}
-    {{ end }}
-    {{ $termCount = sort $termCount }}
-
-    {{ $min := int (index $termCount 0) }}
-    {{ $max := add (int (index $termCount (sub (len $termCount) 1))) 1 }}
-
-    <div>
+    <div class="blog-meta-categories">
         {{ range $terms }}
-
-            <a class="term-item" href="{{ .Page.RelPermalink }}" style="line-height:{{$lineHeight}}rem">
-                <span style="font-size:{{ $fontSize }}px">{{- .Page.Title -}}</span>
-                <span style="font-size:{{ sub $fontSize 4 }}px"> ({{- .Count -}}) </span>
-            </a><br>
+        <span class="blog-meta-category">
+            <a class="tag" href="{{ .Page.RelPermalink }}">{{- partial "svg/feather.html" "tag" -}}<span>{{ .Page.Title | lower }}</span><span class="term-count">{{ .Count }}</span></a>
+        </span>
         {{ end }}
     </div>
 {{ end }}
