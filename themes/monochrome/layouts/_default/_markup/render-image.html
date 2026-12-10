@@ -8,9 +8,11 @@
 {{ $classes = printf "%s img-%s" $classes $tag}}
 {{ end }}
 
-<figure class="{{ $classes }}">
+<figure class="image-block{{ with .Title }} has-caption{{ end }} {{ $classes }}">
     <img loading="lazy" alt="{{ .Text }}" src="{{ $url }}">
-    {{- with .Title -}}
-    <figcaption>{{ . }}</figcaption>
-    {{- end -}}
+    {{- with .Title }}
+    <figcaption class="image-block-caption">
+        <span class="image-block-title">{{ . | markdownify }}</span>
+    </figcaption>
+    {{- end }}
 </figure>

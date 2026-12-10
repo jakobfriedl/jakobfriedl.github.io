@@ -47,7 +47,9 @@
 	<meta name="twitter:title" content="Protecting C2 Traffic in Nim">
 	<meta name="twitter:description" content="For the last couple of months, I have been working on building a command and control framework using the Nim programming language called Conquest. While the development of the tool is still actively ongoing, I am pretty happy with the design of the C2 communication between the team server and the framework’s agents. This blog post outlines how I am combining symmetric and asymmetric cryptography to secure C2 traffic, ensuring that both the confidentiality and integrity of the network packets are guaranteed.">
 
-    <link rel="stylesheet" href="/style.css" integrity="">
+    
+
+    <link rel="preload" href="/fonts/Hoover-Variable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css" integrity="">
 
 
 
@@ -231,7 +233,6 @@
     
 
     
-    <span> • </span>
      
  <span class="blog-meta-category">
     <a href="/categories/c2-dev/">
@@ -276,10 +277,6 @@
         <div class="blog-body">
 
             
-                <h2 class="blog-introduction-header" id="introduction">Introduction</h2>
-            
-
-            
             <div class="content-margin">
 
 
@@ -296,23 +293,14 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="Conquest" src="/img/c2-traffic-nim/0.png"></figure>
+<figure class="image-block ">
+    <img loading="lazy" alt="Conquest" src="/img/c2-traffic-nim/0.png">
+</figure>
 </p>
 
-<h2 id="packet-structure" class="header-anchor-wrapper">Packet Structure
-  <a href="#packet-structure" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h2 id="packet-structure" class="header-anchor-wrapper">
+  <a href="#packet-structure" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Packet Structure</span>
 </h2>
 
 <p>Conquest&rsquo;s C2 communication uses 4 distinct types of packets:</p>
@@ -330,142 +318,139 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="C2 Taffic using JSON" src="/img/c2-traffic-nim/1.png"></figure>
+<figure class="image-block ">
+    <img loading="lazy" alt="C2 Taffic using JSON" src="/img/c2-traffic-nim/1.png">
+</figure>
 </p>
 
-<h3 id="header" class="header-anchor-wrapper">Header
-  <a href="#header" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h3 id="header" class="header-anchor-wrapper">
+  <a href="#header" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Header</span>
 </h3>
 
 <p>To address these limitations, I decided to ditch the JSON approach and focused on essentially designing a binary protocol from scratch instead. Each packet consists of a fixed-size header and a variable-length body, with the header containing important unencrypted metadata that helps the recipient process the rest of the packet. Among other fields, it contains the 4-byte hex-identifier of the agent, which tells the team server which agent is polling for tasks or posting results. The variable-length payload body is encrypted using AES-256 GCM using a asymmetrically shared session key and a randomly generated initialization vector (IV), which is included in the header for every message. The GCM mode of operation creates the 16-byte Galois Message Authentication Code (GMAC), which is used to verify that the message has not been tampered with. The cryptographic implementations are more thoroughly explained in sections <a href="#key-exchange">Key Exchange</a> and <a href="#packet-encryption">Packet Encryption</a></p>
-<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">   0               1               2               3               4
-</span></span><span class="line"><span class="cl">   ├───────────────┴───────────────┴───────────────┴───────────────┤
-</span></span><span class="line"><span class="cl">4  │                          Magic Value                          │
-</span></span><span class="line"><span class="cl">   ├───────────────┬───────────────┬───────────────────────────────┤
-</span></span><span class="line"><span class="cl">8  │    Version    │  Packet Type  │         Packet Flags          │
-</span></span><span class="line"><span class="cl">   ├───────────────┴───────────────┴───────────────────────────────┤
-</span></span><span class="line"><span class="cl">12 │                         Payload Size                          │
-</span></span><span class="line"><span class="cl">   ├───────────────────────────────────────────────────────────────┤
-</span></span><span class="line"><span class="cl">16 │                           Agent ID                            │
-</span></span><span class="line"><span class="cl">   ├───────────────────────────────────────────────────────────────┤
-</span></span><span class="line"><span class="cl">20 │                       Sequence Number                         │
-</span></span><span class="line"><span class="cl">   ├───────────────────────────────────────────────────────────────┤
-</span></span><span class="line"><span class="cl">24 │                                                               │
-</span></span><span class="line"><span class="cl">28 │                        IV (12 bytes)                          │
-</span></span><span class="line"><span class="cl">32 │                                                               │
-</span></span><span class="line"><span class="cl">   ├───────────────────────────────────────────────────────────────┤
-</span></span><span class="line"><span class="cl">36 │                                                               │
-</span></span><span class="line"><span class="cl">40 │                   GMAC Authentication Tag                     │
-</span></span><span class="line"><span class="cl">44 │                          (16 bytes)                           │
-</span></span><span class="line"><span class="cl">48 │                                                               │
-</span></span><span class="line"><span class="cl">   └───────────────────────────────────────────────────────────────┘
-</span></span><span class="line"><span class="cl">                               [Header]</span></span></code></pre></div></div>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">text</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="ln"> 1</span><span class="cl">   0               1               2               3               4
+</span></span><span class="line"><span class="ln"> 2</span><span class="cl">   ├───────────────┴───────────────┴───────────────┴───────────────┤
+</span></span><span class="line"><span class="ln"> 3</span><span class="cl">4  │                          Magic Value                          │
+</span></span><span class="line"><span class="ln"> 4</span><span class="cl">   ├───────────────┬───────────────┬───────────────────────────────┤
+</span></span><span class="line"><span class="ln"> 5</span><span class="cl">8  │    Version    │  Packet Type  │         Packet Flags          │
+</span></span><span class="line"><span class="ln"> 6</span><span class="cl">   ├───────────────┴───────────────┴───────────────────────────────┤
+</span></span><span class="line"><span class="ln"> 7</span><span class="cl">12 │                         Payload Size                          │
+</span></span><span class="line"><span class="ln"> 8</span><span class="cl">   ├───────────────────────────────────────────────────────────────┤
+</span></span><span class="line"><span class="ln"> 9</span><span class="cl">16 │                           Agent ID                            │
+</span></span><span class="line"><span class="ln">10</span><span class="cl">   ├───────────────────────────────────────────────────────────────┤
+</span></span><span class="line"><span class="ln">11</span><span class="cl">20 │                       Sequence Number                         │
+</span></span><span class="line"><span class="ln">12</span><span class="cl">   ├───────────────────────────────────────────────────────────────┤
+</span></span><span class="line"><span class="ln">13</span><span class="cl">24 │                                                               │
+</span></span><span class="line"><span class="ln">14</span><span class="cl">28 │                        IV (12 bytes)                          │
+</span></span><span class="line"><span class="ln">15</span><span class="cl">32 │                                                               │
+</span></span><span class="line"><span class="ln">16</span><span class="cl">   ├───────────────────────────────────────────────────────────────┤
+</span></span><span class="line"><span class="ln">17</span><span class="cl">36 │                                                               │
+</span></span><span class="line"><span class="ln">18</span><span class="cl">40 │                   GMAC Authentication Tag                     │
+</span></span><span class="line"><span class="ln">19</span><span class="cl">44 │                          (16 bytes)                           │
+</span></span><span class="line"><span class="ln">20</span><span class="cl">48 │                                                               │
+</span></span><span class="line"><span class="ln">21</span><span class="cl">   └───────────────────────────────────────────────────────────────┘
+</span></span><span class="line"><span class="ln">22</span><span class="cl">                               [Header]</span></span></code></pre></div></div>
 
-<h3 id="task-packet" class="header-anchor-wrapper">Task Packet
-  <a href="#task-packet" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h3 id="task-packet" class="header-anchor-wrapper">
+  <a href="#task-packet" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Task Packet</span>
 </h3>
 
 <p>While the structure of the header stays the same across all packet types, it is the encrypted payload body that changes. When a new task is dispatched and fetched by an agent, a packet with the structure below is created. It contains the ID of the task, listener and command to be executed, as well as a list of arguments that have been passed to the command.</p>
-<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">   0               2               4               6               8
-</span></span><span class="line"><span class="cl">   ├───────────────┴───────────────┴───────────────┴───────────────┤
-</span></span><span class="line"><span class="cl">0  │                                                               |
-</span></span><span class="line"><span class="cl">   |                       Header (48 bytes)                       |
-</span></span><span class="line"><span class="cl">   |                                                               |
-</span></span><span class="line"><span class="cl">   ├───────────────────────────────┬───────────────────────────────┤
-</span></span><span class="line"><span class="cl">48 │            Task ID            │           Listener ID         │
-</span></span><span class="line"><span class="cl">   ├───────────────────────────────┼───────────────┬────────┬──────┤
-</span></span><span class="line"><span class="cl">56 |           Timestamp           │      CMD      │  ARGC  │      │
-</span></span><span class="line"><span class="cl">   ├───────────────────────────────┴───────────────┴────────┘      │
-</span></span><span class="line"><span class="cl">   │                                                               │
-</span></span><span class="line"><span class="cl">   │                           Argument 1                          │
-</span></span><span class="line"><span class="cl">   │                                                               │
-</span></span><span class="line"><span class="cl">   ├───────────────────────────────────────────────────────────────┤
-</span></span><span class="line"><span class="cl">   │                                                               │
-</span></span><span class="line"><span class="cl">   │                           Argument X                          │
-</span></span><span class="line"><span class="cl">   │                              ...                              │
-</span></span><span class="line"><span class="cl">?? │                                                               │
-</span></span><span class="line"><span class="cl">   └───────────────────────────────────────────────────────────────┘
-</span></span><span class="line"><span class="cl">                                [Task]</span></span></code></pre></div></div>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">text</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="ln"> 1</span><span class="cl">   0               2               4               6               8
+</span></span><span class="line"><span class="ln"> 2</span><span class="cl">   ├───────────────┴───────────────┴───────────────┴───────────────┤
+</span></span><span class="line"><span class="ln"> 3</span><span class="cl">0  │                                                               |
+</span></span><span class="line"><span class="ln"> 4</span><span class="cl">   |                       Header (48 bytes)                       |
+</span></span><span class="line"><span class="ln"> 5</span><span class="cl">   |                                                               |
+</span></span><span class="line"><span class="ln"> 6</span><span class="cl">   ├───────────────────────────────┬───────────────────────────────┤
+</span></span><span class="line"><span class="ln"> 7</span><span class="cl">48 │            Task ID            │           Listener ID         │
+</span></span><span class="line"><span class="ln"> 8</span><span class="cl">   ├───────────────────────────────┼───────────────┬────────┬──────┤
+</span></span><span class="line"><span class="ln"> 9</span><span class="cl">56 |           Timestamp           │      CMD      │  ARGC  │      │
+</span></span><span class="line"><span class="ln">10</span><span class="cl">   ├───────────────────────────────┴───────────────┴────────┘      │
+</span></span><span class="line"><span class="ln">11</span><span class="cl">   │                                                               │
+</span></span><span class="line"><span class="ln">12</span><span class="cl">   │                           Argument 1                          │
+</span></span><span class="line"><span class="ln">13</span><span class="cl">   │                                                               │
+</span></span><span class="line"><span class="ln">14</span><span class="cl">   ├───────────────────────────────────────────────────────────────┤
+</span></span><span class="line"><span class="ln">15</span><span class="cl">   │                                                               │
+</span></span><span class="line"><span class="ln">16</span><span class="cl">   │                           Argument X                          │
+</span></span><span class="line"><span class="ln">17</span><span class="cl">   │                              ...                              │
+</span></span><span class="line"><span class="ln">18</span><span class="cl">?? │                                                               │
+</span></span><span class="line"><span class="ln">19</span><span class="cl">   └───────────────────────────────────────────────────────────────┘
+</span></span><span class="line"><span class="ln">20</span><span class="cl">                                [Task]</span></span></code></pre></div></div>
 <p>The number of arguments the agent needs to process is indicated by the argument count (argc) field. The first byte of an argument defines the argument&rsquo;s type, such as <em>INT</em>, <em>STRING</em> or <em>BINARY</em>. While some argument types have fixed sized (boolean = 1 byte, integers = 4 bytes, &hellip;), variable-length arguments, such as strings or binary data are further prefixed with a 4-byte data length field that tells the recipient how many bytes they have to read until the next argument is defined. For example, the command <code>shell whoami /all</code> would produce the following packet body, before it would be encrypted.</p>
-<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">DE AD BE EF DE AD BE EF 12 34 56 78 01 00 02 00 06 00 00 00 77 68 6F 61 6D 69 00 04 00 00 00 2F 61 6C 6C  
-</span></span><span class="line"><span class="cl">└────┬────┘ └────┬────┘ └────┬────┘ └─┬─┘ └┤ └┤ └────┬────┘ └───────┬───────┘ └┤ └────┬────┘ └────┬────┘
-</span></span><span class="line"><span class="cl">   Task       Listener   Timestamp    │    │  │  Length: 6      &#39;whoami&#39;       │  Length: 4     &#39;/all&#39;
-</span></span><span class="line"><span class="cl">                                      │    │  │                                │
-</span></span><span class="line"><span class="cl">                       Command ID: &#39;shell&#39; │ Arg Type: String          Arg Type: String
-</span></span><span class="line"><span class="cl">                                           │
-</span></span><span class="line"><span class="cl">                                      Arg Count: 2</span></span></code></pre></div></div>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">text</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="ln">1</span><span class="cl">DE AD BE EF DE AD BE EF 12 34 56 78 01 00 02 00 06 00 00 00 77 68 6F 61 6D 69 00 04 00 00 00 2F 61 6C 6C  
+</span></span><span class="line"><span class="ln">2</span><span class="cl">└────┬────┘ └────┬────┘ └────┬────┘ └─┬─┘ └┤ └┤ └────┬────┘ └───────┬───────┘ └┤ └────┬────┘ └────┬────┘
+</span></span><span class="line"><span class="ln">3</span><span class="cl">   Task       Listener   Timestamp    │    │  │  Length: 6      &#39;whoami&#39;       │  Length: 4     &#39;/all&#39;
+</span></span><span class="line"><span class="ln">4</span><span class="cl">                                      │    │  │                                │
+</span></span><span class="line"><span class="ln">5</span><span class="cl">                       Command ID: &#39;shell&#39; │ Arg Type: String          Arg Type: String
+</span></span><span class="line"><span class="ln">6</span><span class="cl">                                           │
+</span></span><span class="line"><span class="ln">7</span><span class="cl">                                      Arg Count: 2</span></span></code></pre></div></div>
 
-<h3 id="result-packet" class="header-anchor-wrapper">Result Packet
-  <a href="#result-packet" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h3 id="result-packet" class="header-anchor-wrapper">
+  <a href="#result-packet" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Result Packet</span>
 </h3>
 
 <p>For each task that an agent executes, a result packet is sent to the team server. This packet is structured similarly to the task, with the difference being that it contains the task output instead of the arguments. The <em>Status</em> field indicates whether the task was completed successfully or if an error was encountered during the execution. The <em>Type</em> field informs the team server of the data type of the task output, with the options being <em>STRING</em>, <em>BINARY</em> or <em>NO_OUTPUT</em>. While string data would be displayed in the user interface to the operator, binary data could be written directly to a file.</p>
-<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">   0               2               4               6               8
-</span></span><span class="line"><span class="cl">   ├───────────────┴───────────────┴───────────────┴───────────────┤
-</span></span><span class="line"><span class="cl">0  │                                                               |
-</span></span><span class="line"><span class="cl">   |                       Header (48 bytes)                       |
-</span></span><span class="line"><span class="cl">   |                                                               |
-</span></span><span class="line"><span class="cl">   ├───────────────────────────────┬───────────────────────────────┤
-</span></span><span class="line"><span class="cl">48 │            Task ID            │           Listener ID         │
-</span></span><span class="line"><span class="cl">   ├───────────────────────────────┼───────────────┬────────┬──────┤
-</span></span><span class="line"><span class="cl">56 |           Timestamp           │      CMD      │ Status │ Type │
-</span></span><span class="line"><span class="cl">   ├───────────────────────────────┼───────────────┴────────┴──────┤
-</span></span><span class="line"><span class="cl">64 │            Length             │                               │
-</span></span><span class="line"><span class="cl">   ├───────────────────────────────┘                               │
-</span></span><span class="line"><span class="cl">   │                                                               │
-</span></span><span class="line"><span class="cl">   │                         Result Data                           │
-</span></span><span class="line"><span class="cl">?? │                                                               │
-</span></span><span class="line"><span class="cl">   └───────────────────────────────────────────────────────────────┘
-</span></span><span class="line"><span class="cl">                               [Result]</span></span></code></pre></div></div>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">text</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="ln"> 1</span><span class="cl">   0               2               4               6               8
+</span></span><span class="line"><span class="ln"> 2</span><span class="cl">   ├───────────────┴───────────────┴───────────────┴───────────────┤
+</span></span><span class="line"><span class="ln"> 3</span><span class="cl">0  │                                                               |
+</span></span><span class="line"><span class="ln"> 4</span><span class="cl">   |                       Header (48 bytes)                       |
+</span></span><span class="line"><span class="ln"> 5</span><span class="cl">   |                                                               |
+</span></span><span class="line"><span class="ln"> 6</span><span class="cl">   ├───────────────────────────────┬───────────────────────────────┤
+</span></span><span class="line"><span class="ln"> 7</span><span class="cl">48 │            Task ID            │           Listener ID         │
+</span></span><span class="line"><span class="ln"> 8</span><span class="cl">   ├───────────────────────────────┼───────────────┬────────┬──────┤
+</span></span><span class="line"><span class="ln"> 9</span><span class="cl">56 |           Timestamp           │      CMD      │ Status │ Type │
+</span></span><span class="line"><span class="ln">10</span><span class="cl">   ├───────────────────────────────┼───────────────┴────────┴──────┤
+</span></span><span class="line"><span class="ln">11</span><span class="cl">64 │            Length             │                               │
+</span></span><span class="line"><span class="ln">12</span><span class="cl">   ├───────────────────────────────┘                               │
+</span></span><span class="line"><span class="ln">13</span><span class="cl">   │                                                               │
+</span></span><span class="line"><span class="ln">14</span><span class="cl">   │                         Result Data                           │
+</span></span><span class="line"><span class="ln">15</span><span class="cl">?? │                                                               │
+</span></span><span class="line"><span class="ln">16</span><span class="cl">   └───────────────────────────────────────────────────────────────┘
+</span></span><span class="line"><span class="ln">17</span><span class="cl">                               [Result]</span></span></code></pre></div></div>
 <p>As far as the payload bodies of the other message types are concerned, the heartbeat message only contains the listener ID and a timestamp, while the registration payload includes information collected from the host the agent is running on, including username, hostname, IPv4 address, information about the operating system and information about the process the agent is running in. As with the command arguments, variable-length data fields contain a 4-byte prefix which defines the length of the data that follows. Alongside this metadata, the agent registration packet also contains the public key of the agent, which is then used by the team server to derive the AES encryption key, as outlined in the subsequent section in more detail.</p>
 
-<h2 id="key-exchange" class="header-anchor-wrapper">Key Exchange
-  <a href="#key-exchange" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h2 id="key-exchange" class="header-anchor-wrapper">
+  <a href="#key-exchange" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Key Exchange</span>
 </h2>
 
 <p>As mentioned before, the payload body of a network packet is serialized and encrypted. With symmetric ciphers like AES, the agent and team server have to agree on the same encryption key to process the data. However, the key exchange is far more difficult than just sending a randomly generated key over the network, as this would allow anyone to intercept and use it to decrypt and read the C2 traffic. The solution to this dilemma is public key cryptography. The server and all agents own a key pair, consisting of a private key that is kept secret and a public key which can be shared with everyone. The approach I originally considered was to use RSA<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>, where the agent generates an AES session key, encrypts it with the server&rsquo;s public key and then embeds the encrypted key into the registration packet. However, due to the large key size required and computational overhead, I opted to go with the more elegant X25519<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup> key exchange, which is based on elliptic-curve cryptography<sup id="fnref:3"><a href="#fn:3" class="footnote-ref" role="doc-noteref">3</a></sup>. On a high level, it involves the following steps:</p>
@@ -477,7 +462,16 @@
 </ol>
 <p>While the <em>Nim</em> language does not offer many battle-tested ECC libraries, it has some useful language features that made the implementation of the key exchange straightforward and elegant. Due to Nim&rsquo;s excellent interoperability with the C language via its foreign function interface (FFI), I was able to create a wrapper for the <a href="https://monocypher.org/">Monocypher</a> crypto-library to use it&rsquo;s X25519 implementation.</p>
 <p>Using the <code>{.compile.}</code> directive, the Monocypher library is directly included in the Nim build process, allowing the import of functions defined in the C source code using the <code>{.importc.}</code> pragma shown below.</p>
-<div class="code-block"><div class="highlight"><div class="chroma">
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">nim</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><div class="chroma">
 <table class="lntable" class="mc-table"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt"> 1
 </span><span class="lnt"> 2
@@ -516,7 +510,16 @@
 </div>
 </div></div>
 <p>Although it is possible to use the imported functions with their C types, it is preferred to implement wrapper functions that use Nim types instead, as shown using the <code>keyExchange</code> function below for example. This highly increases the comprehensibility of the code and makes it easier to use.</p>
-<div class="code-block"><div class="highlight"><div class="chroma">
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">nim</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><div class="chroma">
 <table class="lntable" class="mc-table"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span><span class="lnt">2
@@ -531,7 +534,16 @@
 </div>
 </div></div>
 <p>As mentioned before, the key exchange calculates a shared secret that is used for key derivation. This secret is, however, not suitable to be used as the encryption key, as it is not cryptographically random. To derive a session key, the secret is hashed using the Blake2B hashing algorithm along with some other information, such as the public keys and a message, to create a secure 32-byte key.</p>
-<div class="code-block"><div class="highlight"><div class="chroma">
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">nim</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><div class="chroma">
 <table class="lntable" class="mc-table"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt"> 1
 </span><span class="lnt"> 2
@@ -586,7 +598,16 @@
 </div>
 </div></div>
 <p>With the actual key derivation covered, one question remains: How do the agent and the team server exchange their public keys? As the agent initiates the C2 communication, I needs to have the server&rsquo;s public key embedded into it&rsquo;s binary to avoid unnecessary network handshakes. This is straightforward to implement, thanks to Nim&rsquo;s <em>compile-time variables</em>. By adding the <code>-d</code> flag to the Nim compiler, we can pass values to variables that are defined using the <code>{.strdefine.}</code> or <code>{.intdefine.}</code> pragmas, making this feature incredibly useful for adding listener configuration to the agent or embedding the server&rsquo;s public key.</p>
-<div class="code-block"><div class="highlight"><div class="chroma">
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">nim</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><div class="chroma">
 <table class="lntable" class="mc-table"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span><span class="lnt">2
@@ -599,7 +620,16 @@
 </div>
 </div></div>
 <p>In addition to processing compiler flags passed to the command-line, Nim also checks for configuration files named <code>nim.cfg</code> or <code>config.nims</code> in the current directory. I implemented an agent build process into Conquest, where this configuration file is overwritten with the relevant information, such as the IP address and port of the listener or the standard sleep delay. For the above-mentioned compile-time define pragmas, a <code>nim.cfg</code> file could look like the following.</p>
-<div class="code-block"><div class="highlight"><div class="chroma">
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">nim</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><div class="chroma">
 <table class="lntable" class="mc-table"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span><span class="lnt">2
@@ -638,43 +668,51 @@
 </div>
 
 <p>When the agent is executed, it generates its own key pair. Using the newly created private key and the servers&rsquo; public key, it subsequently derives the session key used for the packet encryption. At that point, the agent can wipe its own private key from memory, as it is no longer needed. For the server to be able to derive the same session key, the agent includes its public key in the registration packet.</p>
-<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">   0               4               8              12              16
-</span></span><span class="line"><span class="cl">   ├───────────────┴───────────────┴───────────────┴───────────────┤
-</span></span><span class="line"><span class="cl">0  │                                                               |
-</span></span><span class="line"><span class="cl">   |                       Header (48 bytes)                       |
-</span></span><span class="line"><span class="cl">   |                                                               |
-</span></span><span class="line"><span class="cl">   ├───────────────────────────────────────────────────────────────┤
-</span></span><span class="line"><span class="cl">48 │                       Agent Public Key                        │
-</span></span><span class="line"><span class="cl">   │                          (32 bytes)                           │
-</span></span><span class="line"><span class="cl">   ├───────────────────────────────────────────────────────────────┤
-</span></span><span class="line"><span class="cl">80 │                                                               │
-</span></span><span class="line"><span class="cl">   │                                                               │
-</span></span><span class="line"><span class="cl">   │                      Encrypted Metadata                       │
-</span></span><span class="line"><span class="cl">   │                                                               │
-</span></span><span class="line"><span class="cl">   │                                                               │
-</span></span><span class="line"><span class="cl">?? │                                                               │
-</span></span><span class="line"><span class="cl">   └───────────────────────────────────────────────────────────────┘
-</span></span><span class="line"><span class="cl">                            [Registration]</span></span></code></pre></div></div>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">text</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="ln"> 1</span><span class="cl">   0               4               8              12              16
+</span></span><span class="line"><span class="ln"> 2</span><span class="cl">   ├───────────────┴───────────────┴───────────────┴───────────────┤
+</span></span><span class="line"><span class="ln"> 3</span><span class="cl">0  │                                                               |
+</span></span><span class="line"><span class="ln"> 4</span><span class="cl">   |                       Header (48 bytes)                       |
+</span></span><span class="line"><span class="ln"> 5</span><span class="cl">   |                                                               |
+</span></span><span class="line"><span class="ln"> 6</span><span class="cl">   ├───────────────────────────────────────────────────────────────┤
+</span></span><span class="line"><span class="ln"> 7</span><span class="cl">48 │                       Agent Public Key                        │
+</span></span><span class="line"><span class="ln"> 8</span><span class="cl">   │                          (32 bytes)                           │
+</span></span><span class="line"><span class="ln"> 9</span><span class="cl">   ├───────────────────────────────────────────────────────────────┤
+</span></span><span class="line"><span class="ln">10</span><span class="cl">80 │                                                               │
+</span></span><span class="line"><span class="ln">11</span><span class="cl">   │                                                               │
+</span></span><span class="line"><span class="ln">12</span><span class="cl">   │                      Encrypted Metadata                       │
+</span></span><span class="line"><span class="ln">13</span><span class="cl">   │                                                               │
+</span></span><span class="line"><span class="ln">14</span><span class="cl">   │                                                               │
+</span></span><span class="line"><span class="ln">15</span><span class="cl">?? │                                                               │
+</span></span><span class="line"><span class="ln">16</span><span class="cl">   └───────────────────────────────────────────────────────────────┘
+</span></span><span class="line"><span class="ln">17</span><span class="cl">                            [Registration]</span></span></code></pre></div></div>
 <p>When the server deserializes and parses the registration packet, it uses its own private key and the agent&rsquo;s public key to derive the same session key and stores it in a database. Following this exchange, all communication between an agent and the server is encrypted using this session key as explained in the following section.</p>
 
-<h2 id="packet-encryption" class="header-anchor-wrapper">Packet Encryption
-  <a href="#packet-encryption" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h2 id="packet-encryption" class="header-anchor-wrapper">
+  <a href="#packet-encryption" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Packet Encryption</span>
 </h2>
 
 <p>With the key exchange completed, what follows is the encryption of a network packet&rsquo;s body using the AES-256 block cipher in the <em>Galois/Counter Mode (GCM)</em> mode of operation<sup id="fnref:4"><a href="#fn:4" class="footnote-ref" role="doc-noteref">4</a></sup><sup id="fnref:5"><a href="#fn:5" class="footnote-ref" role="doc-noteref">5</a></sup>. GCM provides authenticated encryption with associated data (AEAD), ensuring that both confidentiality and integrity are guaranteed. This is achieved by combining the Counter Mode (CTR) for encryption and GHASH for authentication. In addition to encrypting the data, an authentication tag, also known as <em>Galois Message Authentication Code (GMAC)</em> is calculated based on the encrypted data and additional authenticated data (AAD). AAD is any unencrypted data, for which integrity and authenticity should be ensured, such as the <em>sequence number</em> that prevents packet replay attacks. If the ciphertext or sequence number of a packet are modified before it is received, the recipient&rsquo;s recalculation of the 16-byte GMAC will not match the tag included in the packet header, allowing the server or agent to detect tampering and discard the packet.</p>
 <p>The <code>nimcrypto</code> library provides a easy-to-use AES-GCM implementation in Nim. As mentioned before, the packet&rsquo;s sequence number is added as AAD to ensure that modifications made to it are detected.</p>
-<div class="code-block"><div class="highlight"><div class="chroma">
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">nim</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><div class="chroma">
 <table class="lntable" class="mc-table"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt"> 1
 </span><span class="lnt"> 2
@@ -750,23 +788,14 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="Registration packet bytes" src="/img/c2-traffic-nim/reg.png"></figure>
+<figure class="image-block ">
+    <img loading="lazy" alt="Registration packet bytes" src="/img/c2-traffic-nim/reg.png">
+</figure>
 </p>
 
-<h2 id="demo" class="header-anchor-wrapper">Demo
-  <a href="#demo" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h2 id="demo" class="header-anchor-wrapper">
+  <a href="#demo" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Demo</span>
 </h2>
 
 <p>This section&rsquo;s purpose is to showcase the C2 traffic generated by the Conquest framework, parts of the user interface and some of the implemented commands and modules.</p>
@@ -777,8 +806,9 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="Executing whoami /all" src="/img/c2-traffic-nim/whoami.png"></figure>
+<figure class="image-block ">
+    <img loading="lazy" alt="Executing whoami /all" src="/img/c2-traffic-nim/whoami.png">
+</figure>
 </p>
 <p>
 
@@ -787,8 +817,9 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="Filesystem operations" src="/img/c2-traffic-nim/fs.png"></figure>
+<figure class="image-block ">
+    <img loading="lazy" alt="Filesystem operations" src="/img/c2-traffic-nim/fs.png">
+</figure>
 </p>
 <p>
 
@@ -797,23 +828,14 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="Conquest traffic" src="/img/c2-traffic-nim/traffic.png"></figure>
+<figure class="image-block ">
+    <img loading="lazy" alt="Conquest traffic" src="/img/c2-traffic-nim/traffic.png">
+</figure>
 </p>
 
-<h2 id="closing-remarks" class="header-anchor-wrapper">Closing Remarks
-  <a href="#closing-remarks" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h2 id="closing-remarks" class="header-anchor-wrapper">
+  <a href="#closing-remarks" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Closing Remarks</span>
 </h2>
 
 <p>Even though I find myself constantly rewriting parts of Conquest, such as the module system or serialization logic, I feel that the cryptographic aspect of the C2 traffic is pretty well designed and doesn&rsquo;t require too many improvements for now. Finishing the <a href="https://certs.zeropointsecurity.co.uk/fe4f999f-47c7-47f4-83be-c874ccddf6fa">CRTO</a> course and getting to know my way around Cobalt Strike, has sparked many more ideas I want to implement in my own framework, such as a functional token impersonation system. This project is currently closed-source, as I want to work on it privately until I feel like it&rsquo;s established enough to deserve a proper release. This will, however, not stop me from documenting my development journey with blog posts when I&rsquo;m hitting milestones on certain technical implementations.</p>

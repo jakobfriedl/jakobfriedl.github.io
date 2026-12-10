@@ -8,3 +8,5 @@ ordered = false
 
 [highlight]
 noClasses = false
+lineNos = true
+lineNumbersInTable = false

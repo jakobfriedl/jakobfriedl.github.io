@@ -47,7 +47,9 @@
 	<meta name="twitter:title" content="Extending Conquest using Python Modules">
 	<meta name="twitter:description" content="Command and control (C2) frameworks are sometimes also referred to as post-exploitation frameworks. This is because they enable their users to execute post-exploitation capabilities on compromised systems. To make the use of these capabilities as easy as possible, Conquest offers an advanced module system for extending the framework with Beacon Object Files or other third-party offensive tooling. This blog post showcases the creation of new commands using the Python API and serves as reference material for Conquest module development.">
 
-    <link rel="stylesheet" href="/style.css" integrity="">
+    
+
+    <link rel="preload" href="/fonts/Hoover-Variable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css" integrity="">
 
 
 
@@ -231,7 +233,6 @@
     
 
     
-    <span> • </span>
      
  <span class="blog-meta-category">
     <a href="/categories/c2-dev/">
@@ -277,10 +278,6 @@
         <div class="blog-body">
 
             
-                <h2 class="blog-introduction-header" id="introduction">Introduction</h2>
-            
-
-            
             <div class="content-margin">
 
 
@@ -296,23 +293,14 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="Conquest Python Module" src="/img/c2-module-system/1.png"></figure>
+<figure class="image-block ">
+    <img loading="lazy" alt="Conquest Python Module" src="/img/c2-module-system/1.png">
+</figure>
 </p>
 
-<h2 id="the-bare-minimum" class="header-anchor-wrapper">The Bare Minimum
-  <a href="#the-bare-minimum" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h2 id="the-bare-minimum" class="header-anchor-wrapper">
+  <a href="#the-bare-minimum" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">The Bare Minimum</span>
 </h2>
 
 <p>The primary reason why post-exploitation capabilities are usually out-sourced to third party tools is because this allows the C2 agent to remain as lightweight as possible. The more code and features the agent contains, the larger its detection surface, so the focus is to limit the built-in functionality to the bare minimum. This includes essential features such as being able to send data back to the team server via a network protocol between sleep cycles, basic target reconnaissance, self-termination and some sort of task execution mechanism. Other capabilities, such as techniques for performing local and remote situational awareness, code execution and post-exploitation are either optionally enabled or fully external. In Conquest, certain modules can be selected during payload generation to be included in the agent in order to keep the agent size reduced to the essentials when specific capabilities are not needed during an engagement. Shown in the screenshot below, these <em>modules</em> include filesystem operations, file transfer, token manipulation and most importantly, different techniques to execute code or additional tools. In the next section, we will take a closer look at one of the most widely used: <em>Beacon Object Files</em>.</p>
@@ -323,23 +311,17 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="Conquest Core Modules" src="/img/c2-module-system/0.png"><figcaption>Conquest Core Modules</figcaption></figure>
+<figure class="image-block has-caption ">
+    <img loading="lazy" alt="Conquest Core Modules" src="/img/c2-module-system/0.png">
+    <figcaption class="image-block-caption">
+        <span class="image-block-title">Conquest Core Modules</span>
+    </figcaption>
+</figure>
 </p>
 
-<h2 id="post-exploitation-using-beacon-object-files" class="header-anchor-wrapper">Post-Exploitation using Beacon Object Files
-  <a href="#post-exploitation-using-beacon-object-files" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h2 id="post-exploitation-using-beacon-object-files" class="header-anchor-wrapper">
+  <a href="#post-exploitation-using-beacon-object-files" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Post-Exploitation using Beacon Object Files</span>
 </h2>
 
 <p>A Beacon Object File (BOF) is a small, compiled C program that utilizes internal Beacon API functions to execute post-exploitation capabilities directly within a C2 agent&rsquo;s process. Rather than spawning a new process, a COFF/BOF loader parses the <code>.o</code> file, resolves external symbol and Beacon API references and executes the resulting position-independent code (PIC) directly in memory<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>. Once execution completes, the memory allocated for the object file is released. This way of executing code has significant OPSEC benefits, as it avoids the noisy fork&amp;run pattern common to process injection techniques and leaves a minimal footprint on the compromised system. However, this approach comes with tradeoffs. Since BOFs run in-process, a crash or unhandled exception will kill the agent along with it, potentially causing the operator to lose access to the target entirely. Additionally, BOFs cannot use the C runtime, as they are unlinked object files where all symbol references for Windows APIs and Beacon API functions are resolved dynamically by the object file loader at runtime. This makes implementing anything beyond simple, self-contained tasks considerably more involved<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup>.</p>
@@ -352,19 +334,9 @@
 <li><a href="https://github.com/mertdas/PrivKit">PrivKit</a></li>
 </ul>
 
-<h2 id="module-system-architecture" class="header-anchor-wrapper">Module System Architecture
-  <a href="#module-system-architecture" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h2 id="module-system-architecture" class="header-anchor-wrapper">
+  <a href="#module-system-architecture" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Module System Architecture</span>
 </h2>
 
 <p>Conquest&rsquo;s module system allows users to turn their favourite BOFs into complete agent commands using a powerful Python Scripting API. The client features a built-in Python engine based on <code>nimpy</code> which loads and processes Python modules that are uploaded using the <em>Script Manager</em> view. The commands defined in these files are added to the specified command groups or modules. The difference between these two concepts is the following:</p>
@@ -383,8 +355,12 @@
 
 
 
-<figure class=" img-dark">
-    <img loading="lazy" alt="Module System Architecture" src="/img/c2-module-system/arch-dark.png#dark"><figcaption>Conquest Module System Architecture</figcaption></figure>
+<figure class="image-block has-caption  img-dark">
+    <img loading="lazy" alt="Module System Architecture" src="/img/c2-module-system/arch-dark.png#dark">
+    <figcaption class="image-block-caption">
+        <span class="image-block-title">Conquest Module System Architecture</span>
+    </figcaption>
+</figure>
 
 
 
@@ -396,23 +372,17 @@
 
 
 
-<figure class=" img-light">
-    <img loading="lazy" alt="Module System Architecture" src="/img/c2-module-system/arch-light.png#light"><figcaption>Conquest Module System Architecture</figcaption></figure>
+<figure class="image-block has-caption  img-light">
+    <img loading="lazy" alt="Module System Architecture" src="/img/c2-module-system/arch-light.png#light">
+    <figcaption class="image-block-caption">
+        <span class="image-block-title">Conquest Module System Architecture</span>
+    </figcaption>
+</figure>
 </p>
 
-<h2 id="creating-commands" class="header-anchor-wrapper">Creating Commands
-  <a href="#creating-commands" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h2 id="creating-commands" class="header-anchor-wrapper">
+  <a href="#creating-commands" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Creating Commands</span>
 </h2>
 
 <p>With the theory covered, this part of the blog post shows practical examples of how the Conquest Python API can be used to create commands and add them to the framework. Creating a command normally involves four steps.</p>
@@ -423,7 +393,16 @@
 <li><em>Command registration</em>: Command needs to be registered to a command group or optionally a module.</li>
 </ol>
 <p>Every Conquest module starts with the imports at the top. The <code>conquest</code> module is required to access the Python API, but any other standard Python libraries can be added as well.</p>
-<div class="code-block"><div class="highlight"><div class="chroma">
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">python</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><div class="chroma">
 <table class="lntable" class="mc-table"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span><span class="lnt">2
@@ -434,19 +413,9 @@
 </div>
 </div></div>
 
-<h3 id="command-definition" class="header-anchor-wrapper">Command Definition
-  <a href="#command-definition" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h3 id="command-definition" class="header-anchor-wrapper">
+  <a href="#command-definition" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Command Definition</span>
 </h3>
 
 <p>Although not necessarily required, it is recommended to assign the command definition to a variable. The outer parentheses allow for clean line continuation when chaining multiple API calls together. The <code>createCommand</code> function takes the following arguments:</p>
@@ -487,7 +456,16 @@
 	</tbody>
 </table>
 <p>This blog post takes the <code>scshell</code> command as an example, which wraps a variation of the <a href="https://github.com/Mr-Un1k0d3r/SCShell">SCShell</a> BOF. This technique enables lateral movement via SMB without the need for creating a service on the target system.</p>
-<div class="code-block"><div class="highlight"><div class="chroma">
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">python</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><div class="chroma">
 <table class="lntable" class="mc-table"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">3
 </span><span class="lnt">4
@@ -508,19 +486,9 @@
 </div>
 </div></div>
 
-<h3 id="command-arguments" class="header-anchor-wrapper">Command Arguments
-  <a href="#command-arguments" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h3 id="command-arguments" class="header-anchor-wrapper">
+  <a href="#command-arguments" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Command Arguments</span>
 </h3>
 
 <p>Arguments passed to a command must be defined in the Python module. Conquest supports four data types (string, int, bool, and file) and each argument can be defined as either a positional or flag argument and marked as required or optional. The following arguments can be set:</p>
@@ -566,7 +534,16 @@
 	</tbody>
 </table>
 <p>In the case of <code>scshell</code>, the following arguments are supported.</p>
-<div class="code-block"><div class="highlight"><div class="chroma">
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">python</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><div class="chroma">
 <table class="lntable" class="mc-table"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt"> 9
 </span><span class="lnt">10
@@ -583,19 +560,9 @@
 </div>
 </div></div>
 
-<h3 id="command-handler" class="header-anchor-wrapper">Command Handler
-  <a href="#command-handler" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h3 id="command-handler" class="header-anchor-wrapper">
+  <a href="#command-handler" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Command Handler</span>
 </h3>
 
 <p>For BOF wrappers, the command handler is the most critical part of the command definition, as it is responsible for tasking the agent to load and execute a BOF with the correct arguments. Since <code>execute_alias</code> internally dispatches the <code>bof</code> command, the handler must construct a hex-encoded argument string that matches the argument layout expected by the object file. The handler is a function that takes three arguments:</p>
@@ -626,7 +593,16 @@
 	</tbody>
 </table>
 <p>Within the handler, Conquest&rsquo;s Python API provides a set of <code>get_&lt;type&gt;</code> functions to extract individual arguments from the args list by index, in the same order they were defined on the command. This step also allows for additional validation and preprocessing. For instance, this includes handling mutually exclusive flags or converting string options to integer values before passing them to the BOF.</p>
-<div class="code-block"><div class="highlight"><div class="chroma">
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">python</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><div class="chroma">
 <table class="lntable" class="mc-table"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt"> 1
 </span><span class="lnt"> 2
@@ -697,10 +673,23 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="SCShell BOF entry point" src="/img/c2-module-system/3.png"><figcaption>Entry point of the `scshell` BOF.</figcaption></figure>
+<figure class="image-block has-caption ">
+    <img loading="lazy" alt="SCShell BOF entry point" src="/img/c2-module-system/3.png">
+    <figcaption class="image-block-caption">
+        <span class="image-block-title">Entry point of the <code>scshell</code> BOF.</span>
+    </figcaption>
+</figure>
 </p>
-<div class="code-block"><div class="highlight"><div class="chroma">
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">python</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><div class="chroma">
 <table class="lntable" class="mc-table"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">12
 </span><span class="lnt">13
@@ -721,7 +710,16 @@
 </div>
 </div></div>
 <p>Finally, the <code>bof</code> command is executed as an alias with the hex string as the argument.</p>
-<div class="code-block"><div class="highlight"><div class="chroma">
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">python</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><div class="chroma">
 <table class="lntable" class="mc-table"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">19
 </span><span class="lnt">20
@@ -736,7 +734,16 @@
 </div>
 </div></div>
 <p>The handler function is assigned to the command using <code>setHandler</code>.</p>
-<div class="code-block"><div class="highlight"><div class="chroma">
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">python</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><div class="chroma">
 <table class="lntable" class="mc-table"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">14
 </span></code></pre></td>
@@ -752,10 +759,23 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="Shutdown BOF entry point" src="/img/c2-module-system/4.png"><figcaption>Entry point of the `shutdown` BOF.</figcaption></figure>
+<figure class="image-block has-caption ">
+    <img loading="lazy" alt="Shutdown BOF entry point" src="/img/c2-module-system/4.png">
+    <figcaption class="image-block-caption">
+        <span class="image-block-title">Entry point of the <code>shutdown</code> BOF.</span>
+    </figcaption>
+</figure>
 </p>
-<div class="code-block"><div class="highlight"><div class="chroma">
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">python</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><div class="chroma">
 <table class="lntable" class="mc-table"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt"> 1
 </span><span class="lnt"> 2
@@ -830,23 +850,22 @@
 </div>
 </div></div>
 
-<h3 id="command-registration" class="header-anchor-wrapper">Command Registration
-  <a href="#command-registration" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h3 id="command-registration" class="header-anchor-wrapper">
+  <a href="#command-registration" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Command Registration</span>
 </h3>
 
 <p>In order to be able to actually use the defined command, it needs to be added to a command group using the <code>registerToGroup</code> API. If the group name passed to the function does not exist, a new group with that name will be created.</p>
-<div class="code-block"><div class="highlight"><div class="chroma">
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">python</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><div class="chroma">
 <table class="lntable" class="mc-table"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">15
 </span></code></pre></td>
@@ -855,7 +874,16 @@
 </div>
 </div></div>
 <p>Overall, the full <code>scshell.py</code> module looks as follows.</p>
-<div class="code-block"><div class="highlight"><div class="chroma">
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">python</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><div class="chroma">
 <table class="lntable" class="mc-table"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt"> 1
 </span><span class="lnt"> 2
@@ -943,8 +971,9 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="SCShell help" src="/img/c2-module-system/5.png"></figure>
+<figure class="image-block ">
+    <img loading="lazy" alt="SCShell help" src="/img/c2-module-system/5.png">
+</figure>
 </p>
 <p>
 
@@ -953,23 +982,14 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="SCShell command execution" src="/img/c2-module-system/6.png"></figure>
+<figure class="image-block ">
+    <img loading="lazy" alt="SCShell command execution" src="/img/c2-module-system/6.png">
+</figure>
 </p>
 
-<h2 id="conclusion" class="header-anchor-wrapper">Conclusion
-  <a href="#conclusion" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h2 id="conclusion" class="header-anchor-wrapper">
+  <a href="#conclusion" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Conclusion</span>
 </h2>
 
 <p>Anyone who has read until now should be properly equipped to create their own Conquest post-exploitation modules, so feel free to wrap your favourite BOFs and share them with the world. This is the easiest way to make the <em>Conquest</em> framework more powerful. Consider the following material to learn more about the Python API and module system.</p>

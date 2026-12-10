@@ -1,0 +1,50 @@
+@mixin chamfer($size) {
+  clip-path: polygon(
+    $size 0,
+    calc(100% - #{$size}) 0,
+    100% $size,
+    100% calc(100% - #{$size}),
+    calc(100% - #{$size}) 100%,
+    $size 100%,
+    0 calc(100% - #{$size}),
+    0 $size
+  );
+}
+
+@mixin chamfer-custom($tl, $tr, $br, $bl) {
+  clip-path: polygon(
+    $tl 0,
+    calc(100% - #{$tr}) 0,
+    100% $tr,
+    100% calc(100% - #{$br}),
+    calc(100% - #{$br}) 100%,
+    $bl 100%,
+    0 calc(100% - #{$bl}),
+    0 $tl
+  );
+}
+
+// Chamfered border: outer element acts as the border (bg = border-color),
+// ::after pseudo acts as the fill (inset by border-width, bg = fill-color).
+// Content sits above ::after via z-index.
+// $size: chamfer cut, $border: border width, $border-color: border color, $fill: inner bg
+@mixin chamfer-border($size, $border, $border-color, $fill) {
+  position: relative;
+  @include chamfer($size);
+  background-color: $border-color;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: $border;
+    background-color: $fill;
+    @include chamfer(calc(#{$size} - #{$border}));
+    z-index: 0;
+  }
+
+  // All direct children sit above the ::after fill
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+}

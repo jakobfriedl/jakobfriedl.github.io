@@ -15,21 +15,60 @@
 
 .code-block {
   border: 1px solid var(--color-border);
-  border-radius: 0.5rem;
+  border-radius: 0;
   overflow: hidden;
   @include my-4;
 
-  // Reset the default .highlight container styles; the wrapper owns them.
   .highlight {
     margin: 0;
     border: none;
     border-radius: 0;
   }
 
-  // Reset plain <pre> margin for no-language blocks (no .highlight wrapper).
   > pre {
     margin: 0;
     border-radius: 0;
+  }
+}
+
+.code-block-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.4rem 1rem;
+  background-color: var(--color-code-header-bg);
+  border-bottom: 1px solid var(--color-border);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+}
+
+.code-block-lang {
+  text-transform: lowercase;
+  letter-spacing: 0.03em;
+  color: var(--color-text-secondary);
+}
+
+.code-block-copy {
+  background: none;
+  border: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  padding: 0.15rem;
+  display: flex;
+  align-items: center;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: var(--color-link);
+  }
+
+  svg {
+    transition: filter 0.15s ease, opacity 0.15s ease;
+  }
+
+  &.blurring svg {
+    filter: blur(4px);
+    opacity: 0;
   }
 }
 
@@ -42,7 +81,7 @@ pre.chroma {
   overflow-x: auto;
 
   code {
-    font-size: 0.85em;
+    font-size: 1em;
     display: block;
   }
 }

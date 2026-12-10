@@ -12,7 +12,6 @@
     {{ end }}
 
     {{ if .Params.categories }}
-    <span> • </span>
     {{ partial "categories.html" .Page }}
     {{ end }}
 </div>
@@ -35,10 +34,6 @@
 <div class="post-layout">
     <div class="post-body">
         <div class="blog-body">
-
-            {{ if $is_blog_post }}
-                <h2 class="blog-introduction-header" id="introduction">Introduction</h2>
-            {{ end }}
 
             {{ if .Content }}
             <div class="content-margin">

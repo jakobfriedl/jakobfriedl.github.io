@@ -1,7 +1,5 @@
 {{- $lang := .Type | default "" -}}
 
-{{/* Rebuild the options string from the fenced block attributes
-     e.g. ```nim {lineNos=table} becomes "lineNos=table" */}}
 {{- $opts := slice -}}
 {{- range $k, $v := .Options -}}
   {{- $opts = $opts | append (printf "%s=%v" $k $v) -}}
@@ -10,5 +8,16 @@
 
 {{- $highlighted := transform.Highlight .Inner $lang $optsStr -}}
 <div class="code-block">
+  {{ if $lang -}}
+  <div class="code-block-header">
+    <span class="code-block-lang">{{ $lang }}</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div>
+  {{- end }}
   {{- $highlighted -}}
 </div>

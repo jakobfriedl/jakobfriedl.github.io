@@ -47,7 +47,9 @@
 	<meta name="twitter:title" content="High-Level Red Team Training: Cybernetics &amp; APTLabs Review">
 	<meta name="twitter:description" content="A few months ago, I published a blog post where I reviewed the first three HackTheBox Pro Labs that I completed in summer 2023: Offshore, RastaLabs and Zephyr. Over the winter months of this year, I took on the challenge to complete the two remaining advanced labs: Cybernetics and APTLabs. They are both rated as highly challenging, realistic and modern training environments for red team operators and penetration testers.">
 
-    <link rel="stylesheet" href="/style.css" integrity="">
+    
+
+    <link rel="preload" href="/fonts/Hoover-Variable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css" integrity="">
 
 
 
@@ -224,7 +226,6 @@
     
 
     
-    <span> • </span>
      
  <span class="blog-meta-category">
     <a href="/categories/hackthebox/">
@@ -262,10 +263,6 @@
         <div class="blog-body">
 
             
-                <h2 class="blog-introduction-header" id="introduction">Introduction</h2>
-            
-
-            
             <div class="content-margin">
 
 
@@ -282,60 +279,31 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="Header" src="/img/htb-labs-2/labs.png"></figure>
+<figure class="image-block ">
+    <img loading="lazy" alt="Header" src="/img/htb-labs-2/labs.png">
+</figure>
 </p>
 
-<h2 id="cybernetics-advanced-ad" class="header-anchor-wrapper">Cybernetics: Advanced AD
-  <a href="#cybernetics-advanced-ad" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h2 id="cybernetics-advanced-ad" class="header-anchor-wrapper">
+  <a href="#cybernetics-advanced-ad" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Cybernetics: Advanced AD</span>
 </h2>
 
 <p>Being considered the &ldquo;easier&rdquo; lab of the two, Cybernetics was the first network that was tackled. This Red Team Operator Level 2 lab simulates a red team engagement against a massive and immersive corporate Active Directory environment. The lab is huge: 28 hosts, split up in 5 different domains and 25 distinct flags to collect while moving laterally through the network. As always, the end goal is to obtain Domain Admin privileges on all domains and collect the flags that are planted along the way. While there are a few web applications that are needed to be exploited to progress in the lab, most of the attacks in Cybernetics revolve around Active Directory exploitation, privilege escalation and lateral movement. A huge aspect of the lab which hadn&rsquo;t been covered in the previous ones is the usage of AD Certificate Services to issue certificates and use them for authentication. In order to log in to some of the machines, a valid certificate needs to be presented as a second authentication factor. I personally had to set up a secondary Windows virtual machine, which I used to request and store the certificates. Yet another interesting usage of this technology was the ability to request Code-Signing certificates to execute malicious code under a trusted signature. Cybernetics also simulates real users that are targeted through phishing attacks. The attacker is required to create a malicious document that is sent to the victim and then execute the payload on the victim&rsquo;s machine. Of course, the lab also includes it&rsquo;s fair share of Kerberos attacks, such as the classic resource-based constrained delegation attack, which had become a favourite of mine, as well as SQL Server attacks that exploit linked database servers on separated domains.</p>
 <p>All in all, I would probably consider Cybernetics to be my favourite Pro Lab out of all of them, due to it&rsquo;s size, variety of attack vectors and the fact that is not frustratingly difficult, but still challenging enough to be learned from. Cybernetics required me to take my researching skills to the next level, working with technologies that I had never used or even heard of before. I had to improve my situational awareness and learn to keep track of all valuable information that was collected. For anyone interested in trying this lab, I highly recommend using a proper command and control framework, like <a href="https://github.com/HavocFramework/Havoc/">Havoc</a>, since it drastically simplifies managing compromised hosts, keeping persistence and provides built-in tools to move laterally. For note-taking, I personally use <a href="https://www.notion.so/product">Notion</a>, since it makes it easy for me to organize my notes based on hosts and domains, as well as to keep track of the credentials and flags that I have collected.</p>
 
-<h2 id="aptlabs-hardcore-threat-simulation" class="header-anchor-wrapper">APTLabs: Hardcore Threat Simulation
-  <a href="#aptlabs-hardcore-threat-simulation" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h2 id="aptlabs-hardcore-threat-simulation" class="header-anchor-wrapper">
+  <a href="#aptlabs-hardcore-threat-simulation" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">APTLabs: Hardcore Threat Simulation</span>
 </h2>
 
 <p>Cybernetics was already quite a challenge, due to the variety of new attack vectors and technologies that I had not been familiar with. Little did I know how much harder the final lab was going to be. APTLabs takes it&rsquo;s name from the abbreviation APT, which stands for Advanced Persistent Threat. An APT is a group of highly skilled and motivated attackers that are usually sponsored by a nation state. They are known to be extremely stealthy and persistent, often staying in a network for months or even years without being detected. This Red Team Operator Level 3 lab simulates an attack of an external threat actor against the fictitious service provider Gigantic Hosting. The hosts in APTLabs are fully hardened, patched and are not exploitable using CVEs and exploits found on the Internet. Each of the 18 hosts in the lab could be considered a &ldquo;Insane&rdquo;-rated HackTheBox standalone machine. The network is split into 5 domains with their own Active Directory environment each. The goal is to obtain Domain Admin privileges wherever possible and collect the 20 flags that are placed throughout the network.</p>
 <p>APTLabs requires a lot of enumeration, research and creativity. The lab is designed to be as realistic as possible, which means that there are plenty of modern defense mechanisms in place that restrict the freedom of the adversary. These security mechanisms include multi-factor authentication, AppLocker, JEA and many more. All attacks on the network are highly sophisticated and advanced, often requiring multiple steps to be chained together. For instance, there is a lot of focus set on relaying or spoofing attacks. This usually involves coercing authentication from one host to target, in order to compromise it or capturing credentials by utilising man-in-the-middle attacks. Plenty of Active Directory and Kerberos attack vectors are covered, but they usually include some sort of twist that changes the way the attack is performed, requiring some additional configuration or process. The TTPs (tactics, techniques and procedures) in this lab are incredibly interesting and useful for red teamers and penetration testers, since they target technologies and services that are widely used in modern corporate environments, like SCCM, ADFS or MSSQL.</p>
 <p>It took me roughly 2 months to finish APTLabs. It was incredibly challenging and frustrating at times, but I have learning insanely much during the process. I had to learn to think outside the box and to be creative with the tools and techniques that I had at my disposal. I had to learn to be patient and to not give up, even if I was stuck on a machine for days. I had to learn to be organized and to keep track of all the information that I had collected. APTLabs pushed me outside of my comfort zone, but at the end of the day, there is nothing more rewarding than looking at that hard-earned certificate, knowing what it took to get it.</p>
 
-<h2 id="recommended-toolset" class="header-anchor-wrapper">Recommended Toolset
-  <a href="#recommended-toolset" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h2 id="recommended-toolset" class="header-anchor-wrapper">
+  <a href="#recommended-toolset" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Recommended Toolset</span>
 </h2>
 
 <p>In this section, I want to provide a list of the tools that a used to most during my work on the HackTheBox Pro Labs so far. I have a <a href="https://github.com/jakobfriedl/precompiled-binaries">GitHub repository</a>, where I usually push compiled executables or scripts that I find useful. This repository also provides a well structured README and organizes the tools based on their intended use case.</p>
@@ -355,19 +323,9 @@
 </blockquote>
 <p>Remember, this is only a small selection of the tools that I used during the labs. I highly recommend checking out my <a href="https://github.com/jakobfriedl/precompiled-binaries">precompiled-binaries</a> repository on Github, where I have compiled a list of all the tools that I used during the labs. I update this repository quite regularly, so make sure to star it if you find it useful.</p>
 
-<h2 id="conclusion" class="header-anchor-wrapper">Conclusion
-  <a href="#conclusion" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h2 id="conclusion" class="header-anchor-wrapper">
+  <a href="#conclusion" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Conclusion</span>
 </h2>
 
 <p>As already mentioned, Cybernetics and APTLabs elevated my knowledge on Active Directory enumeration and exploitation techniques, expanded my adversarial toolset and helped me develop situational awareness in complex environments. I am very grateful to have been able to complete them and to now consider myself a Level 3 Red Team Operator. The labs provide a challenge which I would recommend to anyone interested in advanced Active Directory attacks and are definitely worth the price. For more beginner- or intermediate-level difficulty, I would recommend the other Pro Labs, like Offshore and Zephyr, which I have reviewed in my previous blog post.</p>

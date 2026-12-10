@@ -47,7 +47,9 @@
 	<meta name="twitter:title" content="Intermediary-Level Red Team Training: Offshore, RastaLabs &amp; Zephyr Review">
 	<meta name="twitter:description" content="During the summer months of July and August of 2023 I had the opportunity to complete three of the six buyable HackTheBox Pro Lab certifications: Offshore, a Penetration Tester Level 3 lab, as well as RastaLabs and Zephyr, both of which are Red Team Operator Level 1 certifications respectively.">
 
-    <link rel="stylesheet" href="/style.css" integrity="">
+    
+
+    <link rel="preload" href="/fonts/Hoover-Variable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css" integrity="">
 
 
 
@@ -250,7 +252,7 @@
 
 <details class="toc-mobile">
     <summary class="toc-mobile-summary">
-        <span class="toc-mobile-label">Contents</span>
+        <span class="toc-mobile-label">On this page</span>
         <span class="toc-mobile-chevron"></span>
     </summary>
     <div class="toc-mobile-body">
@@ -352,7 +354,8 @@
 <p>I started RastaLabs, the first Red Team Operator lab in the series directly after finishing Offshore. In contrast to the aforementioned, RastaLabs only contains 15 machines and requires 22 flags to be submitted. RastaLabs is heavily oriented towards red teaming and focuses on the evasion of detection mechanisms. This includes the evasion of anti-virus software, network traffic monitoring and bypassing other endpoint restrictions like AppLocker. This proved to be rather challenging, since I had never dealt with AV evasion of this scale before. It in turn provided a great learning experience and motivated me to dive deeper into malware development and evading detection mechanisms and lead me to create a simple shellcode stager using <a href="https://nim-lang.org/">Nim</a> which I used to execute my Havoc demons in-memory. Since RastaLabs is a Red Team lab, it included the exploitation of interactive users via malicious phishing emails and a lot of interesting credential harvesting techniques, like exploiting a KeePass password database.</p>
 <p>Of course I also discovered numerous new Active Directory and Kerberos exploitation techniques, as well as other attacks that I found incredibly interesting. At this point I want to mention two resources that helped me a lot during the labs: <a href="https://book.hacktricks.xyz/welcome/readme">HackTricks</a> and <a href="https://www.ired.team/">ired.team</a>. Both of these sources provide valuable information on penetration testing tools, privilege escalation, Active Directory exploitation and much more. I can highly recommend them to anyone who is interested in learning more about these topics.</p>
 <p>What made RastaLabs challenging was the fact that I had to reconfigure and adapt my tools due to the presence of the anti-virus software on the target hosts and firewall rules that blocked certain ports. The later was especially crucial since ligolo-ng uses an uncommon high port for it&rsquo;s TCP tunnel, so I had to change it in order to pivot through the network. Havoc&rsquo;s dotnet module was also very useful for executing .NET assemblies on the target machines in-memory without having to upload a binary to the target machine and evading detection by the anti-virus at the same time. As an example, the following command executes <a href="https://github.com/GhostPack/Rubeus">Rubeus</a> in-memory on the target machine with the triage command to enumerate Kerberos tickets on the machine.</p>
-<div class="code-block"><pre tabindex="0"><code>dotnet inline-execute /opt/win-binaries/Rubeus.exe triage</code></pre></div>
+<div class="code-block">
+  <pre tabindex="0"><code>dotnet inline-execute /opt/win-binaries/Rubeus.exe triage</code></pre></div>
 <p>I really enjoyed RastaLabs because it taught me a lot of new techniques and procedures. Since I was already familiar with my toolset from the previous lab, I was able to progress through the lab a lot faster and complete it after roughly 10 days. Again, my only complaint is that some flags were hidden in very strange and specific places and required a lot of enumeration and support to find. I also want to give a heads-up to anyone who is interested in starting RastaLabs: Use multiple different password lists for brute-forcing or cracking and consider creating your own, it will save you a lot of time.</p>
 
 <h2 id="zephyr-pivoting-nightmare" class="header-anchor-wrapper">Zephyr: Pivoting Nightmare
@@ -398,7 +401,7 @@
     </div>
     <aside class="toc-sidebar">
         <div class="toc-sidebar-inner">
-            <div class="toc-sidebar-title">Contents</div>
+            <div class="toc-sidebar-title">On this page</div>
             <nav id="TableOfContents">
   <ul>
     <li><a href="#what-are-hackthebox-pro-labs">What are HackTheBox Pro Labs?</a></li>

@@ -1,9 +1,11 @@
 @import 'purecss/base';
+@import 'fonts';
 
 @import 'mixins/text';
 @import 'mixins/margin';
 @import 'mixins/padding';
 @import 'mixins/items';
+@import 'mixins/chamfer';
 
 @import 'color';
 @import 'vars';

@@ -47,7 +47,9 @@
 	<meta name="twitter:title" content="Building a Penetration Testing Dropbox with Raspberry Pi and OpenVPN">
 	<meta name="twitter:description" content="As an internal penetration tester, one of the most important aspects of the job is to be able to set up testing infrastructure for remote penetration tests without requiring too much effort from your clients or local IT department. There seem to be thousands of approaches and an unlimited amount of blog posts online talking about different ways to achieve this objective. The one that seemed the most useful to me was using a public VPN server to connect my workstation with a so-called “dropbox” in the target’s internal network.">
 
-    <link rel="stylesheet" href="/style.css" integrity="">
+    
+
+    <link rel="preload" href="/fonts/Hoover-Variable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css" integrity="">
 
 
 
@@ -231,7 +233,6 @@
     
 
     
-    <span> • </span>
      
  <span class="blog-meta-category">
     <a href="/categories/red-team/">
@@ -293,10 +294,6 @@
         <div class="blog-body">
 
             
-                <h2 class="blog-introduction-header" id="introduction">Introduction</h2>
-            
-
-            
             <div class="content-margin">
 
 
@@ -308,7 +305,10 @@
 <p>After deploying and testing the setup with a virtual machine, I decided to also configure a Raspberry Pi in the same way. The advantage of a Raspberry Pi compared to a virtual machine is that it can be used during physical red team engagements and dropped of at the location in order to get internal network access.</p>
 <p>This blog post explains how to set up red team or penetration testing infrastructure with a Raspberry Pi and OpenVPN. Furthermore, it shows how to bypass restrictive firewalls and deep packet inspection, as well as how to have the dropbox send check-in requests to a webserver.</p>
 
-<h2>Requirements</h2>
+<h2 id="requirements" class="header-anchor-wrapper">
+  <a href="#requirements" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Requirements</span>
+</h2>
 
 <p>The infrastructure should check the following boxes:</p>
 <ul>
@@ -319,7 +319,10 @@
 <li>Secure by design</li>
 </ul>
 
-<h2>The Idea</h2>
+<h2 id="the-idea" class="header-anchor-wrapper">
+  <a href="#the-idea" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">The Idea</span>
+</h2>
 
 <p>My approach to this project involves a public droplet hosted on DigitalOcean which acts as the OpenVPN server for the attacker machine and the attacker dropbox. The dropbox is a Raspberry Pi with the Kali Linux OS. For internal penetration tests, where stealth is not a requirement, a simple laptop with a virtual machine does the trick here as well. Both of these devices connect to the VPN server, allowing them to communicate and reach each other via SSH. The OpenVPN traffic is encapsulated within a TLS tunnel using <code>stunnel</code>. Port 443 is used for the connection to the VPN server, as this port is usually allowed in outbound firewall rules. Due to the encryption, packet inspection firewalls are not able to inspect and block the traffic.</p>
 <p>
@@ -329,14 +332,21 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="Architecture" src="/img/pentesting-dropbox/Diagram.png"></figure>
+<figure class="image-block ">
+    <img loading="lazy" alt="Architecture" src="/img/pentesting-dropbox/Diagram.png">
+</figure>
 </p>
 
-<h2>The Server</h2>
+<h2 id="the-server" class="header-anchor-wrapper">
+  <a href="#the-server" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">The Server</span>
+</h2>
 
 
-<h3>Setting up the server</h3>
+<h3 id="setting-up-the-server" class="header-anchor-wrapper">
+  <a href="#setting-up-the-server" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Setting up the server</span>
+</h3>
 
 <p>For the central VPN server instance, we use the cheapest, most basic ubuntu server that DigitalOcean has to offer, since that is enough for our purpose. The instance shown below will cost around 4€ a month, which is an expendable amount for the provided functionality.</p>
 <p>
@@ -346,22 +356,44 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="DigitalOcean droplet" src="/img/pentesting-dropbox/20250220102341.png"></figure>
+<figure class="image-block ">
+    <img loading="lazy" alt="DigitalOcean droplet" src="/img/pentesting-dropbox/20250220102341.png">
+</figure>
 </p>
 <p>We connect to the server via SSH or the DigitalOcean Console and start configuring stunnel and OpenVPN. For the setup, this blog post mainly follows <a href="https://docs.edisglobal.com/advanced-setup-guides/openvpn-over-stunnel">this</a> resource.</p>
 
-<h3>Setting up stunnel</h3>
+<h3 id="setting-up-stunnel" class="header-anchor-wrapper">
+  <a href="#setting-up-stunnel" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Setting up stunnel</span>
+</h3>
 
-<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo apt update
-</span></span><span class="line"><span class="cl">sudo apt upgrade
-</span></span><span class="line"><span class="cl">sudo apt install stunnel -y</span></span></code></pre></div></div>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">bash</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">sudo apt update
+</span></span><span class="line"><span class="ln">2</span><span class="cl">sudo apt upgrade
+</span></span><span class="line"><span class="ln">3</span><span class="cl">sudo apt install stunnel -y</span></span></code></pre></div></div>
 <p>After installing stunnel, we first generate the self-signed SSL certificates which enable us to hide the OpenVPN traffic with TLS encryption. The following commands will be prompted for information about the certificate, such as Country or State, but we will leave them blank for our purpose.</p>
-<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="nb">cd</span> /etc/stunnel
-</span></span><span class="line"><span class="cl">openssl genrsa -out key.pem <span class="m">2048</span> 
-</span></span><span class="line"><span class="cl">openssl req -new -x509 -key key.pem -out cert.pem -days <span class="m">3650</span>
-</span></span><span class="line"><span class="cl">cat key.pem cert.pem &gt;&gt; stunnel.pem 
-</span></span><span class="line"><span class="cl">openssl pkcs12 -export -out stunnel.p12 -inkey key.pem -in cert.pem</span></span></code></pre></div></div>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">bash</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl"><span class="nb">cd</span> /etc/stunnel
+</span></span><span class="line"><span class="ln">2</span><span class="cl">openssl genrsa -out key.pem <span class="m">2048</span> 
+</span></span><span class="line"><span class="ln">3</span><span class="cl">openssl req -new -x509 -key key.pem -out cert.pem -days <span class="m">3650</span>
+</span></span><span class="line"><span class="ln">4</span><span class="cl">cat key.pem cert.pem &gt;&gt; stunnel.pem 
+</span></span><span class="line"><span class="ln">5</span><span class="cl">openssl pkcs12 -export -out stunnel.p12 -inkey key.pem -in cert.pem</span></span></code></pre></div></div>
 <p>
 
 
@@ -369,17 +401,45 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="Stunnel setup" src="/img/pentesting-dropbox/20250220104057.png"></figure>
+<figure class="image-block ">
+    <img loading="lazy" alt="Stunnel setup" src="/img/pentesting-dropbox/20250220104057.png">
+</figure>
 </p>
 <p>Fix permissions on the certificate.</p>
-<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">chmod <span class="m">600</span> /etc/stunnel/stunnel.pem</span></span></code></pre></div></div>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">bash</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">chmod <span class="m">600</span> /etc/stunnel/stunnel.pem</span></span></code></pre></div></div>
 <p>We further create a directory for stunnel logs.</p>
-<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo mkdir -p /var/log/stunnel 
-</span></span><span class="line"><span class="cl">sudo touch /var/log/stunnel/stunnel.log 
-</span></span><span class="line"><span class="cl">sudo chown stunnel4:stunnel4 /var/log/stunnel/stunnel.log</span></span></code></pre></div></div>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">bash</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">sudo mkdir -p /var/log/stunnel 
+</span></span><span class="line"><span class="ln">2</span><span class="cl">sudo touch /var/log/stunnel/stunnel.log 
+</span></span><span class="line"><span class="ln">3</span><span class="cl">sudo chown stunnel4:stunnel4 /var/log/stunnel/stunnel.log</span></span></code></pre></div></div>
 <p>The main configuration of stunnel is done in <code>/etc/stunnel/stunnel.conf</code>. The important service-level options are defined under <code>[openvpn]</code>.</p>
-<div class="code-block"><div class="highlight"><div class="chroma">
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">yaml</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><div class="chroma">
 <table class="lntable" class="mc-table"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt"> 1
 </span><span class="lnt"> 2
@@ -415,10 +475,28 @@
 <li><code>connect = 127.0.0.1:1194</code>: Incoming connections to the stunnel port are forwarded to the locally running OpenVPN server on port 1194</li>
 </ul>
 <p>After the configuration, we start the stunnel service.</p>
-<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo systemctl <span class="nb">enable</span> stunnel4
-</span></span><span class="line"><span class="cl">sudo systemctl restart stunnel4</span></span></code></pre></div></div>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">bash</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">sudo systemctl <span class="nb">enable</span> stunnel4
+</span></span><span class="line"><span class="ln">2</span><span class="cl">sudo systemctl restart stunnel4</span></span></code></pre></div></div>
 <p>We verify that the stunnel service is running on port 443 on our VPN server.</p>
-<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo netstat -tulnp</span></span></code></pre></div></div>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">bash</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">sudo netstat -tulnp</span></span></code></pre></div></div>
 <p>
 
 
@@ -426,29 +504,29 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="Stunnel running" src="/img/pentesting-dropbox/20250220104731.png"></figure>
+<figure class="image-block ">
+    <img loading="lazy" alt="Stunnel running" src="/img/pentesting-dropbox/20250220104731.png">
+</figure>
 </p>
 
-<h3 id="setting-up-openvpn" class="header-anchor-wrapper">Setting up OpenVPN
-  <a href="#setting-up-openvpn" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h3 id="setting-up-openvpn" class="header-anchor-wrapper">
+  <a href="#setting-up-openvpn" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Setting up OpenVPN</span>
 </h3>
 
 <p>We use the OpenVPN install script to set up the VPN server with the following options.</p>
-<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">wget https://git.io/vpn -O openvpn-install.sh 
-</span></span><span class="line"><span class="cl">chmod +x openvpn-install.sh 
-</span></span><span class="line"><span class="cl">sudo ./openvpn-install.sh</span></span></code></pre></div></div>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">bash</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">wget https://git.io/vpn -O openvpn-install.sh 
+</span></span><span class="line"><span class="ln">2</span><span class="cl">chmod +x openvpn-install.sh 
+</span></span><span class="line"><span class="ln">3</span><span class="cl">sudo ./openvpn-install.sh</span></span></code></pre></div></div>
 <p>
 
 
@@ -456,8 +534,9 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="OpenVPN configuration" src="/img/pentesting-dropbox/20250220105238.png"></figure>
+<figure class="image-block ">
+    <img loading="lazy" alt="OpenVPN configuration" src="/img/pentesting-dropbox/20250220105238.png">
+</figure>
 </p>
 <p>It is important to note that stunnel requires us to use the TCP protocol to work, even though OpenVPN uses UDP by default.</p>
 <p>We now change the OpenVPN server configuration to listen on all interfaces by setting the value of <code>local</code> to <code>0.0.0.0</code> in <code>/etc/openvpn/server/server.conf</code>, as seen below.
@@ -468,13 +547,32 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="OpenVPN server.conf" src="/img/pentesting-dropbox/20250220105629.png"></figure>
+<figure class="image-block ">
+    <img loading="lazy" alt="OpenVPN server.conf" src="/img/pentesting-dropbox/20250220105629.png">
+</figure>
 </p>
 <p>We now start the OpenVPN service as we did with stunnel.</p>
-<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo systemctl <span class="nb">enable</span> openvpn-server@server.service
-</span></span><span class="line"><span class="cl">sudo systemctl restart openvpn-server@server.service</span></span></code></pre></div></div>
-<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo netstat -tulnp</span></span></code></pre></div></div>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">bash</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">sudo systemctl <span class="nb">enable</span> openvpn-server@server.service
+</span></span><span class="line"><span class="ln">2</span><span class="cl">sudo systemctl restart openvpn-server@server.service</span></span></code></pre></div></div>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">bash</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">sudo netstat -tulnp</span></span></code></pre></div></div>
 <p>
 
 
@@ -482,40 +580,21 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="OpenVPN running" src="/img/pentesting-dropbox/20250220110012.png"></figure>
+<figure class="image-block ">
+    <img loading="lazy" alt="OpenVPN running" src="/img/pentesting-dropbox/20250220110012.png">
+</figure>
 </p>
 <p>We are done setting up the VPN server, so the next step is to configure the Dropbox and other VPN clients to be able to communicate with the server.</p>
 
-<h2 id="the-dropbox" class="header-anchor-wrapper">The Dropbox
-  <a href="#the-dropbox" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h2 id="the-dropbox" class="header-anchor-wrapper">
+  <a href="#the-dropbox" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">The Dropbox</span>
 </h2>
 
 
-<h3 id="hardware" class="header-anchor-wrapper">Hardware
-  <a href="#hardware" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h3 id="hardware" class="header-anchor-wrapper">
+  <a href="#hardware" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Hardware</span>
 </h3>
 
 <p>The following hardware is used:</p>
@@ -533,8 +612,9 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="Dropbox" src="/img/pentesting-dropbox/20250220163146.png"></figure>
+<figure class="image-block ">
+    <img loading="lazy" alt="Dropbox" src="/img/pentesting-dropbox/20250220163146.png">
+</figure>
 </p>
 <p>This post will not get into detail on how to install Kali Linux on a Raspberry Pi. In basic steps, the following is necessary for the initial setup:</p>
 <ul>
@@ -545,27 +625,35 @@
 <li>Connect to the Raspberry Pi via SSH</li>
 </ul>
 
-<h3 id="setting-up-the-connection" class="header-anchor-wrapper">Setting up the connection
-  <a href="#setting-up-the-connection" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h3 id="setting-up-the-connection" class="header-anchor-wrapper">
+  <a href="#setting-up-the-connection" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Setting up the connection</span>
 </h3>
 
 <p>Like on the DigitalOcean droplet, we first install stunnel.</p>
-<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo apt update
-</span></span><span class="line"><span class="cl">sudo apt upgrade
-</span></span><span class="line"><span class="cl">sudo apt install stunnel4 -y </span></span></code></pre></div></div>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">bash</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">sudo apt update
+</span></span><span class="line"><span class="ln">2</span><span class="cl">sudo apt upgrade
+</span></span><span class="line"><span class="ln">3</span><span class="cl">sudo apt install stunnel4 -y </span></span></code></pre></div></div>
 <p>We again create the configuration file <code>/etc/stunnel/stunnel.conf</code>, however this time, <code>client</code> is set to yes, as we are working on the dropbox and not on the server.</p>
-<div class="code-block"><div class="highlight"><div class="chroma">
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">yaml</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><div class="chroma">
 <table class="lntable" class="mc-table"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span><span class="lnt">2
@@ -579,8 +667,17 @@
 </span></span></span><span class="line"><span class="cl"><span class="l">connect = &lt;public-vpnserver-ip&gt;:443</span></span></span></code></pre></td></tr></table>
 </div>
 </div></div>
-<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo systemctl <span class="nb">enable</span> stunnel4
-</span></span><span class="line"><span class="cl">sudo systemctl start stunnel4</span></span></code></pre></div></div>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">bash</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">sudo systemctl <span class="nb">enable</span> stunnel4
+</span></span><span class="line"><span class="ln">2</span><span class="cl">sudo systemctl start stunnel4</span></span></code></pre></div></div>
 <p>
 
 
@@ -588,8 +685,9 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="Stunnel running on dropbox" src="/img/pentesting-dropbox/20250220124847.png"></figure>
+<figure class="image-block ">
+    <img loading="lazy" alt="Stunnel running on dropbox" src="/img/pentesting-dropbox/20250220124847.png">
+</figure>
 </p>
 <p>We then take the <code>pi.ovpn</code> file that was generated on the OpenVPN server and modify it to connect to the locally running OpenVPN instance instead. All traffic to this VPN will be forwarded to the droplet on port 443.</p>
 <p>The file is saved as <code>/etc/openvpn/openvpn.conf</code> to be executed on system startup.</p>
@@ -693,7 +791,16 @@
 <li><code>route-up /etc/openvpn/routing.sh</code></li>
 </ul>
 <p>The <code>routing.sh</code> script needs to be created.</p>
-<div class="code-block"><div class="highlight"><div class="chroma">
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">bash</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><div class="chroma">
 <table class="lntable" class="mc-table"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span><span class="lnt">2
@@ -711,12 +818,39 @@
 </span></span><span class="line"><span class="cl">sudo ip route add 128.0.0.0/1 via 10.8.0.1</span></span></code></pre></td></tr></table>
 </div>
 </div></div>
-<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo chmod +x /etc/openvpn/routing.sh</span></span></code></pre></div></div>
-<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo systemctl <span class="nb">enable</span> openvpn 
-</span></span><span class="line"><span class="cl">sudo systemctl restart openvpn 
-</span></span><span class="line"><span class="cl">sudo systemctl status openvpn</span></span></code></pre></div></div>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">bash</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">sudo chmod +x /etc/openvpn/routing.sh</span></span></code></pre></div></div>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">bash</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">sudo systemctl <span class="nb">enable</span> openvpn 
+</span></span><span class="line"><span class="ln">2</span><span class="cl">sudo systemctl restart openvpn 
+</span></span><span class="line"><span class="ln">3</span><span class="cl">sudo systemctl status openvpn</span></span></code></pre></div></div>
 <p>In order to test the configuration, we reboot the Raspberry Pi.</p>
-<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo reboot</span></span></code></pre></div></div>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">bash</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">sudo reboot</span></span></code></pre></div></div>
 <p>After the reboot, we find that our Raspberry Pi is connected to the private VPN network and has the IP 10.8.0.2.
 
 
@@ -725,11 +859,21 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="Dropbox connected to VPN" src="/img/pentesting-dropbox/20250220130209.png"></figure>
+<figure class="image-block ">
+    <img loading="lazy" alt="Dropbox connected to VPN" src="/img/pentesting-dropbox/20250220130209.png">
+</figure>
 </p>
 <p>On the server, we create a second VPN client for the attacker machine.</p>
-<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">./openvpn-install.sh</span></span></code></pre></div></div>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">bash</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">./openvpn-install.sh</span></span></code></pre></div></div>
 <p>
 
 
@@ -737,11 +881,21 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="New OpenVPN client" src="/img/pentesting-dropbox/20250220130637.png"></figure>
+<figure class="image-block ">
+    <img loading="lazy" alt="New OpenVPN client" src="/img/pentesting-dropbox/20250220130637.png">
+</figure>
 </p>
 <p>In a Kali virtual machine, we connect to the VPN server. In this case, there is no need for us to install stunnel, since we are in our personal network where we are able to control the firewall rules. Upon being connected, we are assigned a new internal IP address, <code>10.8.0.3</code> and are able to communicate with the Raspberry Pi.</p>
-<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo openvpn attacker.ovpn</span></span></code></pre></div></div>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">bash</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">sudo openvpn attacker.ovpn</span></span></code></pre></div></div>
 <p>
 
 
@@ -749,47 +903,55 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="Testing with other client" src="/img/pentesting-dropbox/20250220132714.png"></figure>
+<figure class="image-block ">
+    <img loading="lazy" alt="Testing with other client" src="/img/pentesting-dropbox/20250220132714.png">
+</figure>
 </p>
 <p>If the Ethernet cable on the Raspberry Pi is disconnected for some reason, the connection will obviously break. However, once the cable is reattached, the dropbox is instantly reconnected to the VPN network and can be accessed via SSH.</p>
 
-<h3 id="automatic-check-in" class="header-anchor-wrapper">Automatic check-in
-  <a href="#automatic-check-in" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h3 id="automatic-check-in" class="header-anchor-wrapper">
+  <a href="#automatic-check-in" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Automatic check-in</span>
 </h3>
 
 <p>One goal of mine was to configure the Raspberry Pi to send a check-in request to a server periodically so that during a red team engagement, I can see which dropboxes connected back to me and in which parts of the target network they are located. The simplest way to do that would be to install a webserver on the DigitalOcean droplet where the VPN server is running and have a cronjob send a curl request every few minutes.</p>
 
-<h4 id="webserver-setup" class="header-anchor-wrapper">Webserver Setup
-  <a href="#webserver-setup" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h4 id="webserver-setup" class="header-anchor-wrapper">
+  <a href="#webserver-setup" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Webserver Setup</span>
 </h4>
 
-<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo apt install python3-venv</span></span></code></pre></div></div>
-<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">mkdir -p /var/www/html/app</span></span></code></pre></div></div>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">bash</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">sudo apt install python3-venv</span></span></code></pre></div></div>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">bash</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">mkdir -p /var/www/html/app</span></span></code></pre></div></div>
 <p>Create app.py, which has the source code for the application. A</p>
-<div class="code-block"><div class="highlight"><div class="chroma">
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">python</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><div class="chroma">
 <table class="lntable" class="mc-table"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt"> 1
 </span><span class="lnt"> 2
@@ -981,13 +1143,40 @@
 </span></span><span class="line"><span class="cl">    <span class="n">app</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">host</span><span class="o">=</span><span class="s1">&#39;0.0.0.0&#39;</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="mi">8080</span><span class="p">,</span> <span class="n">debug</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></span></span></code></pre></td></tr></table>
 </div>
 </div></div>
-<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="nb">cd</span> /var/www/html/app
-</span></span><span class="line"><span class="cl">python3 -m venv venv
-</span></span><span class="line"><span class="cl"><span class="nb">source</span> venv/bin/activate 
-</span></span><span class="line"><span class="cl">pip install flask flask-httpauth</span></span></code></pre></div></div>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">bash</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl"><span class="nb">cd</span> /var/www/html/app
+</span></span><span class="line"><span class="ln">2</span><span class="cl">python3 -m venv venv
+</span></span><span class="line"><span class="ln">3</span><span class="cl"><span class="nb">source</span> venv/bin/activate 
+</span></span><span class="line"><span class="ln">4</span><span class="cl">pip install flask flask-httpauth</span></span></code></pre></div></div>
 <p>Create a service for the Flask webserver.</p>
-<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">vim /etc/systemd/system/app.service</span></span></code></pre></div></div>
-<div class="code-block"><div class="highlight"><div class="chroma">
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">bash</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">vim /etc/systemd/system/app.service</span></span></code></pre></div></div>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">yaml</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><div class="chroma">
 <table class="lntable" class="mc-table"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt"> 1
 </span><span class="lnt"> 2
@@ -1019,9 +1208,18 @@
 </span></span></span><span class="line"><span class="cl"><span class="l">WantedBy=multi-user.target</span></span></span></code></pre></td></tr></table>
 </div>
 </div></div>
-<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo systemctl daemon-reload
-</span></span><span class="line"><span class="cl">sudo systemctl start app
-</span></span><span class="line"><span class="cl">sudo systemctl <span class="nb">enable</span> app</span></span></code></pre></div></div>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">bash</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">sudo systemctl daemon-reload
+</span></span><span class="line"><span class="ln">2</span><span class="cl">sudo systemctl start app
+</span></span><span class="line"><span class="ln">3</span><span class="cl">sudo systemctl <span class="nb">enable</span> app</span></span></code></pre></div></div>
 <p>
 
 
@@ -1029,29 +1227,47 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="Webserver running as service" src="/img/pentesting-dropbox/20250220144821.png"></figure>
+<figure class="image-block ">
+    <img loading="lazy" alt="Webserver running as service" src="/img/pentesting-dropbox/20250220144821.png">
+</figure>
 </p>
 
-<h4 id="cronjob" class="header-anchor-wrapper">Cronjob
-  <a href="#cronjob" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h4 id="cronjob" class="header-anchor-wrapper">
+  <a href="#cronjob" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Cronjob</span>
 </h4>
 
 <p>On the Raspberry Pi dropbox, after installing the necessary dependencies, we first create a simple bash script that sends the relevant data to the webserver.</p>
-<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo apt install jq -y</span></span></code></pre></div></div>
-<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">vim /root/checkin.sh</span></span></code></pre></div></div>
-<div class="code-block"><div class="highlight"><div class="chroma">
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">bash</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">sudo apt install jq -y</span></span></code></pre></div></div>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">bash</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">vim /root/checkin.sh</span></span></code></pre></div></div>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">bash</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><div class="chroma">
 <table class="lntable" class="mc-table"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span><span class="lnt">2
@@ -1069,10 +1285,37 @@
 </span></span><span class="line"><span class="cl">curl -X POST <span class="s2">&#34;</span><span class="nv">$SERVER_URL</span><span class="s2">&#34;</span> -H <span class="s2">&#34;Content-Type: application/json&#34;</span> -d <span class="s2">&#34;</span><span class="nv">$JSON_PAYLOAD</span><span class="s2">&#34;</span></span></span></code></pre></td></tr></table>
 </div>
 </div></div>
-<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">chmod +x /root/checkin.sh</span></span></code></pre></div></div>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">bash</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">chmod +x /root/checkin.sh</span></span></code></pre></div></div>
 <p>After making the script executable, we finally create a new cronjob that runs the script every minute.</p>
-<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">crontab -e</span></span></code></pre></div></div>
-<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">*/1 * * * * /root/checkin.sh</span></span></code></pre></div></div>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">bash</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">crontab -e</span></span></code></pre></div></div>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">bash</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">*/1 * * * * /root/checkin.sh</span></span></code></pre></div></div>
 <p>
 
 
@@ -1080,8 +1323,9 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="Cronjobs" src="/img/pentesting-dropbox/20250220150019.png"></figure>
+<figure class="image-block ">
+    <img loading="lazy" alt="Cronjobs" src="/img/pentesting-dropbox/20250220150019.png">
+</figure>
 </p>
 <p>Now, every minute, the Raspberry Pi sends a POST request with its hostname and network interfaces to the webserver. This allows the operator to see whether or not the OpenVPN connection was successful and which IP address is assigned to the dropbox.  The webpage is protected with HTTP Basic Authentication in order to protect sensitive information from unauthorized visitors.</p>
 <p>
@@ -1091,8 +1335,9 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="Successful check-in" src="/img/pentesting-dropbox/20250220155626.png"></figure>
+<figure class="image-block ">
+    <img loading="lazy" alt="Successful check-in" src="/img/pentesting-dropbox/20250220155626.png">
+</figure>
 </p>
 <p>If the Raspberry Pi is offline, meaning that the script could reach the server, the website displays the last check-in with a red border.
 
@@ -1102,39 +1347,20 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="Failed check-in" src="/img/pentesting-dropbox/20250220155746.png"></figure>
+<figure class="image-block ">
+    <img loading="lazy" alt="Failed check-in" src="/img/pentesting-dropbox/20250220155746.png">
+</figure>
 </p>
 
-<h2 id="next-steps" class="header-anchor-wrapper">Next Steps
-  <a href="#next-steps" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h2 id="next-steps" class="header-anchor-wrapper">
+  <a href="#next-steps" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Next Steps</span>
 </h2>
 
 
-<h3 id="network-attacks" class="header-anchor-wrapper">Network Attacks
-  <a href="#network-attacks" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h3 id="network-attacks" class="header-anchor-wrapper">
+  <a href="#network-attacks" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Network Attacks</span>
 </h3>
 
 <p>The main purpose of the dropbox in this blog post is to provide access to a target&rsquo;s internal network for the purpose of a red team engagement or internal penetration test. Since the dropbox itself is running on the Kali Linux operating system, an operator has plenty of built-in tools available to perform reconnaissance and exploitation techniques in the network. Commonly used are the following:</p>
@@ -1147,19 +1373,9 @@
 </ul>
 <p>It is further possible to establish a tunnel to the dropbox with tools like <code>ligolo-ng</code> to use tools that are not installed on the device.</p>
 
-<h3 id="wireless-attacks" class="header-anchor-wrapper">Wireless Attacks
-  <a href="#wireless-attacks" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h3 id="wireless-attacks" class="header-anchor-wrapper">
+  <a href="#wireless-attacks" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Wireless Attacks</span>
 </h3>
 
 <p>With the Wireless Adaptar taken from the Wi-Fi Pinapple, the dropbox can be used to perform wireless attacks against access points in vicinity. During an engagement, this would be used to capture WPA/WPA2 handshakes, crack the pre-shared key and authenticate to the wireless network. The screenshot below shows the output of the <code>airodump-ng</code> tool from the <code>aircrack-ng</code> suite, which comes with Kali per default.</p>
@@ -1170,23 +1386,14 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="Airomon-ng" src="/img/pentesting-dropbox/20250220160858.png"></figure>
+<figure class="image-block ">
+    <img loading="lazy" alt="Airomon-ng" src="/img/pentesting-dropbox/20250220160858.png">
+</figure>
 </p>
 
-<h3 id="improvements" class="header-anchor-wrapper">Improvements
-  <a href="#improvements" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h3 id="improvements" class="header-anchor-wrapper">
+  <a href="#improvements" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Improvements</span>
 </h3>
 
 <p>Of course, there are several improvements to be made in this projects to make it more usable and efficient. Since I would probably need more than just one dropbox when doing a red team engagement, the first step would be to create a setup script that automates the installation and configuration of a Raspberry Pi to turn it into a penetration testing dropbox. The webserver would then also need to be overhauled to be able to show and manage multiple dropboxes, with the hostname being the unique identifier.</p>

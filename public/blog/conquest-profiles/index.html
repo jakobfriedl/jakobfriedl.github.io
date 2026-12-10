@@ -47,7 +47,9 @@
 	<meta name="twitter:title" content="Customizing C2 Traffic using Advanced Malleable Network Profiles">
 	<meta name="twitter:description" content="One of the primary ways C2 communication is getting detected by defenders is by patterns in the network traffic between team server and agents. To counter this, modern post-exploitation frameworks, including Conquest, provide the ability to customize this network traffic using malleable C2 profiles. Using simple configuration files, operators can transform HTTP requests and responses according to their needs. This blog post aims to showcase Conquest’s profile system and all the features it provides.">
 
-    <link rel="stylesheet" href="/style.css" integrity="">
+    
+
+    <link rel="preload" href="/fonts/Hoover-Variable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css" integrity="">
 
 
 
@@ -231,7 +233,6 @@
     
 
     
-    <span> • </span>
      
  <span class="blog-meta-category">
     <a href="/categories/c2-dev/">
@@ -281,10 +282,6 @@
         <div class="blog-body">
 
             
-                <h2 class="blog-introduction-header" id="introduction">Introduction</h2>
-            
-
-            
             <div class="content-margin">
 
 
@@ -294,36 +291,16 @@
     
     <p>One of the primary ways C2 communication is getting detected by defenders is by patterns in the network traffic between team server and agents. To counter this, modern post-exploitation frameworks, including <a href="https://github.com/jakobfriedl/conquest/"><strong>Conquest</strong></a>, provide the ability to customize this network traffic using malleable C2 profiles. Using simple configuration files, operators can transform HTTP requests and responses according to their needs. This blog post aims to showcase Conquest&rsquo;s profile system and all the features it provides.</p>
 
-<h2 id="malleable-c2" class="header-anchor-wrapper">Malleable C2
-  <a href="#malleable-c2" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h2 id="malleable-c2" class="header-anchor-wrapper">
+  <a href="#malleable-c2" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Malleable C2</span>
 </h2>
 
 <p>The concept of <em>Malleable C2</em> was introduced with Cobalt Strike 2.0 over ten years ago in 2014. In essence, a malleable C2 profile allows an operator to specify how data is transformed and stored in a transaction, such as a checkin or task result. Hence, it pretty much allows for a full customization of the agent&rsquo;s network traffic indicators, such as HTTP endpoints, request and response headers and contents. Through this customization, red teamers can design their profiles in a way that makes their implant&rsquo;s network footprint blend in with the target infrastructure. On top of that, malleable C2 profiles can be used to deliberately emulate known threat actors in order to test a client&rsquo;s detection capabilities against real adversaries<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>. Cobalt Strike&rsquo;s Malleable C2 uses a custom profile language<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup> to change how the Beacon&rsquo;s network traffic looks like and what default post-exploitation options are configured. In Conquest, profiles are represented as TOML configuration files, following a structure that is outlined in the subsequent sections.</p>
 
-<h2 id="basic-settings" class="header-anchor-wrapper">Basic Settings
-  <a href="#basic-settings" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h2 id="basic-settings" class="header-anchor-wrapper">
+  <a href="#basic-settings" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Basic Settings</span>
 </h2>
 
 <p>Conquest profiles fully support the version 1.1 spec of the TOML configuration language and are primarily used to customize network traffic using a combination of data transformation, encoding and randomization. First, however, basic team server settings need to be specified. As these fields are required, the beginning of all Conquest profiles is structured in the following way.</p>
@@ -368,7 +345,16 @@
 			</tr>
 	</tbody>
 </table>
-<div class="code-block"><div class="highlight"><div class="chroma">
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">toml</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><div class="chroma">
 <table class="lntable" class="mc-table"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt"> 1
 </span><span class="lnt"> 2
@@ -399,46 +385,54 @@
 </div>
 </div></div>
 
-<h2 id="http-traffic-customization" class="header-anchor-wrapper">HTTP Traffic Customization
-  <a href="#http-traffic-customization" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h2 id="http-traffic-customization" class="header-anchor-wrapper">
+  <a href="#http-traffic-customization" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">HTTP Traffic Customization</span>
 </h2>
 
 <p>With the basic settings out of the way, let&rsquo;s now direct our attention to the key feature Conquest&rsquo;s profile system has to offer: the <em>HTTP traffic customization</em>. The settings are divided into two main sections that both offer similar configuration options: <code>http-get</code> settings and <code>http-post</code> settings. These sections are then split into the additional <code>agent</code> and <code>server</code> blocks. The <code>agent</code> block allows the customization of the requests sent by the C2 implant, while <code>server</code> options are used to define the shape of the response sent back by the team server. All sections support the configuration of URI endpoints, user-agents, HTTP headers and query parameters, as well as additional settings following the high-level structure below.</p>
-<div class="code-block"><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl"> http-get
-</span></span><span class="line"><span class="cl"> ├── agent
-</span></span><span class="line"><span class="cl"> │   ├── user-agent
-</span></span><span class="line"><span class="cl"> │   ├── endpoints
-</span></span><span class="line"><span class="cl"> │   ├── headers
-</span></span><span class="line"><span class="cl"> │   ├── query parameters
-</span></span><span class="line"><span class="cl"> │   └── heartbeat 
-</span></span><span class="line"><span class="cl"> └── server
-</span></span><span class="line"><span class="cl">     ├── headers
-</span></span><span class="line"><span class="cl">     └── response body
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"> http-post
-</span></span><span class="line"><span class="cl"> ├── agent
-</span></span><span class="line"><span class="cl"> │   ├── user-agent
-</span></span><span class="line"><span class="cl"> │   ├── endpoints
-</span></span><span class="line"><span class="cl"> │   ├── request methods
-</span></span><span class="line"><span class="cl"> │   ├── headers
-</span></span><span class="line"><span class="cl"> │   ├── query parameters
-</span></span><span class="line"><span class="cl"> │   └── request body
-</span></span><span class="line"><span class="cl"> └── server
-</span></span><span class="line"><span class="cl">     ├── headers
-</span></span><span class="line"><span class="cl">     └── response body</span></span></code></pre></div></div>
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">text</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="ln"> 1</span><span class="cl"> http-get
+</span></span><span class="line"><span class="ln"> 2</span><span class="cl"> ├── agent
+</span></span><span class="line"><span class="ln"> 3</span><span class="cl"> │   ├── user-agent
+</span></span><span class="line"><span class="ln"> 4</span><span class="cl"> │   ├── endpoints
+</span></span><span class="line"><span class="ln"> 5</span><span class="cl"> │   ├── headers
+</span></span><span class="line"><span class="ln"> 6</span><span class="cl"> │   ├── query parameters
+</span></span><span class="line"><span class="ln"> 7</span><span class="cl"> │   └── heartbeat 
+</span></span><span class="line"><span class="ln"> 8</span><span class="cl"> └── server
+</span></span><span class="line"><span class="ln"> 9</span><span class="cl">     ├── headers
+</span></span><span class="line"><span class="ln">10</span><span class="cl">     └── response body
+</span></span><span class="line"><span class="ln">11</span><span class="cl">
+</span></span><span class="line"><span class="ln">12</span><span class="cl"> http-post
+</span></span><span class="line"><span class="ln">13</span><span class="cl"> ├── agent
+</span></span><span class="line"><span class="ln">14</span><span class="cl"> │   ├── user-agent
+</span></span><span class="line"><span class="ln">15</span><span class="cl"> │   ├── endpoints
+</span></span><span class="line"><span class="ln">16</span><span class="cl"> │   ├── request methods
+</span></span><span class="line"><span class="ln">17</span><span class="cl"> │   ├── headers
+</span></span><span class="line"><span class="ln">18</span><span class="cl"> │   ├── query parameters
+</span></span><span class="line"><span class="ln">19</span><span class="cl"> │   └── request body
+</span></span><span class="line"><span class="ln">20</span><span class="cl"> └── server
+</span></span><span class="line"><span class="ln">21</span><span class="cl">     ├── headers
+</span></span><span class="line"><span class="ln">22</span><span class="cl">     └── response body</span></span></code></pre></div></div>
 <p>While the sections responsible for agent registration and task results is labeled <code>http-post</code>, different request methods, such as PUT or GET are also supported and can be used by supplying them in form of an array instead of a string. For each request, one of them is picked based on the randomization outlined in the next section.</p>
-<div class="code-block"><div class="highlight"><div class="chroma">
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">toml</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><div class="chroma">
 <table class="lntable" class="mc-table"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span><span class="lnt">2
@@ -457,19 +451,9 @@
 </div>
 </div></div>
 
-<h3 id="randomization" class="header-anchor-wrapper">Randomization
-  <a href="#randomization" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h3 id="randomization" class="header-anchor-wrapper">
+  <a href="#randomization" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Randomization</span>
 </h3>
 
 <p>Randomization can be enabled in different ways using Conquest&rsquo;s profile system. First and foremost, wildcard characters can be used anywhere - with the exception of URI endpoints - to create randomized strings. Two types of randomizers are available:</p>
@@ -479,7 +463,16 @@
 </ul>
 <p>Additionally, fields that usually expect a single string value can take a list of strings instead. In case an array is passed as the value of an option, a random member is chosen with each HTTP request from the list. This makes it possible to randomize HTTP header values, query parameters and even request endpoints. On the team server, a valid route is created for each endpoint in the list, while the agent randomly selects one route it sends the request to. This helps to break up repetitive and suspicious network traffic patterns.</p>
 <p>The profile code below shows an example for how randomization can be applied to query parameters in a GET request.</p>
-<div class="code-block"><div class="highlight"><div class="chroma">
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">toml</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><div class="chroma">
 <table class="lntable" class="mc-table"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt"> 1
 </span><span class="lnt"> 2
@@ -518,23 +511,17 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="Randomization" src="/img/c2-profile-system/1.png"><figcaption>Query parameter and endpoint randomization.</figcaption></figure>
+<figure class="image-block has-caption ">
+    <img loading="lazy" alt="Randomization" src="/img/c2-profile-system/1.png">
+    <figcaption class="image-block-caption">
+        <span class="image-block-title">Query parameter and endpoint randomization.</span>
+    </figcaption>
+</figure>
 </p>
 
-<h3 id="data-transformation" class="header-anchor-wrapper">Data Transformation
-  <a href="#data-transformation" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h3 id="data-transformation" class="header-anchor-wrapper">
+  <a href="#data-transformation" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Data Transformation</span>
 </h3>
 
 <p>Randomization is also essential for the most powerful aspect of Conquest&rsquo;s HTTP traffic customization: <em>data transformation</em>. In a nutshell, data transformation allows the operator to configure how packets of the Conquest C2 protocol (which are explained <a href="https://jakobfriedl.github.io/blog/nim-c2-traffic/">here</a>) are placed and hidden within the HTTP request or response. To recap the previous blog post briefly, the agent includes a <em>heartbeat</em> packet within the GET request. The server returns all <em>tasks</em> as the response to this request if any are found in the agent&rsquo;s task queue. Once the task execution is completed, the <em>result</em> is sent as another request to the team server for processing. Finally, there is also the <em>registration</em> packet, which is structurally similar to the task result.</p>
@@ -545,19 +532,9 @@
 <li><strong>Placement</strong></li>
 </ol>
 
-<h4 id="encoding" class="header-anchor-wrapper">Encoding
-  <a href="#encoding" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h4 id="encoding" class="header-anchor-wrapper">
+  <a href="#encoding" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Encoding</span>
 </h4>
 
 <p>Encoding is used to turn the binary data of a C2 packet into a readable string in order to blend in with regular network traffic. Multiple encodings can be applied to a packet by defining them in an array of inline-tables, as seen in the example below. The encodings are applied in the order they are defined in the profile. During the decoding of the data transformation, this order is reversed. Currently, Conquest supports 5 encoding types:</p>
@@ -569,7 +546,16 @@
 <li><em><code>rot</code></em> : The binary data is ROT-encoded (Caesar Cipher) with the key specified in <em><code>encoding.key</code></em>.</li>
 </ul>
 <p>The example below demonstrates how multiple of these encoding types can be chained together.</p>
-<div class="code-block"><div class="highlight"><div class="chroma">
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">toml</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><div class="chroma">
 <table class="lntable" class="mc-table"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span><span class="lnt">2
@@ -586,23 +572,22 @@
 </div>
 </div></div>
 
-<h4 id="prependingappending" class="header-anchor-wrapper">Prepending/Appending
-  <a href="#prependingappending" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h4 id="prependingappending" class="header-anchor-wrapper">
+  <a href="#prependingappending" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Prepending/Appending</span>
 </h4>
 
 <p>With the binary data encoded, it is now time to make it look like it belongs in the HTTP packet. This is done by prepending and/or appending strings or binary data to create a context. For instance, the following data transformation block turns the heartbeat message into a string that resembles a JWT token. Placed inside the <code>Authorization</code> header, this simple transformation can make the payload incredibly difficult to spot without knowledge of the profile configuration, as can be seen on the screenshot below. Of course, the <code>prepend</code> and <code>append</code> keys support randomization as well.</p>
-<div class="code-block"><div class="highlight"><div class="chroma">
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">toml</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><div class="chroma">
 <table class="lntable" class="mc-table"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span><span class="lnt">2
@@ -625,11 +610,24 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="Heartbeat packet disguised as a JWT Bearer token" src="/img/c2-profile-system/0.png"><figcaption>Heartbeat packet disguised as a JWT Bearer token.</figcaption></figure>
+<figure class="image-block has-caption ">
+    <img loading="lazy" alt="Heartbeat packet disguised as a JWT Bearer token" src="/img/c2-profile-system/0.png">
+    <figcaption class="image-block-caption">
+        <span class="image-block-title">Heartbeat packet disguised as a JWT Bearer token.</span>
+    </figcaption>
+</figure>
 </p>
 <p>Conquest also supports binary prefixes and suffixes. Instead of a string, an array of integers/bytes is used instead. This is particularly useful for mimicking binary file formats, such as images or PDFs, by prepending and appending the appropriate magic bytes, as shown in the example below.</p>
-<div class="code-block"><div class="highlight"><div class="chroma">
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">toml</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><div class="chroma">
 <table class="lntable" class="mc-table"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">1
 </span><span class="lnt">2
@@ -646,19 +644,9 @@
 </div>
 </div></div>
 
-<h4 id="placement" class="header-anchor-wrapper">Placement
-  <a href="#placement" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h4 id="placement" class="header-anchor-wrapper">
+  <a href="#placement" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Placement</span>
 </h4>
 
 <p>Finally, the packet data needs to be placed somewhere within the request or response. Conquest supports three placement types, some of which were already mentioned in the previous sections.</p>
@@ -668,7 +656,16 @@
 <li><em><code>query</code></em> : Payload is placed in a specified HTTP query parameter. Requires the <em><code>placement.name</code></em> key to be set.</li>
 </ul>
 <p>When it comes to retrieving data from the HTTP request or response, the order of the aforementioned steps is reversed. First, the transformed string is retrieved from the location it was placed in, the prefix and suffix are stripped and finally the encodings are reversed. What remains is the binary packet that can then be decompressed, decrypted and parsed by the recipient. Here are some examples on how data transformation can be used to hide C2 traffic within benign structures.</p>
-<div class="code-block"><div class="highlight"><div class="chroma">
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">toml</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><div class="chroma">
 <table class="lntable" class="mc-table"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt"> 1
 </span><span class="lnt"> 2
@@ -741,24 +738,23 @@
 </div>
 </div></div>
 
-<h2 id="example-youtubeprofile" class="header-anchor-wrapper">Example: youtube.profile
-  <a href="#example-youtubeprofile" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h2 id="example-youtubeprofile" class="header-anchor-wrapper">
+  <a href="#example-youtubeprofile" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Example: youtube.profile</span>
 </h2>
 
 <p>Putting it all together, the following snippet shows a complete profile emulating YouTube video browsing traffic. It was built by capturing real browser traffic and identifying the most realistic structures to hide C2 data in.</p>
 <p>Agent check-ins are sent as GET requests to <code>/watch</code> with a randomized <code>v</code> parameter mimicking a video ID. The heartbeat is base64-encoded and placed inside the Cookie header as the VISITOR_PRIVACY_METADATA value, surrounded by realistic YouTube session cookies. The server wraps its response in the opening of an actual YouTube HTML page, with the task data embedded as the content of an <code>origin-trial</code> meta tag. Task results are exfiltrated via POST requests to one of three YouTube internal API endpoints, selected randomly per request. The result data is embedded as the <code>appInstallData</code> field inside a JSON request body. The server responds with a minimal but valid responseContext object, just as the real API would.</p>
-<div class="code-block"><div class="highlight"><div class="chroma">
+<div class="code-block">
+  <div class="code-block-header">
+    <span class="code-block-lang">toml</span>
+    <button class="code-block-copy" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+        <rect x="9" y="9" width="13" height="13" rx="0" ry="0"></rect>
+        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+      </svg>
+    </button>
+  </div><div class="highlight"><div class="chroma">
 <table class="lntable" class="mc-table"><tr><td class="lntd">
 <pre tabindex="0" class="chroma"><code><span class="lnt">  1
 </span><span class="lnt">  2
@@ -1043,8 +1039,12 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="Youtube Profile Traffic - Tasks" src="/img/c2-profile-system/4.png"><figcaption>Tasks sent by the team server embedded in a HTML structure.</figcaption></figure>
+<figure class="image-block has-caption ">
+    <img loading="lazy" alt="Youtube Profile Traffic - Tasks" src="/img/c2-profile-system/4.png">
+    <figcaption class="image-block-caption">
+        <span class="image-block-title">Tasks sent by the team server embedded in a HTML structure.</span>
+    </figcaption>
+</figure>
 </p>
 <p>
 
@@ -1053,23 +1053,17 @@
 
 
 
-<figure class="">
-    <img loading="lazy" alt="Youtube Profile Traffic - Results" src="/img/c2-profile-system/3.png"><figcaption>Task results sent embedded in JSON data.</figcaption></figure>
+<figure class="image-block has-caption ">
+    <img loading="lazy" alt="Youtube Profile Traffic - Results" src="/img/c2-profile-system/3.png">
+    <figcaption class="image-block-caption">
+        <span class="image-block-title">Task results sent embedded in JSON data.</span>
+    </figcaption>
+</figure>
 </p>
 
-<h2 id="conclusion" class="header-anchor-wrapper">Conclusion
-  <a href="#conclusion" class="header-anchor-link">
-    <svg width="16px" height="16px" viewBox="0 0 24 24">
-<svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24" height="24" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-    stroke-linejoin="round">
-    <line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line>
-</svg>
-
-</svg>
-  </a>
+<h2 id="conclusion" class="header-anchor-wrapper">
+  <a href="#conclusion" class="header-anchor-link" aria-label="Link to this section"></a>
+  <span class="header-text">Conclusion</span>
 </h2>
 
 <p>While Conquest&rsquo;s malleable profile system was largely inspired by Cobalt Strike&rsquo;s implementation, using TOML as the configuration format and supporting additional data transformation features makes it a powerful tool for shaping C2 traffic into something that can slip past defenders. The profile system was also covered in my <a href="https://cfp.bsidesvienna.at/bsidesvienna-0x7e9-2025/talk/VCQATE/">presentation</a> at BSidesVienna 2025, alongside the rest of the Conquest architecture. If you&rsquo;re interested in the Conquest framework in general, check out the project on <a href="https://github.com/jakobfriedl/conquest/">GitHub</a> and give it a star ☆.</p>

@@ -1,14 +1,15 @@
 html, button, input, select, textarea,
 .pure-g [class *= "pure-u"] {
-  font-family: system-ui,-apple-system,segoe ui,Roboto,Helvetica,Arial,sans-serif,apple color emoji,segoe ui emoji;
+  font-family: 'Hoover', system-ui, -apple-system, sans-serif;
+  font-weight: 400;
 }
 
 code, kbd, pre {
-  font-family: ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,liberation mono,courier new,monospace;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
 .highlight{
-  font-size: 0.8em;
+  font-size: 0.85rem;
 }
 
 body {
@@ -18,33 +19,34 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6 {
-  @include font-bold;
+  font-family: 'Hoover', sans-serif;
+  font-weight: 700;
   margin-top: 2rem;
   margin-bottom: 1rem;
 }
 
 h1 {
-  @include text-3xl;
+  @include text-4xl;
 }
 
 h2 {
-  @include text-2xl;
+  @include text-3xl;
 }
 
 h3 {
-  @include text-xl;
+  @include text-2xl;
 }
 
 h4 {
-  @include text-lg;
+  @include text-xl;
 }
 
 h5 {
-  @include text-base;
+  @include text-lg;
 }
 
 h6 {
-  @include text-sm;
+  @include text-base;
 }
 
 iframe {
@@ -57,7 +59,6 @@ figure {
 
 img {
   max-width: 100%;
-  border-radius: 3px;
 }
 
 input {
@@ -81,11 +82,6 @@ details[open] > summary {
 
 .content-margin {
   @include my-8;
-    
-  img {
-    margin: 1rem auto; 
-    width: 100%; 
-  }
 }
 
 .hidden {

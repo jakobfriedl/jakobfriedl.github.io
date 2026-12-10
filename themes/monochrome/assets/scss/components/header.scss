@@ -52,9 +52,15 @@ header {
     .toolbox-btn {
       display: flex;
       cursor: pointer;
+      transition: filter 0.2s ease, opacity 0.2s ease;
 
       &:hover {
         color: var(--color-text-secondary);
+      }
+
+      &.blurring {
+        filter: blur(4px);
+        opacity: 0;
       }
     }
 

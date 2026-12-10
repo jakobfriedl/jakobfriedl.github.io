@@ -32,6 +32,8 @@
         {{ template "_internal/twitter_cards.html" . }}
     {{ end }}
 
+    <link rel="preload" href="/fonts/Hoover-Variable.woff2" as="font" type="font/woff2" crossorigin>
+
     {{- partial "resources/css.html" . -}}
 
     {{ if (.Scratch.Get "params").ga_code }}

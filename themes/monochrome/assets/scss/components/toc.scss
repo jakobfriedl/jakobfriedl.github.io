@@ -1,20 +1,8 @@
-// ─── Post layout: article at normal body width, TOC outside it ───────────────
-//
-// .post-layout is a position:relative block so the TOC can be placed with
-// position:absolute to the right — completely outside the article flow.
-// The article body never knows the TOC exists; its width is unchanged.
-
 .post-layout {
   @media screen and (min-width: $xl_min_width) {
     position: relative;
   }
 }
-
-// ─── Desktop: sticky sidebar ToC (xl+ only) ──────────────────────────────────
-//
-// The <aside> is an absolutely-positioned, zero-impact container that spans
-// the full article height. The inner div is position:sticky so it follows
-// the reader without overlapping the article.
 
 .toc-sidebar {
   display: none;
@@ -22,41 +10,39 @@
   @media screen and (min-width: $xl_min_width) {
     display: block;
     position: absolute;
-    left: calc(100% + 2rem); // flush against the right edge of the article + gap
+    left: calc(100% + 2rem);
     top: 0;
-    width: calc(27.5vw - 2rem); // fills the right margin: (100vw - 45vw) / 2 - gap
-    height: 100%;            // span the article height so sticky has room to scroll
-    pointer-events: none;    // the invisible container shouldn't block clicks
-  }
-
-  @media screen and (min-width: $xxl_min_width) {
-    width: calc(33.5vw - 2rem); // (100vw - 33vw) / 2 - gap
+    width: 16rem;
+    height: 100%;
+    pointer-events: none;
   }
 
   .toc-sidebar-inner {
     position: sticky;
-    top: 5.5rem;
-    max-height: calc(100vh - 7rem);
-    overflow-y: auto;
-    font-size: 1rem;
+    top: 2rem;
+    overflow: hidden;
+    font-size: 0.875rem;
     line-height: 1.45;
-    scrollbar-width: thin;
-    padding-top: 0.15rem;
     pointer-events: auto;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-background-overlay);
   }
 
   .toc-sidebar-title {
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    font-size: 0.68rem;
-    color: var(--color-text-secondary);
-    margin-bottom: 0.5rem;
-    padding-left: 0.6rem;
+    font-size: 0.75rem;
+    color: var(--color-background);
+    background-color: var(--color-link);
+    padding: 0.5rem 0.75rem;
     @include font-bold;
+    margin-bottom: 0;
   }
 
-  nav {
-    ul {
+  nav#TableOfContents {
+    padding: 0.5rem 0;
+
+    ul, ul ul {
       list-style: none;
       padding-left: 0;
       margin: 0;
@@ -64,42 +50,38 @@
 
     li { margin: 0; }
 
-    ul ul {
-      padding-left: 0.6rem;
-    }
-
     a {
       display: block;
-      padding: 0.18rem 0.6rem;
+      padding: 0.25rem 0.75rem;
       color: var(--color-text-secondary);
-      border-left: 2px solid var(--color-border);
-      transition: color 0.15s ease, border-color 0.15s ease;
+      transition: color 0.15s ease, background-color 0.15s ease;
       word-break: break-word;
 
       &:hover {
-        color: var(--color-link);
-        border-left-color: var(--color-link);
+        color: var(--color-text);
+        background-color: var(--color-background-hover);
       }
 
       &.toc-active {
-        color: var(--color-link);
-        border-left-color: var(--color-link);
+        color: var(--color-background);
+        background-color: var(--color-link);
         @include font-bold;
       }
     }
+
+    ul ul a {
+      padding-left: 1.5rem;
+    }
   }
 }
-
-// ─── Mobile: collapsible <details> at top of post (hidden on xl+) ───────────
 
 .toc-mobile {
   display: block;
   margin-top: 2rem;
   margin-bottom: 2.25rem;
-  border: 1px solid var(--color-border);
-  border-top: 3px solid var(--color-link);
-  border-radius: 0.25rem;
   overflow: hidden;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-background-overlay);
 
   @media screen and (min-width: $xl_min_width) {
     display: none;
@@ -113,16 +95,16 @@
     align-items: center;
     justify-content: space-between;
     padding: 0.65rem 1rem;
-    background-color: var(--color-background-overlay);
+    background-color: var(--color-link);
 
     &::-webkit-details-marker { display: none; }
-    &:hover { background-color: var(--color-background-hover); }
+    &:hover { opacity: 0.9; }
 
     .toc-mobile-label {
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      font-size: 0.7rem;
-      color: var(--color-link);
+      font-size: 0.75rem;
+      color: var(--color-background);
       @include font-bold;
     }
 
@@ -131,8 +113,8 @@
       flex-shrink: 0;
       width: 0.45rem;
       height: 0.45rem;
-      border-right: 2px solid var(--color-link);
-      border-bottom: 2px solid var(--color-link);
+      border-right: 2px solid var(--color-background);
+      border-bottom: 2px solid var(--color-background);
       transform: rotate(45deg);
       transition: transform 0.2s ease, margin-top 0.2s ease;
       margin-top: -0.2rem;
@@ -145,7 +127,7 @@
   }
 
   .toc-mobile-body {
-    padding: 0.85rem 1rem 1rem;
+    padding: 0.5rem 0;
     border-top: 1px solid var(--color-border);
 
     nav {
@@ -157,30 +139,29 @@
 
       li { margin: 0; }
 
-      ul ul {
-        padding-left: 0.6rem;
-      }
-
       a {
         display: block;
-        padding: 0.2rem 0.6rem;
-        font-size: 0.82rem;
+        padding: 0.25rem 1rem;
+        font-size: 0.875rem;
         line-height: 1.5;
         color: var(--color-text-secondary);
-        border-left: 2px solid var(--color-border);
-        transition: color 0.15s ease, border-color 0.15s ease;
+        transition: color 0.15s ease, background-color 0.15s ease;
         word-break: break-word;
 
         &:hover {
-          color: var(--color-link);
-          border-left-color: var(--color-link);
+          color: var(--color-text);
+          background-color: var(--color-background-hover);
         }
 
         &.toc-active {
-          color: var(--color-link);
-          border-left-color: var(--color-link);
+          color: var(--color-background);
+          background-color: var(--color-link);
           @include font-bold;
         }
+      }
+
+      ul ul a {
+        padding-left: 1.75rem;
       }
     }
   }
