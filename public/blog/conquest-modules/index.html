@@ -30,22 +30,22 @@
 
     
         <meta property="og:url" content="http://localhost:1313/blog/conquest-modules/">
-  <meta property="og:site_name" content="Home">
-  <meta property="og:title" content="Extending Conquest using Python Modules">
-  <meta property="og:description" content="Command and control (C2) frameworks are sometimes also referred to as post-exploitation frameworks. This is because they enable their users to execute post-exploitation capabilities on compromised systems. To make the use of these capabilities as easy as possible, Conquest offers an advanced module system for extending the framework with Beacon Object Files or other third-party offensive tooling. This blog post showcases the creation of new commands using the Python API and serves as reference material for Conquest module development.">
-  <meta property="og:locale" content="en_us">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="blog">
-    <meta property="article:published_time" content="2026-03-13T14:46:12+01:00">
-    <meta property="article:modified_time" content="2026-03-13T14:46:12+01:00">
+	<meta property="og:site_name" content="Home">
+	<meta property="og:title" content="Extending Conquest using Python Modules">
+	<meta property="og:description" content="Command and control (C2) frameworks are sometimes also referred to as post-exploitation frameworks. This is because they enable their users to execute post-exploitation capabilities on compromised systems. To make the use of these capabilities as easy as possible, Conquest offers an advanced module system for extending the framework with Beacon Object Files or other third-party offensive tooling. This blog post showcases the creation of new commands using the Python API and serves as reference material for Conquest module development.">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="blog">
+		<meta property="article:published_time" content="2026-03-13T14:46:12+01:00">
+		<meta property="article:modified_time" content="2026-03-13T14:46:12+01:00">
 
     
 
     
         
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Extending Conquest using Python Modules">
-  <meta name="twitter:description" content="Command and control (C2) frameworks are sometimes also referred to as post-exploitation frameworks. This is because they enable their users to execute post-exploitation capabilities on compromised systems. To make the use of these capabilities as easy as possible, Conquest offers an advanced module system for extending the framework with Beacon Object Files or other third-party offensive tooling. This blog post showcases the creation of new commands using the Python API and serves as reference material for Conquest module development.">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Extending Conquest using Python Modules">
+	<meta name="twitter:description" content="Command and control (C2) frameworks are sometimes also referred to as post-exploitation frameworks. This is because they enable their users to execute post-exploitation capabilities on compromised systems. To make the use of these capabilities as easy as possible, Conquest offers an advanced module system for extending the framework with Beacon Object Files or other third-party offensive tooling. This blog post showcases the creation of new commands using the Python API and serves as reference material for Conquest module development.">
 
     <link rel="stylesheet" href="/style.css" integrity="">
 
@@ -451,40 +451,40 @@
 
 <p>Although not necessarily required, it is recommended to assign the command definition to a variable. The outer parentheses allow for clean line continuation when chaining multiple API calls together. The <code>createCommand</code> function takes the following arguments:</p>
 <table class="mc-table">
-  <thead>
-      <tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Description</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><code>name</code></td>
-          <td><code>string</code></td>
-          <td>Name of the command. This field acts as the identifying key in the internal command table on the client.</td>
-      </tr>
-      <tr>
-          <td><code>description</code></td>
-          <td><code>string</code></td>
-          <td>Extended description that is displayed in the output of the <code>help</code> command.</td>
-      </tr>
-      <tr>
-          <td><code>example</code></td>
-          <td><code>string</code></td>
-          <td>Example usage of the command.</td>
-      </tr>
-      <tr>
-          <td><code>message</code></td>
-          <td><code>string</code></td>
-          <td>Message that is displayed in the agent console when the command is executed.</td>
-      </tr>
-      <tr>
-          <td><code>mitre</code></td>
-          <td><code>list[string]</code></td>
-          <td>List of MITRE ATT&amp;CK techniques that apply to the command.</td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>Name</th>
+					<th>Type</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>Name of the command. This field acts as the identifying key in the internal command table on the client.</td>
+			</tr>
+			<tr>
+					<td><code>description</code></td>
+					<td><code>string</code></td>
+					<td>Extended description that is displayed in the output of the <code>help</code> command.</td>
+			</tr>
+			<tr>
+					<td><code>example</code></td>
+					<td><code>string</code></td>
+					<td>Example usage of the command.</td>
+			</tr>
+			<tr>
+					<td><code>message</code></td>
+					<td><code>string</code></td>
+					<td>Message that is displayed in the agent console when the command is executed.</td>
+			</tr>
+			<tr>
+					<td><code>mitre</code></td>
+					<td><code>list[string]</code></td>
+					<td>List of MITRE ATT&amp;CK techniques that apply to the command.</td>
+			</tr>
+	</tbody>
 </table>
 <p>This blog post takes the <code>scshell</code> command as an example, which wraps a variation of the <a href="https://github.com/Mr-Un1k0d3r/SCShell">SCShell</a> BOF. This technique enables lateral movement via SMB without the need for creating a service on the target system.</p>
 <div class="code-block"><div class="highlight"><div class="chroma">
@@ -525,45 +525,45 @@
 
 <p>Arguments passed to a command must be defined in the Python module. Conquest supports four data types (string, int, bool, and file) and each argument can be defined as either a positional or flag argument and marked as required or optional. The following arguments can be set:</p>
 <table class="mc-table">
-  <thead>
-      <tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Description</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><code>flag</code></td>
-          <td><code>string</code></td>
-          <td>Only required for flag arguments. Needs to start with a prefix, which can either be <code>-</code> or <code>--</code>.</td>
-      </tr>
-      <tr>
-          <td><code>name</code></td>
-          <td><code>string</code></td>
-          <td>Argument name, used for internal reference.</td>
-      </tr>
-      <tr>
-          <td><code>description</code></td>
-          <td><code>string</code></td>
-          <td>Description of the argument shown in help output.</td>
-      </tr>
-      <tr>
-          <td><code>required</code></td>
-          <td><code>bool</code></td>
-          <td>Whether the argument is required (default: <code>False</code>)</td>
-      </tr>
-      <tr>
-          <td><code>default</code></td>
-          <td><code>string</code> / <code>int</code> / <code>bool</code></td>
-          <td>Default value if the argument is not provided (defaults: <code>int:0</code>, <code>string:&quot;&quot;</code>, <code>bool:False</code>).</td>
-      </tr>
-      <tr>
-          <td><code>nargs</code></td>
-          <td><code>int</code></td>
-          <td>Number of values to consume. Setting this field to <code>-1</code> makes the argument consume all remaining positional tokens, joining them into a single value (default: <code>1</code>).</td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>Name</th>
+					<th>Type</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>flag</code></td>
+					<td><code>string</code></td>
+					<td>Only required for flag arguments. Needs to start with a prefix, which can either be <code>-</code> or <code>--</code>.</td>
+			</tr>
+			<tr>
+					<td><code>name</code></td>
+					<td><code>string</code></td>
+					<td>Argument name, used for internal reference.</td>
+			</tr>
+			<tr>
+					<td><code>description</code></td>
+					<td><code>string</code></td>
+					<td>Description of the argument shown in help output.</td>
+			</tr>
+			<tr>
+					<td><code>required</code></td>
+					<td><code>bool</code></td>
+					<td>Whether the argument is required (default: <code>False</code>)</td>
+			</tr>
+			<tr>
+					<td><code>default</code></td>
+					<td><code>string</code> / <code>int</code> / <code>bool</code></td>
+					<td>Default value if the argument is not provided (defaults: <code>int:0</code>, <code>string:&quot;&quot;</code>, <code>bool:False</code>).</td>
+			</tr>
+			<tr>
+					<td><code>nargs</code></td>
+					<td><code>int</code></td>
+					<td>Number of values to consume. Setting this field to <code>-1</code> makes the argument consume all remaining positional tokens, joining them into a single value (default: <code>1</code>).</td>
+			</tr>
+	</tbody>
 </table>
 <p>In the case of <code>scshell</code>, the following arguments are supported.</p>
 <div class="code-block"><div class="highlight"><div class="chroma">
@@ -600,30 +600,30 @@
 
 <p>For BOF wrappers, the command handler is the most critical part of the command definition, as it is responsible for tasking the agent to load and execute a BOF with the correct arguments. Since <code>execute_alias</code> internally dispatches the <code>bof</code> command, the handler must construct a hex-encoded argument string that matches the argument layout expected by the object file. The handler is a function that takes three arguments:</p>
 <table class="mc-table">
-  <thead>
-      <tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Description</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><code>agentId</code></td>
-          <td><code>string</code></td>
-          <td>ID of the agent that is tasked to execute the command.</td>
-      </tr>
-      <tr>
-          <td><code>cmdline</code></td>
-          <td><code>string</code></td>
-          <td>Raw console input.</td>
-      </tr>
-      <tr>
-          <td><code>args</code></td>
-          <td><code>list[TaskArg]</code></td>
-          <td>List of parsed task arguments.</td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>Name</th>
+					<th>Type</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>agentId</code></td>
+					<td><code>string</code></td>
+					<td>ID of the agent that is tasked to execute the command.</td>
+			</tr>
+			<tr>
+					<td><code>cmdline</code></td>
+					<td><code>string</code></td>
+					<td>Raw console input.</td>
+			</tr>
+			<tr>
+					<td><code>args</code></td>
+					<td><code>list[TaskArg]</code></td>
+					<td>List of parsed task arguments.</td>
+			</tr>
+	</tbody>
 </table>
 <p>Within the handler, Conquest&rsquo;s Python API provides a set of <code>get_&lt;type&gt;</code> functions to extract individual arguments from the args list by index, in the same order they were defined on the command. This step also allows for additional validation and preprocessing. For instance, this includes handling mutually exclusive flags or converting string options to integer values before passing them to the BOF.</p>
 <div class="code-block"><div class="highlight"><div class="chroma">
@@ -654,40 +654,40 @@
 </div></div>
 <p>The <code>bof_pack</code> function constructs the hex-encoded argument string passed to the BOF, modeled after the identically named function in Cobalt Strike&rsquo;s Aggressor Script. It takes a format string where each character represents the type of one argument, followed by the arguments themselves, and returns a hex string prefixed with the total data length.</p>
 <table class="mc-table">
-  <thead>
-      <tr>
-          <th>Type char</th>
-          <th>Description</th>
-          <th>Unpacking Beacon API</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><code>b</code></td>
-          <td>Binary data with 4-byte length prefix</td>
-          <td><code>BeaconDataExtract</code></td>
-      </tr>
-      <tr>
-          <td><code>i</code></td>
-          <td>4-byte integer</td>
-          <td><code>BeaconDataInt</code></td>
-      </tr>
-      <tr>
-          <td><code>s</code></td>
-          <td>2-byte short integer</td>
-          <td><code>BeaconDataShort</code></td>
-      </tr>
-      <tr>
-          <td><code>z</code></td>
-          <td>Null-terminated UTF-8 string with 4-byte length prefix</td>
-          <td><code>BeaconDataExtract</code></td>
-      </tr>
-      <tr>
-          <td><code>Z</code></td>
-          <td>Null-terminated UTF-16 wide string with 4-byte length prefix</td>
-          <td><code>BeaconDataExtract</code></td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>Type char</th>
+					<th>Description</th>
+					<th>Unpacking Beacon API</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>b</code></td>
+					<td>Binary data with 4-byte length prefix</td>
+					<td><code>BeaconDataExtract</code></td>
+			</tr>
+			<tr>
+					<td><code>i</code></td>
+					<td>4-byte integer</td>
+					<td><code>BeaconDataInt</code></td>
+			</tr>
+			<tr>
+					<td><code>s</code></td>
+					<td>2-byte short integer</td>
+					<td><code>BeaconDataShort</code></td>
+			</tr>
+			<tr>
+					<td><code>z</code></td>
+					<td>Null-terminated UTF-8 string with 4-byte length prefix</td>
+					<td><code>BeaconDataExtract</code></td>
+			</tr>
+			<tr>
+					<td><code>Z</code></td>
+					<td>Null-terminated UTF-16 wide string with 4-byte length prefix</td>
+					<td><code>BeaconDataExtract</code></td>
+			</tr>
+	</tbody>
 </table>
 <p>To figure out which type chars are expected by the BOF, we take a look at its <code>go</code> entry point. In the case of the SCShell BOF, <code>BeaconDataExtract</code> is called 4 times and assigned to <code>CHAR *</code> variables. This means that the <code>z</code> type char is to be used. Since <code>get_file</code> returns the contents of the executable as a byte array, we use <code>b</code> to pack the binary data, resulting in the format string <code>zzzb</code>.</p>
 <p>

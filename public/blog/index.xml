@@ -11,7 +11,6 @@
       <title>Extending Conquest using Python Modules</title>
       <link>http://localhost:1313/blog/conquest-modules/</link>
       <pubDate>Fri, 13 Mar 2026 14:46:12 +0100</pubDate>
-      
       <guid>http://localhost:1313/blog/conquest-modules/</guid>
       <description>&lt;p&gt;Command and control (C2) frameworks are sometimes also referred to as post-exploitation frameworks. This is because they enable their users to execute post-exploitation capabilities on compromised systems. To make the use of these capabilities as easy as possible, &lt;a href=&#34;https://github.com/jakobfriedl/conquest/&#34;&gt;&lt;strong&gt;Conquest&lt;/strong&gt;&lt;/a&gt; offers an advanced module system for extending the framework with Beacon Object Files or other third-party offensive tooling. This blog post showcases the creation of new commands using the Python API and serves as reference material for Conquest module development.&lt;/p&gt;</description>
     </item>
@@ -20,7 +19,6 @@
       <title>Customizing C2 Traffic using Advanced Malleable Network Profiles</title>
       <link>http://localhost:1313/blog/conquest-profiles/</link>
       <pubDate>Thu, 05 Mar 2026 00:00:00 +0100</pubDate>
-      
       <guid>http://localhost:1313/blog/conquest-profiles/</guid>
       <description>&lt;p&gt;One of the primary ways C2 communication is getting detected by defenders is by patterns in the network traffic between team server and agents. To counter this, modern post-exploitation frameworks, including &lt;a href=&#34;https://github.com/jakobfriedl/conquest/&#34;&gt;&lt;strong&gt;Conquest&lt;/strong&gt;&lt;/a&gt;, provide the ability to customize this network traffic using malleable C2 profiles. Using simple configuration files, operators can transform HTTP requests and responses according to their needs. This blog post aims to showcase Conquest&amp;rsquo;s profile system and all the features it provides.&lt;/p&gt;</description>
     </item>
@@ -29,7 +27,6 @@
       <title>Protecting C2 Traffic in Nim</title>
       <link>http://localhost:1313/blog/nim-c2-traffic/</link>
       <pubDate>Wed, 06 Aug 2025 12:55:49 +0200</pubDate>
-      
       <guid>http://localhost:1313/blog/nim-c2-traffic/</guid>
       <description>&lt;p&gt;For the last couple of months, I have been working on building a command and control framework using the &lt;em&gt;Nim&lt;/em&gt; programming language called &lt;em&gt;Conquest&lt;/em&gt;. While the development of the tool is still actively ongoing, I am pretty happy with the design of the C2 communication between the team server and the framework’s agents. This blog post outlines how I am combining symmetric and asymmetric cryptography to secure C2 traffic, ensuring that both the confidentiality and integrity of the network packets are guaranteed.&lt;/p&gt;</description>
     </item>
@@ -38,7 +35,6 @@
       <title>Building a Penetration Testing Dropbox with Raspberry Pi and OpenVPN</title>
       <link>http://localhost:1313/blog/penetration-testing-dropbox/</link>
       <pubDate>Thu, 20 Feb 2025 17:01:14 +0100</pubDate>
-      
       <guid>http://localhost:1313/blog/penetration-testing-dropbox/</guid>
       <description>&lt;p&gt;As an internal penetration tester, one of the most important aspects of the job is to be able to set up testing infrastructure for remote penetration tests without requiring too much effort from your clients or local IT department.  There seem to be thousands of approaches and an unlimited amount of blog posts online talking about different ways to achieve this objective. The one that seemed the most useful to me was using a public VPN server to connect my workstation with a so-called &amp;ldquo;dropbox&amp;rdquo; in the target&amp;rsquo;s internal network.&lt;/p&gt;</description>
     </item>
@@ -47,7 +43,6 @@
       <title>Stepping into the world of OT Penetration Testing with Alchemy</title>
       <link>http://localhost:1313/blog/alchemy/</link>
       <pubDate>Tue, 24 Dec 2024 10:54:32 +0100</pubDate>
-      
       <guid>http://localhost:1313/blog/alchemy/</guid>
       <description>&lt;p&gt;After having completed all the previous Pro Labs, I was extraordinarily exited when HackTheBox announced their newest training lab Alchemy. Although originally being exclusive to enterprise users, the lab was released to the public a few months later.  This blog post contains an introduction into the world of operational technology, a review of the Alchemy Pro Lab and an overview of the things I learned while solving it.&lt;/p&gt;</description>
     </item>
@@ -56,7 +51,6 @@
       <title>Metamorphic Malware</title>
       <link>http://localhost:1313/blog/metamorphic-malware/</link>
       <pubDate>Mon, 29 Jul 2024 17:31:56 +0200</pubDate>
-      
       <guid>http://localhost:1313/blog/metamorphic-malware/</guid>
       <description>&lt;!--
 Resources:
@@ -82,7 +76,6 @@ Resources:
       <title>High-Level Red Team Training: Cybernetics &amp; APTLabs Review</title>
       <link>http://localhost:1313/blog/cybernetics-aptlabs/</link>
       <pubDate>Sat, 27 Jan 2024 22:24:39 +0200</pubDate>
-      
       <guid>http://localhost:1313/blog/cybernetics-aptlabs/</guid>
       <description>&lt;p&gt;A few months ago, I published a &lt;a href=&#34;http://localhost:1313/blog/offshore-rastalabs-zephyr&#34;&gt;blog post&lt;/a&gt; where I reviewed the first three HackTheBox Pro Labs that I completed in summer 2023: Offshore, RastaLabs and Zephyr. Over the winter months of this year, I took on the challenge to complete the two remaining advanced labs: Cybernetics and APTLabs. They are both rated as highly challenging, realistic and modern training environments for red team operators and penetration testers.&lt;/p&gt;</description>
     </item>
@@ -91,7 +84,6 @@ Resources:
       <title>Kerberos Authentication Protocol</title>
       <link>http://localhost:1313/blog/kerberos/</link>
       <pubDate>Tue, 10 Oct 2023 20:15:37 +0200</pubDate>
-      
       <guid>http://localhost:1313/blog/kerberos/</guid>
       <description>&lt;p&gt;The Kerberos protocol provides a single-sign-on (SSO) mutual authentication solution for insecure networks or hosts, where clients and servers verify each others identity based on symmetric-key cryptography and a ticket-based authentication system. Most commonly used in Windows Active Directory environments, a user only has to enter their password once to be able to access a multitude of servers, shares or other resources, while the password is never directly sent across the network, unlike in less secure alternatives like NTLM.&lt;/p&gt;</description>
     </item>
@@ -100,7 +92,6 @@ Resources:
       <title>Intermediary-Level Red Team Training: Offshore, RastaLabs &amp; Zephyr Review</title>
       <link>http://localhost:1313/blog/offshore-rastalabs-zephyr/</link>
       <pubDate>Thu, 07 Sep 2023 22:07:46 +0200</pubDate>
-      
       <guid>http://localhost:1313/blog/offshore-rastalabs-zephyr/</guid>
       <description>&lt;p&gt;During the summer months of July and August of 2023 I had the opportunity to complete three of the six buyable HackTheBox Pro Lab certifications: Offshore, a Penetration Tester Level 3 lab, as well as RastaLabs and Zephyr, both of which are Red Team Operator Level 1 certifications respectively.&lt;/p&gt;</description>
     </item>

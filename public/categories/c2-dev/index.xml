@@ -11,7 +11,6 @@
       <title>Extending Conquest using Python Modules</title>
       <link>http://localhost:1313/blog/conquest-modules/</link>
       <pubDate>Fri, 13 Mar 2026 14:46:12 +0100</pubDate>
-      
       <guid>http://localhost:1313/blog/conquest-modules/</guid>
       <description>&lt;p&gt;Command and control (C2) frameworks are sometimes also referred to as post-exploitation frameworks. This is because they enable their users to execute post-exploitation capabilities on compromised systems. To make the use of these capabilities as easy as possible, &lt;a href=&#34;https://github.com/jakobfriedl/conquest/&#34;&gt;&lt;strong&gt;Conquest&lt;/strong&gt;&lt;/a&gt; offers an advanced module system for extending the framework with Beacon Object Files or other third-party offensive tooling. This blog post showcases the creation of new commands using the Python API and serves as reference material for Conquest module development.&lt;/p&gt;</description>
     </item>
@@ -20,7 +19,6 @@
       <title>Customizing C2 Traffic using Advanced Malleable Network Profiles</title>
       <link>http://localhost:1313/blog/conquest-profiles/</link>
       <pubDate>Thu, 05 Mar 2026 00:00:00 +0100</pubDate>
-      
       <guid>http://localhost:1313/blog/conquest-profiles/</guid>
       <description>&lt;p&gt;One of the primary ways C2 communication is getting detected by defenders is by patterns in the network traffic between team server and agents. To counter this, modern post-exploitation frameworks, including &lt;a href=&#34;https://github.com/jakobfriedl/conquest/&#34;&gt;&lt;strong&gt;Conquest&lt;/strong&gt;&lt;/a&gt;, provide the ability to customize this network traffic using malleable C2 profiles. Using simple configuration files, operators can transform HTTP requests and responses according to their needs. This blog post aims to showcase Conquest&amp;rsquo;s profile system and all the features it provides.&lt;/p&gt;</description>
     </item>
@@ -29,7 +27,6 @@
       <title>Protecting C2 Traffic in Nim</title>
       <link>http://localhost:1313/blog/nim-c2-traffic/</link>
       <pubDate>Wed, 06 Aug 2025 12:55:49 +0200</pubDate>
-      
       <guid>http://localhost:1313/blog/nim-c2-traffic/</guid>
       <description>&lt;p&gt;For the last couple of months, I have been working on building a command and control framework using the &lt;em&gt;Nim&lt;/em&gt; programming language called &lt;em&gt;Conquest&lt;/em&gt;. While the development of the tool is still actively ongoing, I am pretty happy with the design of the C2 communication between the team server and the framework’s agents. This blog post outlines how I am combining symmetric and asymmetric cryptography to secure C2 traffic, ensuring that both the confidentiality and integrity of the network packets are guaranteed.&lt;/p&gt;</description>
     </item>

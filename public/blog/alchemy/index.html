@@ -30,22 +30,22 @@
 
     
         <meta property="og:url" content="http://localhost:1313/blog/alchemy/">
-  <meta property="og:site_name" content="Home">
-  <meta property="og:title" content="Stepping into the world of OT Penetration Testing with Alchemy">
-  <meta property="og:description" content="After having completed all the previous Pro Labs, I was extraordinarily exited when HackTheBox announced their newest training lab Alchemy. Although originally being exclusive to enterprise users, the lab was released to the public a few months later. This blog post contains an introduction into the world of operational technology, a review of the Alchemy Pro Lab and an overview of the things I learned while solving it.">
-  <meta property="og:locale" content="en_us">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="blog">
-    <meta property="article:published_time" content="2024-12-24T10:54:32+01:00">
-    <meta property="article:modified_time" content="2024-12-24T10:54:32+01:00">
+	<meta property="og:site_name" content="Home">
+	<meta property="og:title" content="Stepping into the world of OT Penetration Testing with Alchemy">
+	<meta property="og:description" content="After having completed all the previous Pro Labs, I was extraordinarily exited when HackTheBox announced their newest training lab Alchemy. Although originally being exclusive to enterprise users, the lab was released to the public a few months later. This blog post contains an introduction into the world of operational technology, a review of the Alchemy Pro Lab and an overview of the things I learned while solving it.">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="blog">
+		<meta property="article:published_time" content="2024-12-24T10:54:32+01:00">
+		<meta property="article:modified_time" content="2024-12-24T10:54:32+01:00">
 
     
 
     
         
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Stepping into the world of OT Penetration Testing with Alchemy">
-  <meta name="twitter:description" content="After having completed all the previous Pro Labs, I was extraordinarily exited when HackTheBox announced their newest training lab Alchemy. Although originally being exclusive to enterprise users, the lab was released to the public a few months later. This blog post contains an introduction into the world of operational technology, a review of the Alchemy Pro Lab and an overview of the things I learned while solving it.">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Stepping into the world of OT Penetration Testing with Alchemy">
+	<meta name="twitter:description" content="After having completed all the previous Pro Labs, I was extraordinarily exited when HackTheBox announced their newest training lab Alchemy. Although originally being exclusive to enterprise users, the lab was released to the public a few months later. This blog post contains an introduction into the world of operational technology, a review of the Alchemy Pro Lab and an overview of the things I learned while solving it.">
 
     <link rel="stylesheet" href="/style.css" integrity="">
 
@@ -285,15 +285,9 @@
 
 
 
-
-
-
 <figure class="">
-    <div>
-        <img loading="lazy" alt="Alchemy" src=" /img/htb-labs-3/alchemy.svg">
-    </div>
-    
-</figure></p>
+    <img loading="lazy" alt="Alchemy" src="/img/htb-labs-3/alchemy.svg"></figure>
+</p>
 <p>In contrast to the labs I previously wrote about in <a href="/blog/offshore-rastalabs-zephyr">this</a> and <a href="/blog/cybernetics-aptlabs">that</a> blog post, Alchemy not only focuses on vulnerabilities and misconfigurations in IT systems, but also encompasses OT security concepts, which make the whole engagement feel a lot more involving and impactful.</p>
 <p>Among others, Alchemy covers the following areas:</p>
 <ul>
@@ -336,15 +330,9 @@
 
 
 
-
-
-
 <figure class="">
-    <div>
-        <img loading="lazy" alt="Structure of IT/OT environments" src=" /img/htb-labs-3/ot-architecture.png">
-    </div>
-    
-</figure></p>
+    <img loading="lazy" alt="Structure of IT/OT environments" src="/img/htb-labs-3/ot-architecture.png"></figure>
+</p>
 
 <h3 id="modbus" class="header-anchor-wrapper">Modbus
   <a href="#modbus" class="header-anchor-link">
@@ -364,60 +352,60 @@
 <p>Modbus is a serial communication protocol from 1979 for use with programmable logic controllers (PLCs). In simple terms, it is a method used for transmitting information over serial lines between electronic devices. The device requesting the information is called the Modbus Master and the devices supplying information are Modbus Slaves<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup>.</p>
 <p>In Modbus, there are <em>coils</em> and <em>holding registers</em>. Coils are used to handle binary (on/off) states while holding registers handle data which controls settings or outputs. There are also input registers, which are read-only and hold sensor data or other inputs. Modbus supports a series of function codes that can be used to interact with coils and registers. The function code in the request tells the addressed slave device what kind of action to perform. The data bytes contains any additional information that the slave will need to perform the function. For example, function code <code>0x03</code> will request the slave to read holding registers and respond with their contents. The data field must contain the information telling the slave which register to start at and how many registers to read.<sup id="fnref:3"><a href="#fn:3" class="footnote-ref" role="doc-noteref">3</a></sup></p>
 <table class="mc-table">
-  <thead>
-      <tr>
-          <th><strong>Function Code</strong></th>
-          <th><strong>Function Name</strong></th>
-          <th><strong>Description</strong></th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><code>0x01</code></td>
-          <td>Read Coils</td>
-          <td>Reads the status of a block of coils (on/off).</td>
-      </tr>
-      <tr>
-          <td><code>0x02</code></td>
-          <td>Read Discrete Inputs</td>
-          <td>Reads the status of a block of discrete input bits (on/off).</td>
-      </tr>
-      <tr>
-          <td><code>0x03</code></td>
-          <td>Read Holding Registers</td>
-          <td>Reads the contents of a block of holding registers.</td>
-      </tr>
-      <tr>
-          <td><code>0x04</code></td>
-          <td>Read Input Registers</td>
-          <td>Reads the contents of a block of input registers.</td>
-      </tr>
-      <tr>
-          <td><code>0x05</code></td>
-          <td>Write Single Coil</td>
-          <td>Sets the status of a single coil (on/off).</td>
-      </tr>
-      <tr>
-          <td><code>0x06</code></td>
-          <td>Write Single Register</td>
-          <td>Writes a single value into a holding register.</td>
-      </tr>
-      <tr>
-          <td><code>0x0F</code></td>
-          <td>Write Multiple Coils</td>
-          <td>Sets the status of multiple coils (on/off).</td>
-      </tr>
-      <tr>
-          <td><code>0x10</code></td>
-          <td>Write Multiple Registers</td>
-          <td>Writes multiple values into holding registers.</td>
-      </tr>
-      <tr>
-          <td><code>0x17</code></td>
-          <td>Read/Write Multiple Registers</td>
-          <td>Performs a combination of read and write operations on registers.</td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th><strong>Function Code</strong></th>
+					<th><strong>Function Name</strong></th>
+					<th><strong>Description</strong></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>0x01</code></td>
+					<td>Read Coils</td>
+					<td>Reads the status of a block of coils (on/off).</td>
+			</tr>
+			<tr>
+					<td><code>0x02</code></td>
+					<td>Read Discrete Inputs</td>
+					<td>Reads the status of a block of discrete input bits (on/off).</td>
+			</tr>
+			<tr>
+					<td><code>0x03</code></td>
+					<td>Read Holding Registers</td>
+					<td>Reads the contents of a block of holding registers.</td>
+			</tr>
+			<tr>
+					<td><code>0x04</code></td>
+					<td>Read Input Registers</td>
+					<td>Reads the contents of a block of input registers.</td>
+			</tr>
+			<tr>
+					<td><code>0x05</code></td>
+					<td>Write Single Coil</td>
+					<td>Sets the status of a single coil (on/off).</td>
+			</tr>
+			<tr>
+					<td><code>0x06</code></td>
+					<td>Write Single Register</td>
+					<td>Writes a single value into a holding register.</td>
+			</tr>
+			<tr>
+					<td><code>0x0F</code></td>
+					<td>Write Multiple Coils</td>
+					<td>Sets the status of multiple coils (on/off).</td>
+			</tr>
+			<tr>
+					<td><code>0x10</code></td>
+					<td>Write Multiple Registers</td>
+					<td>Writes multiple values into holding registers.</td>
+			</tr>
+			<tr>
+					<td><code>0x17</code></td>
+					<td>Read/Write Multiple Registers</td>
+					<td>Performs a combination of read and write operations on registers.</td>
+			</tr>
+	</tbody>
 </table>
 <p>The OT section in Alchemy revolved around understanding und interacting with the Modbus communication process between HMIs and PLCs to make the devices behave in unpredictable ways. More about the Pro Lab itself is discussed in the subsequent sections.</p>
 
@@ -496,14 +484,16 @@
 </li>
 </ol>
 </div>
-</article></div>
+</article>
+</div>
             
 
         </div>
     </div>
     <aside class="toc-sidebar">
-        <div class="toc-sidebar-title">Contents</div>
-        <nav id="TableOfContents">
+        <div class="toc-sidebar-inner">
+            <div class="toc-sidebar-title">Contents</div>
+            <nav id="TableOfContents">
   <ul>
     <li><a href="#what-is-operational-technology">What is Operational Technology?</a>
       <ul>
@@ -515,6 +505,7 @@
     <li><a href="#conclusion">Conclusion</a></li>
   </ul>
 </nav>
+        </div>
     </aside>
     
 </div>
