@@ -57,12 +57,6 @@
   }
 }
 
-// On the plain page (post header, categories page) rather than on a card.
-.blog-post-meta .blog-meta-category a.tag:not(:hover),
-.content-margin > div > .blog-meta-categories a.tag:not(:hover) {
-  --tag-fill: var(--color-badge-bg);
-}
-
 .blog-meta-categories {
   display: flex;
   gap: 0.35rem;

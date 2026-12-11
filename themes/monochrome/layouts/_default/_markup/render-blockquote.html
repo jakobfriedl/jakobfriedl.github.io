@@ -1,0 +1,10 @@
+{{- /* GitHub-style alerts (> [!warning] Optional title) render as callouts;
+       plain quotes use the same callout with a quote icon. */ -}}
+{{- if eq .Type "alert" -}}
+  {{- $aliases := dict "tip" "success" "important" "info" "caution" "alert" -}}
+  {{- $style := lower .AlertType -}}
+  {{- $style = index $aliases $style | default $style -}}
+  {{- partial "color-block.html" (dict "style" $style "title" .AlertTitle "content" .Text) -}}
+{{- else -}}
+  {{- partial "color-block.html" (dict "style" "quote" "tag" "blockquote" "content" .Text) -}}
+{{- end -}}

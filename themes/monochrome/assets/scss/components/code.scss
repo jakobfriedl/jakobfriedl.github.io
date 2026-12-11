@@ -92,18 +92,18 @@ html[data-theme="dark"] {
 
   // Plain <pre> without a language tag
   pre:not(.chroma) {
-    background-color: #222222;
+    background-color: var(--color-code-bg);
     color: #cdd6f4;
   }
 
   // Highlighted block wrapper background
   .highlight > div,
   .highlight > pre {
-    background-color: #222222;
+    background-color: var(--color-code-bg);
   }
 
   .chroma {
-    background-color: #222222;
+    background-color: var(--color-code-bg);
     color: #cdd6f4;
 
     // ── Keywords ────────────────────────────────────────────────────────────
@@ -175,18 +175,18 @@ html[data-theme="light"] {
 
   // Plain <pre> without a language tag
   pre:not(.chroma) {
-    background-color: #f7f5f0;
+    background-color: var(--color-code-bg);
     color: #1a1a1a;
   }
 
   // Highlighted block wrapper background
   .highlight > div,
   .highlight > pre {
-    background-color: #f7f5f0;
+    background-color: var(--color-code-bg);
   }
 
   .chroma {
-    background-color: #f7f5f0;
+    background-color: var(--color-code-bg);
     color: #1a1a1a;
 
     // ── Keywords ─────────────────────────────────────────────────────────────

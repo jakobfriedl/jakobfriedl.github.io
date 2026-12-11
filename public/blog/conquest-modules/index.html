@@ -419,6 +419,7 @@
 </h3>
 
 <p>Although not necessarily required, it is recommended to assign the command definition to a variable. The outer parentheses allow for clean line continuation when chaining multiple API calls together. The <code>createCommand</code> function takes the following arguments:</p>
+<div class="table-wrap">
 <table class="mc-table">
   <thead>
     <tr>
@@ -455,6 +456,7 @@
     </tr>
   </tbody>
 </table>
+</div>
 <p>This blog post takes the <code>scshell</code> command as an example, which wraps a variation of the <a href="https://github.com/Mr-Un1k0d3r/SCShell">SCShell</a> BOF. This technique enables lateral movement via SMB without the need for creating a service on the target system.</p>
 <div class="code-block">
   <div class="code-block-header">
@@ -492,6 +494,7 @@
 </h3>
 
 <p>Arguments passed to a command must be defined in the Python module. Conquest supports four data types (string, int, bool, and file) and each argument can be defined as either a positional or flag argument and marked as required or optional. The following arguments can be set:</p>
+<div class="table-wrap">
 <table class="mc-table">
   <thead>
     <tr>
@@ -533,6 +536,7 @@
     </tr>
   </tbody>
 </table>
+</div>
 <p>In the case of <code>scshell</code>, the following arguments are supported.</p>
 <div class="code-block">
   <div class="code-block-header">
@@ -566,6 +570,7 @@
 </h3>
 
 <p>For BOF wrappers, the command handler is the most critical part of the command definition, as it is responsible for tasking the agent to load and execute a BOF with the correct arguments. Since <code>execute_alias</code> internally dispatches the <code>bof</code> command, the handler must construct a hex-encoded argument string that matches the argument layout expected by the object file. The handler is a function that takes three arguments:</p>
+<div class="table-wrap">
 <table class="mc-table">
   <thead>
     <tr>
@@ -592,6 +597,7 @@
     </tr>
   </tbody>
 </table>
+</div>
 <p>Within the handler, Conquest&rsquo;s Python API provides a set of <code>get_&lt;type&gt;</code> functions to extract individual arguments from the args list by index, in the same order they were defined on the command. This step also allows for additional validation and preprocessing. For instance, this includes handling mutually exclusive flags or converting string options to integer values before passing them to the BOF.</p>
 <div class="code-block">
   <div class="code-block-header">
@@ -629,6 +635,7 @@
 </div>
 </div></div>
 <p>The <code>bof_pack</code> function constructs the hex-encoded argument string passed to the BOF, modeled after the identically named function in Cobalt Strike&rsquo;s Aggressor Script. It takes a format string where each character represents the type of one argument, followed by the arguments themselves, and returns a hex string prefixed with the total data length.</p>
+<div class="table-wrap">
 <table class="mc-table">
   <thead>
     <tr>
@@ -665,6 +672,7 @@
     </tr>
   </tbody>
 </table>
+</div>
 <p>To figure out which type chars are expected by the BOF, we take a look at its <code>go</code> entry point. In the case of the SCShell BOF, <code>BeaconDataExtract</code> is called 4 times and assigned to <code>CHAR *</code> variables. This means that the <code>z</code> type char is to be used. Since <code>get_file</code> returns the contents of the executable as a byte array, we use <code>b</code> to pack the binary data, resulting in the format string <code>zzzb</code>.</p>
 <p>
 

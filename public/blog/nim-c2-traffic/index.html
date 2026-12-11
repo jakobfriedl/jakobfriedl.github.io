@@ -643,15 +643,8 @@
 </span></span><span class="line"><span class="cl"><span class="o">-</span><span class="n">d</span><span class="p">:</span><span class="n">ServerPublicKey</span><span class="o">=</span><span class="s">&#34;mi9o0kPu1ZSbuYfnG5FmDUMAvEXEvp11OW9CQLCyL1U=&#34;</span></span></span></code></pre></td></tr></table>
 </div>
 </div></div>
-
-
-
-
-
-
 <div class="color-block content-margin color-block-note">
-
-    
+    <span class="color-block-icon">
 <svg
     xmlns="http://www.w3.org/2000/svg"
     width="24" height="24" viewBox="0 0 24 24" fill="none"
@@ -660,12 +653,11 @@
     <polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline>
 </svg>
 
-
-
-    <div class="color-block-content">
-        As the server&rsquo;s public key is a byte array, it is <strong>base64-encoded</strong> to embed it as a string.
+</span>
+    <div class="color-block-content">As the server&rsquo;s public key is a byte array, it is <strong>base64-encoded</strong> to embed it as a string.
     </div>
 </div>
+
 
 <p>When the agent is executed, it generates its own key pair. Using the newly created private key and the servers&rsquo; public key, it subsequently derives the session key used for the packet encryption. At that point, the agent can wipe its own private key from memory, as it is no longer needed. For the server to be able to derive the same session key, the agent includes its public key in the registration packet.</p>
 <div class="code-block">

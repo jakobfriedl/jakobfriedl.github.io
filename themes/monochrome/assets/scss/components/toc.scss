@@ -1,5 +1,5 @@
 .post-layout {
-  @media screen and (min-width: $xl_min_width) {
+  @media screen and (min-width: $toc_min_width) {
     position: relative;
   }
 }
@@ -7,12 +7,12 @@
 .toc-sidebar {
   display: none;
 
-  @media screen and (min-width: $xl_min_width) {
+  @media screen and (min-width: $toc_min_width) {
     display: block;
     position: absolute;
-    left: calc(100% + 2rem);
+    left: calc(100% + 1.5rem);
     top: 0;
-    width: 16rem;
+    width: 14rem;
     height: 100%;
     pointer-events: none;
   }
@@ -71,7 +71,7 @@
 
       &:hover {
         color: var(--color-text);
-        background-color: var(--color-background-hover);
+        background-color: var(--color-background);
       }
 
       &.toc-active {
@@ -87,19 +87,21 @@
   }
 }
 
+// Small cut: collapsed it is just the bar, and a larger cut would shrink its
+// vertical sides to a sliver.
 .toc-mobile {
   display: block;
   margin-top: 1.5rem;
   margin-bottom: 1.5rem;
   overflow: hidden;
-  @include chamfer-border(0.75rem, var(--color-background-card), var(--color-card-border), 2px);
+  @include chamfer-border(0.4rem, var(--color-background-card), var(--color-card-border), 2px);
   padding: 1px;
 
   &::after {
     z-index: 1;
   }
 
-  $inner: chamfer-inner(0.75rem, 1px);
+  $inner: chamfer-inner(0.4rem, 1px);
 
   &:not([open]) summary.toc-mobile-summary {
     @include chamfer($inner);
@@ -113,7 +115,7 @@
     @include chamfer-custom(0px, 0px, $inner, $inner);
   }
 
-  @media screen and (min-width: $xl_min_width) {
+  @media screen and (min-width: $toc_min_width) {
     display: none;
   }
 
@@ -179,7 +181,7 @@
 
         &:hover {
           color: var(--color-text);
-          background-color: var(--color-background-hover);
+          background-color: var(--color-background);
         }
 
         &.toc-active {

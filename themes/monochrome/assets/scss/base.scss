@@ -4,6 +4,18 @@ html, button, input, select, textarea,
   font-weight: 400;
 }
 
+html {
+  font-size: 18px;
+
+  @media screen and (min-width: $md_min_width) {
+    font-size: 20px;
+  }
+
+  @media screen and (min-width: $lg_min_width) {
+    font-size: 22px;
+  }
+}
+
 code, kbd, pre {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }

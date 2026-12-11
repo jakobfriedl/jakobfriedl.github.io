@@ -318,8 +318,11 @@
 <li><strong>Impacket</strong>: When no shell has been obtained on a machine, Impacket is the way to go. It is a collection of Python scripts that allow you to perform a variety of attacks against Windows machines, like SMB and MSSQL attacks, as well as AS-REP- and Kerberoasting. The incredible impacket-secretsdump command is used to dump the NTLM hashes of all users on a host or domain if a valid set of administrator credentials is provided.</li>
 <li><strong>CrackMapExec</strong>: The Linux-based CrackMapExec (CME) allows you to perform Active Directory enumeration, as well as exploitation using it&rsquo;s module system. Particularly useful was the LAPS module, which allowed me to dump the local administrator password of a machine. I often used CME after compromising a user, to see if I could find any other machines that the user had access to.</li>
 </ul>
-<blockquote>
-<p>Edit: Instead of CrackMapExec, I now use it&rsquo;s successor <a href="https://github.com/Pennyw0rth/NetExec">NetExec</a>, which basically works the same way, but is more actively maintained and has a few additional features.</p>
+<blockquote class="color-block content-margin color-block-quote">
+    <span class="color-block-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg></span>
+    <div class="color-block-content"><p>Edit: Instead of CrackMapExec, I now use it&rsquo;s successor <a href="https://github.com/Pennyw0rth/NetExec">NetExec</a>, which basically works the same way, but is more actively maintained and has a few additional features.</p>
+
+    </div>
 </blockquote>
 <p>Remember, this is only a small selection of the tools that I used during the labs. I highly recommend checking out my <a href="https://github.com/jakobfriedl/precompiled-binaries">precompiled-binaries</a> repository on Github, where I have compiled a list of all the tools that I used during the labs. I update this repository quite regularly, so make sure to star it if you find it useful.</p>
 

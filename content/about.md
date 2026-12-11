@@ -39,4 +39,3 @@ bookcase_cover_src_dark: 'cover/catalogue_dark.png'
 - [**RastaLabs**](/certs/RastaLabs.pdf) - HackTheBox
 - [**Zephyr**](/certs/Zephyr.pdf) - HackTheBox
 - [**Dante**](/certs/Dante.pdf) - HackTheBox
-- [**PWST**](/certs/PWST.pdf) - TCM Security

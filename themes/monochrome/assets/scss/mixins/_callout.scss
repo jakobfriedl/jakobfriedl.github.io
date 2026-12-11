@@ -1,0 +1,26 @@
+// Shared by callouts and blockquotes: a pill-shaped octagon in the style's
+// accent, with an icon chip on the left. --cb-accent sets the style.
+@mixin callout-shell {
+  --cb-accent: var(--color-link);
+  margin: 1.5rem 0;
+  padding: 0.75rem 1rem 0.75rem 0.75rem;
+  color: var(--cb-accent);
+  @include chamfer-border(
+    0.5rem,
+    color-mix(in srgb, var(--cb-accent) 15%, var(--color-background)),
+    color-mix(in srgb, var(--cb-accent) 75%, var(--color-background)),
+    2px
+  );
+}
+
+@mixin callout-chip {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  @include chamfer(0.35rem);
+  background-color: color-mix(in srgb, var(--cb-accent) 30%, var(--color-background));
+  color: var(--cb-accent);
+}

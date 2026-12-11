@@ -20,78 +20,68 @@ $gray-900: #171717;
 $gray-1000: #000;
 
 html[data-theme="light"] {
+  --tone-page: #{$gray-0};
+  --tone-raised: #{$gray-100};
+  --tone-sunken: #ebebeb;
+  --tone-edge: #{$gray-300};
+
   --color-text: #{$gray-900};
   --color-text-secondary: #{$gray-500};
   --color-text-footer: #{$gray-500};
   --color-text-mark: #{$gray-900};
-  --color-border: #{$gray-300};
-  --color-border-collapsible-menu: #{$gray-200};
-  --color-background: #{$gray-0};
-  --color-background-hover: #{$gray-50};
-  --color-background-overlay: #{$gray-150};
-  --color-background-inline-code: #{$gray-100};
-  --color-background-card: #{$gray-100};
   --color-background-mark: #f07167;
   --color-link: #70A288;
   --color-navbar-item-inactive: #{$gray-400};
   --color-navbar-item-active: #{$gray-900};
   --color-navbar-item-in-section: #{$gray-600};
   --color-highlight: #f07167;
-  --color-colorblock-note-bg: #0f0f0f40;
-  --color-colorblock-note-text: #0f0f0f;
-  --color-code-bg: #f7f5f0;
   --color-code-text: #1a1a1a;
-  --color-code-header-bg: #edeae3;
-  --color-blockquote-bg: rgba(0, 0, 0, 0.03);
-  --color-card-border: #{$gray-300};
-  --color-tag-bg: #{$gray-0};
-  --color-badge-bg: #{$gray-150};
-  --color-tag-border: #{$gray-350};
-  --color-tag-count-bg: rgba(0, 0, 0, 0.07);
   --color-toc-text: #{$gray-600};
 }
 
 html[data-theme="dark"] {
+  --tone-page: #{$gray-750};
+  --tone-raised: #3b3b3b;
+  --tone-sunken: #{$gray-800};
+  --tone-edge: #1c1c1c;
+
   --color-text: #{$gray-150};
   --color-text-secondary: #{$gray-450};
   --color-text-footer: #{$gray-400};
   --color-text-mark: #{$gray-900};
-  --color-border: #{$gray-500};
-  --color-border-collapsible-menu: #{$gray-550};
-  --color-background: #{$gray-750};
-  --color-background-hover: #{$gray-600};
-  --color-background-overlay: #{$gray-700};
-  --color-background-inline-code: #{$gray-600};
-  --color-background-card: #393939;
   --color-background-mark: #E8DDB5;
   --color-link: #009688;
   --color-navbar-item-inactive: #{$gray-400};
   --color-navbar-item-active: #{$gray-100};
   --color-navbar-item-in-section: #{$gray-250};
   --color-highlight: #E8DDB5;
-  --color-colorblock-note-bg: #f0f0f040;
-  --color-colorblock-note-text: #f0f0f0;
-  --color-code-bg: #222222;
   --color-code-text: #cdd6f4;
-  --color-code-header-bg: #1a1a1a;
-  --color-blockquote-bg: rgba(255, 255, 255, 0.04);
-  --color-card-border: #{$gray-850};
-  --color-tag-bg: #{$gray-800};
-  --color-badge-bg: #{$gray-800};
-  --color-tag-border: #{$gray-900};
-  --color-tag-count-bg: rgba(255, 255, 255, 0.08);
   --color-toc-text: #{$gray-350};
+}
+
+html[data-theme] {
+  --color-background: var(--tone-page);
+  --color-background-card: var(--tone-raised);
+  --color-background-overlay: var(--tone-raised);
+  --color-background-hover: var(--tone-raised);
+  --color-tag-count-bg: var(--tone-raised);
+
+  --color-background-inline-code: var(--tone-sunken);
+  --color-code-bg: var(--tone-sunken);
+  --color-tag-bg: var(--tone-sunken);
+
+  --color-border: var(--tone-edge);
+  --color-border-collapsible-menu: var(--tone-edge);
+  --color-card-border: var(--tone-edge);
+  --color-tag-border: var(--tone-edge);
+  --color-code-header-bg: var(--tone-edge);
 }
 
 
 // Color block settings
-$color-colorblock-alert-bg: #f25f5c40;
 $color-colorblock-alert-text: #f25f5c;
-$color-colorblock-warning-bg: #fb850040;
 $color-colorblock-warning-text: #fb8500;
-$color-colorblock-info-bg: #00b2ca40;
 $color-colorblock-info-text: #00b2ca;
-$color-colorblock-success-bg: #0ead6940;
 $color-colorblock-success-text: #0ead69;
 
 // Default color settings
@@ -99,7 +89,6 @@ $color-colorblock-success-text: #0ead69;
 html {
   color: var(--color-text);
   background: var(--color-background);
-  font-size: 22px;
 }
 
 a {

@@ -4,5 +4,11 @@
 }
 
 p {
-    text-align: justify;
+    text-align: left;
+}
+
+@media screen and (min-width: 45rem) {
+    p {
+        text-align: justify;
+    }
 }

@@ -52,25 +52,6 @@ article {
     }
   }
 
-  blockquote {
-    padding: 1rem 1.25rem;
-    margin: 1.5rem 0;
-    border-left: 3px solid var(--color-link);
-    background-color: var(--color-blockquote-bg);
-
-    p:first-child {
-      margin-top: 0;
-    }
-
-    p:last-child {
-      margin-bottom: 0;
-    }
-
-    blockquote {
-      @include my-0;
-    }
-  }
-
   code {
     border-radius: 0;
     padding: 0.1rem 0.4rem;
@@ -152,10 +133,14 @@ article {
     }
   }
 
+  .table-wrap {
+    overflow-x: auto;
+    margin: 1rem 0;
+  }
+
   table.mc-table {
     border-collapse: collapse;
-    overflow-x: auto;
-    margin: 1rem auto;
+    margin: 0;
     width: 100%;
     font-size: 0.85rem;
 
@@ -197,7 +182,7 @@ article {
     display: block;
   }
 
-  a:not(.header-anchor-link):not(.tag) {
+  a:not(.header-anchor-link):not(.tag):not(.icon a) {
     @include link-marker;
   }
 
@@ -238,7 +223,7 @@ article {
       min-width: 2.35rem;
       height: 2.35rem;
       padding: 0 0.35rem;
-      --badge-fill: var(--color-badge-bg);
+      --badge-fill: var(--color-tag-bg);
       --badge-border: var(--color-tag-border);
       @include chamfer-border(0.5rem, var(--badge-fill), var(--badge-border), 2px);
       color: var(--color-text-secondary);
@@ -270,18 +255,13 @@ article {
     margin: 0;
   }
 
-  &.has-caption img {
-    box-sizing: border-box;
-    border: 1px solid var(--color-border);
-  }
-
   .image-block-caption {
-    margin: 0;
-    padding: 0.4rem 1rem;
-    border: 1px solid var(--color-border);
-    border-top: none;
+    margin: 0.5rem 0 0;
+    padding: 0.2rem 0.75rem;
+    @include chamfer(0.35rem);
     background-color: var(--color-code-header-bg);
-    font-size: 0.85rem;
+    font-size: 0.8rem;
+    line-height: 1.45;
     color: var(--color-text-secondary);
     text-align: center;
   }

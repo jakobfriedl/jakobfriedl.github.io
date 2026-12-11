@@ -1,54 +1,41 @@
 .color-block {
-  padding: 0.85rem 1rem 0.85rem 1.25rem;
-  margin: 1.5rem 0;
-  border-left: 3px solid var(--color-link);
-
+  @include callout-shell;
   display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
 
-  svg{
-    margin: 0.125rem 1rem 0 0.5rem;
+.color-block-icon {
+  @include callout-chip;
+
+  svg {
+    width: 1rem;
+    height: 1rem;
   }
 }
 
-.color-block-head{
+.color-block-content {
+  flex: 1;
+  min-width: 0;
+
+  > :first-child { margin-top: 0; }
+  > :last-child { margin-bottom: 0; }
+}
+
+.color-block-content > .color-block-title {
+  margin-bottom: 0.25rem;
+}
+
+.color-block-head {
   text-transform: uppercase;
 }
 
-.color-block-note {
-  background-color: var(--color-colorblock-note-bg);
-  color: var(--color-colorblock-note-text);
-}
-
 .color-block-caption {
-  margin-top: -1.2rem;
-  background-color: var(--color-colorblock-note-bg);
-  color: var(--color-colorblock-note-text);
+  --cb-accent: var(--color-text-secondary);
 }
 
-.color-block-alert {
-  background-color: $color-colorblock-alert-bg;
-  color: $color-colorblock-alert-text;
-  border-left-color: $color-colorblock-alert-text;
-}
-
-.color-block-warning {
-  background-color: $color-colorblock-warning-bg;
-  color: $color-colorblock-warning-text;
-  border-left-color: $color-colorblock-warning-text;
-}
-
-.color-block-info {
-  background-color: $color-colorblock-info-bg;
-  color: $color-colorblock-info-text;
-  border-left-color: $color-colorblock-info-text;
-}
-
-.color-block-success {
-  background-color: $color-colorblock-success-bg;
-  color: $color-colorblock-success-text;
-  border-left-color: $color-colorblock-success-text;
-
-  svg, strong {
-    color: $color-colorblock-success-text;
-  }
-}
+.color-block-quote   { --cb-accent: var(--color-highlight); }
+.color-block-alert   { --cb-accent: #{$color-colorblock-alert-text}; }
+.color-block-warning { --cb-accent: #{$color-colorblock-warning-text}; }
+.color-block-info    { --cb-accent: #{$color-colorblock-info-text}; }
+.color-block-success { --cb-accent: #{$color-colorblock-success-text}; }

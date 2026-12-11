@@ -5,6 +5,7 @@
     {{- if trim (string .Text) " " -}}{{- $has_header = true -}}{{- end -}}
   {{- end -}}
 {{- end -}}
+<div class="table-wrap">
 <table
   {{- range $k, $v := .Attributes }}
     {{- if $v }}
@@ -40,3 +41,4 @@
     {{- end }}
   </tbody>
 </table>
+</div>

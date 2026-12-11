@@ -130,14 +130,14 @@ https://github.com/pure-css/pure/blob/master/LICENSE
 /* misc default styling */
 
 .pure-menu-separator {
-  background-color: #ccc;
+  background-color: var(--color-border);
   height: 1px;
   margin: .3em 0;
 }
 
 .pure-menu-horizontal {
   .pure-menu-children .pure-menu-separator {
-    background-color: #ccc;
+    background-color: var(--color-border);
     height: 1px;
     margin: .3em 0;
   }

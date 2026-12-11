@@ -4,6 +4,10 @@ $lg_min_width: 64rem;
 $xl_min_width: 80rem;
 $xxl_min_width: 120rem;
 
+// Sidebar TOC needs 1.5rem gap + 14rem + 1rem air ≈ 363px right of a 55% body:
+// 0.225 * 1472px + 1.5rem body padding ≈ 364px.
+$toc_min_width: 92rem;
+
 $sm_body_width: 100%;
 $md_body_width: 80%;
 $lg_body_width: 70%;
