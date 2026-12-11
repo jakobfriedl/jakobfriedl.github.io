@@ -24,7 +24,12 @@
       bottom: 6rem;
       width: 30rem;
       z-index: 50;
-      border-radius: 0.375rem;
+      @include chamfer-border(0.75rem, var(--color-background), var(--color-border), 2px);
+      position: fixed; // chamfer-border sets relative
+
+      &::after {
+        z-index: 1; // draw border over the toolbar/results
+      }
     }
 
     #search_menu_toolbar {
@@ -39,7 +44,6 @@
         input {
           @include px-4;
           flex-grow: 1;
-          border-top-left-radius: 0.375rem;
         }
 
         input:focus {
@@ -53,7 +57,6 @@
         align-items: center;
         justify-content: center;
         width: 2.5rem;
-        border-top-right-radius: 0.375rem;
         cursor: pointer;
 
         &:hover {

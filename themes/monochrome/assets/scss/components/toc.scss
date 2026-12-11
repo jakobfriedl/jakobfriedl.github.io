@@ -18,7 +18,7 @@
   }
 
   .toc-sidebar-inner {
-    @include chamfer-border(0.75rem, var(--color-background-card), var(--color-card-border), 2px);
+    @include chamfer-border(0.4rem, var(--color-background-card), var(--color-card-border), 2px);
     position: sticky;
     top: 2rem;
     overflow: hidden;
@@ -36,7 +36,7 @@
   // border, and the border is drawn on top. The teal edge stays hidden under
   // solid border: no fringe outside it, no fill-coloured seam inside it.
   .toc-sidebar-clip {
-    @include chamfer(chamfer-inner(0.75rem, 1px));
+    @include chamfer(chamfer-inner(0.4rem, 1px));
   }
 
   .toc-sidebar-title {
