@@ -264,6 +264,12 @@ article {
     line-height: 1.45;
     color: var(--color-text-secondary);
     text-align: center;
+
+    code {
+      font-size: 0.9em;
+      padding: 0 0.3em;
+      margin: 0 0.1em;
+    }
   }
 
   .image-block-title {

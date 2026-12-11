@@ -900,6 +900,11 @@ article a:not(.header-anchor-link):not(.tag):not(.icon a):hover {
   color: var(--color-text-secondary);
   text-align: center;
 }
+.image-block .image-block-caption code {
+  font-size: 0.9em;
+  padding: 0 0.3em;
+  margin: 0 0.1em;
+}
 .image-block .image-block-title {
   color: var(--color-text);
 }

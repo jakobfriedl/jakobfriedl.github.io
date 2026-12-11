@@ -305,10 +305,7 @@
 <p>After deploying and testing the setup with a virtual machine, I decided to also configure a Raspberry Pi in the same way. The advantage of a Raspberry Pi compared to a virtual machine is that it can be used during physical red team engagements and dropped of at the location in order to get internal network access.</p>
 <p>This blog post explains how to set up red team or penetration testing infrastructure with a Raspberry Pi and OpenVPN. Furthermore, it shows how to bypass restrictive firewalls and deep packet inspection, as well as how to have the dropbox send check-in requests to a webserver.</p>
 
-<h2 id="requirements" class="header-anchor-wrapper">
-  <a href="#requirements" class="header-anchor-link" aria-label="Link to this section"></a>
-  <span class="header-text">Requirements</span>
-</h2>
+<h2>Requirements</h2>
 
 <p>The infrastructure should check the following boxes:</p>
 <ul>
@@ -319,10 +316,7 @@
 <li>Secure by design</li>
 </ul>
 
-<h2 id="the-idea" class="header-anchor-wrapper">
-  <a href="#the-idea" class="header-anchor-link" aria-label="Link to this section"></a>
-  <span class="header-text">The Idea</span>
-</h2>
+<h2>The Idea</h2>
 
 <p>My approach to this project involves a public droplet hosted on DigitalOcean which acts as the OpenVPN server for the attacker machine and the attacker dropbox. The dropbox is a Raspberry Pi with the Kali Linux OS. For internal penetration tests, where stealth is not a requirement, a simple laptop with a virtual machine does the trick here as well. Both of these devices connect to the VPN server, allowing them to communicate and reach each other via SSH. The OpenVPN traffic is encapsulated within a TLS tunnel using <code>stunnel</code>. Port 443 is used for the connection to the VPN server, as this port is usually allowed in outbound firewall rules. Due to the encryption, packet inspection firewalls are not able to inspect and block the traffic.</p>
 <p>
@@ -337,16 +331,10 @@
 </figure>
 </p>
 
-<h2 id="the-server" class="header-anchor-wrapper">
-  <a href="#the-server" class="header-anchor-link" aria-label="Link to this section"></a>
-  <span class="header-text">The Server</span>
-</h2>
+<h2>The Server</h2>
 
 
-<h3 id="setting-up-the-server" class="header-anchor-wrapper">
-  <a href="#setting-up-the-server" class="header-anchor-link" aria-label="Link to this section"></a>
-  <span class="header-text">Setting up the server</span>
-</h3>
+<h3>Setting up the server</h3>
 
 <p>For the central VPN server instance, we use the cheapest, most basic ubuntu server that DigitalOcean has to offer, since that is enough for our purpose. The instance shown below will cost around 4€ a month, which is an expendable amount for the provided functionality.</p>
 <p>
@@ -362,10 +350,7 @@
 </p>
 <p>We connect to the server via SSH or the DigitalOcean Console and start configuring stunnel and OpenVPN. For the setup, this blog post mainly follows <a href="https://docs.edisglobal.com/advanced-setup-guides/openvpn-over-stunnel">this</a> resource.</p>
 
-<h3 id="setting-up-stunnel" class="header-anchor-wrapper">
-  <a href="#setting-up-stunnel" class="header-anchor-link" aria-label="Link to this section"></a>
-  <span class="header-text">Setting up stunnel</span>
-</h3>
+<h3>Setting up stunnel</h3>
 
 <div class="code-block">
   <div class="code-block-header">
